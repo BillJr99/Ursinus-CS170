@@ -34,7 +34,7 @@ info:
         <span>\(pitch = base \times (2^{\frac{1}{12}})^{step} = base \times 1.05946309436^{step}\)</span>
       questions: 
         - A note's pitch is determined by its frequency.  Each successive note can be calculated as a &quot;half step&quot; above or below a base frequency.  The formula is given above.  Using a calculator, what is the frequency of the note right above Middle C (which is 262 Hz), and the note right below Middle C?
-        - "What note do these two frequencies correspond to?  Use <a href=\"https://pages.mtu.edu/~suits/notefreqs.html\">this table</a> to look up a note by its frequency."
+        - "What note do these two frequencies correspond to?  Use <a href=\"https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html\">this table</a> to look up a note by its frequency."
         - "Using the <a href=\"https://www.onlinemictest.com/tuners/pitch-detector/\">online pitch detector</a>, sing &quot;do-re-me&quot; into the computer.  If you're not in the mood for singing, you can use this <a href=\"https://www.musicca.com/piano\">online piano player</a> instead.  What notes do you hear?  What frequencies are they?  Do higher frequencies correspond to higher pitched sounds or lower pitched sounds?"
         - Create a variable called <code>frequency</code>, and on start, set it to some note (like Middle C, or Concert A, which is 440 Hz).  Play that note when P1 is pressed.
         - Create another variable called step that increments by 1 when you press B, and decrements by 1 when you press A.  Then, calculate frequency using the formula above.
