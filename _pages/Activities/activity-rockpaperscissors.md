@@ -309,8 +309,8 @@ Here is the code in Python:
 
 Stepping back from the details, this activity is really about two big ideas:
 
-* A **protocol** is an agreed-upon set of rules for a conversation: what messages exist (`request`, `response`, `acknowledge`, `play`), what each one contains, and who says what when.  As long as both sides follow the rules, they can cooperate without ever seeing each other.
-* A **state machine** is how each program remembers where it is in that conversation.  Our `protocol_state` variable takes the values 0 (searching), 1 (mid-handshake), 2 (paired), 3 (I've played), 4 (they've played), and 5 (game over) - and every message handler first *checks* the state before acting, then *updates* it afterward.  Checking the state is what stops a stray message (someone else's `response`, a duplicate `play`) from derailing your game.
+- A **protocol** is an agreed-upon set of rules for a conversation: what messages exist (`request`, `response`, `acknowledge`, `play`), what each one contains, and who says what when.  As long as both sides follow the rules, they can cooperate without ever seeing each other.
+- A **state machine** is how each program remembers where it is in that conversation.  Our `protocol_state` variable takes the values 0 (searching), 1 (mid-handshake), 2 (paired), 3 (I've played), 4 (they've played), and 5 (game over) - and every message handler first *checks* the state before acting, then *updates* it afterward.  Checking the state is what stops a stray message (someone else's `response`, a duplicate `play`) from derailing your game.
 
 ### Tracing the Three-Way Handshake
 
@@ -327,10 +327,10 @@ Three messages, and both sides end in state 2 knowing exactly who their partner 
 
 ### Common Mistakes
 
-* **Forgetting `radio.set_group(...)`** (or having groups differ): nobody hears anybody, and everyone stays in state 0 forever.
-* **Missing `global`** in a handler: assigning to `protocol_state` without declaring it `global` silently creates a local copy, and the state machine never advances.
-* **Skipping the address check**: if you don't verify that a message names *your* ID and comes from *your* `sender`, one player's `play` message can be picked up by every device in the room.
-* **Off-by-one in `split`**: in `response 5 9`, index 0 is the word `response`, index 1 is the recipient (5), and index 2 is the sender (9).  Reading index 1 when you meant 2 pairs you with yourself!
+- **Forgetting `radio.set_group(...)`** (or having groups differ): nobody hears anybody, and everyone stays in state 0 forever.
+- **Missing `global`** in a handler: assigning to `protocol_state` without declaring it `global` silently creates a local copy, and the state machine never advances.
+- **Skipping the address check**: if you don't verify that a message names *your* ID and comes from *your* `sender`, one player's `play` message can be picked up by every device in the room.
+- **Off-by-one in `split`**: in `response 5 9`, index 0 is the word `response`, index 1 is the recipient (5), and index 2 is the sender (9).  Reading index 1 when you meant 2 pairs you with yourself!
 
 ## Practice Exercises
 

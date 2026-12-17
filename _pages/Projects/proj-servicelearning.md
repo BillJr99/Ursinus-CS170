@@ -38,10 +38,10 @@ In this project, you will propose a topic of your choosing and a group of at lea
 
 This open-ended project aims to give you space to explore computing and its applications in a context that you're passionate about.  The full capability of computing to benefit others is realized when it is applied to domains of human need.  A theme of this project is to expand your view of computing and its capabilities in service to others.  There are perhaps endless ways of doing this.  Here are some examples:
 
-* Designing a lesson plan for K-12 students to get exposed to computing in an area related to your major (or other interest!)
-* Interviewing a technical professional related to your own major or area of interest about the role of computing in their life
-* Producing a podcast episode about the role of computing in society (for instance, about how humans can be better engaged by technical professionals to facilitate more accessible technologies)
-* A research report on computing privacy considerations
+- Designing a lesson plan for K-12 students to get exposed to computing in an area related to your major (or other interest!)
+- Interviewing a technical professional related to your own major or area of interest about the role of computing in their life
+- Producing a podcast episode about the role of computing in society (for instance, about how humans can be better engaged by technical professionals to facilitate more accessible technologies)
+- A research report on computing privacy considerations
 
 ### Sharing Your Work on GitHub
 

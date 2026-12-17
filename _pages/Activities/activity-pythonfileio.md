@@ -41,13 +41,13 @@ tags:
 
 ## Notes and Walkthrough
 
-So far, every program we've written has a small problem: the moment the program ends, everything it computed disappears!  Our variables live in the computer's memory, and memory is wiped clean when the program stops.  If we want our data to stick around — a high score, a list of names, a saved game — we need to put it somewhere more permanent.  That's what **files** are for.
+So far, every program we've written has a small problem: the moment the program ends, everything it computed disappears!  Our variables live in the computer's memory, and memory is wiped clean when the program stops.  If we want our data to stick around  - a high score, a list of names, a saved game  - we need to put it somewhere more permanent.  That's what **files** are for.
 
 ### What is a file, anyway?
 
 A **file** is a named collection of data that lives on your computer's storage (a hard drive or SSD) instead of in memory.  Because it's on storage, it survives after your program ends, after you close your laptop, even after you restart the computer.  You've been using files all along: every Python program you've written is a file, and so is every photo, song, and document on your computer.
 
-In this activity, we'll work with **text files**: files that contain ordinary human-readable characters, like the ones you'd type in an editor.  A text file is really just one long sequence of characters, and a special invisible character called a **newline** (written `"\n"` in Python) marks where one line ends and the next begins.  Keep that in mind — it will come back to surprise us later!
+In this activity, we'll work with **text files**: files that contain ordinary human-readable characters, like the ones you'd type in an editor.  A text file is really just one long sequence of characters, and a special invisible character called a **newline** (written `"\n"` in Python) marks where one line ends and the next begins.  Keep that in mind  - it will come back to surprise us later!
 
 ### Opening a file: asking the operating system for permission
 
@@ -57,17 +57,17 @@ Before your program can read or write a file, it has to **open** it.  Opening a 
 file = open("input.txt", "r")
 ```
 
-The first argument is the **filename** — the name of the file on disk.  The second argument is the **mode**, which says what you plan to do:
+The first argument is the **filename**  - the name of the file on disk.  The second argument is the **mode**, which says what you plan to do:
 
-* `"r"` means **read mode**: you want to look at what's in the file.  The file must already exist, or Python will stop with an error.
-* `"w"` means **write mode**: you want to create a file and put data into it.  Careful — if the file already exists, `"w"` *erases everything in it* the moment you open it!
-* `"a"` means **append mode**: like write mode, but instead of erasing, new data is added to the *end* of whatever is already there.  This is handy for things like log files, where you want to keep adding entries.
+- `"r"` means **read mode**: you want to look at what's in the file.  The file must already exist, or Python will stop with an error.
+- `"w"` means **write mode**: you want to create a file and put data into it.  Careful  - if the file already exists, `"w"` *erases everything in it* the moment you open it!
+- `"a"` means **append mode**: like write mode, but instead of erasing, new data is added to the *end* of whatever is already there.  This is handy for things like log files, where you want to keep adding entries.
 
-What do you think happens if you open a file in `"r"` mode that doesn't exist?  Try it out!  You'll see a `FileNotFoundError` — Python's way of saying the librarian couldn't find your book.
+What do you think happens if you open a file in `"r"` mode that doesn't exist?  Try it out!  You'll see a `FileNotFoundError`  - Python's way of saying the librarian couldn't find your book.
 
 ### Reading a file line by line
 
-Once a file is open for reading, the most natural way to read it is one line at a time with a `for` loop — just like looping over a list, except each item is a line of text.  Suppose we have a file called `groceries.txt` that contains:
+Once a file is open for reading, the most natural way to read it is one line at a time with a `for` loop  - just like looping over a list, except each item is a line of text.  Suppose we have a file called `groceries.txt` that contains:
 
 ```text
 milk
@@ -101,7 +101,7 @@ This program prints:
 
 ```
 
-Wait — why is everything double-spaced?  We didn't ask for blank lines!  Here's the culprit: remember that invisible **newline** character `"\n"` at the end of each line in the file?  When Python reads a line, it keeps that newline attached.  So the string we get is really `"milk\n"`, not `"milk"`.  Then `print` adds its *own* newline, and we end up with two — hence the blank lines.
+Wait  - why is everything double-spaced?  We didn't ask for blank lines!  Here's the culprit: remember that invisible **newline** character `"\n"` at the end of each line in the file?  When Python reads a line, it keeps that newline attached.  So the string we get is really `"milk\n"`, not `"milk"`.  Then `print` adds its *own* newline, and we end up with two  - hence the blank lines.
 
 The fix is the **`strip()`** function, which removes whitespace (spaces, tabs, and newlines) from the beginning and end of a string:
 
@@ -127,7 +127,7 @@ This program prints:
 3: bread
 ```
 
-Much better!  Stripping each line right after you read it is a great habit — almost every file-reading program you write will want to do it.
+Much better!  Stripping each line right after you read it is a great habit  - almost every file-reading program you write will want to do it.
 
 ### Tracing a file-reading program step by step
 
@@ -160,7 +160,7 @@ And here's the trace of the fixed program above, line by line:
 | 15 | `for line in file:` | (no more lines) | The bookmark is at the end of the file, so the loop stops. |
 | 16 | `file.close()` | | The file is returned to the operating system. |
 
-Notice the "bookmark" idea in the trace: a file handle remembers *where you are* in the file, and reading moves the bookmark forward.  That means if you loop over a file twice in a row, the second loop sees *nothing* — the bookmark is already at the end!  If you want to read a file again, close it and open it again.
+Notice the "bookmark" idea in the trace: a file handle remembers *where you are* in the file, and reading moves the bookmark forward.  That means if you loop over a file twice in a row, the second loop sees *nothing*  - the bookmark is already at the end!  If you want to read a file again, close it and open it again.
 
 ### Splitting lines into fields
 
@@ -172,7 +172,7 @@ Grace,98
 Alan,91
 ```
 
-Each piece on a line is called a **field**.  We can pull the fields apart with the **`split()`** function, which chops a string into a list wherever a separator character appears.  One thing to watch out for: everything read from a file is a *string*, even things that look like numbers.  `"95"` is not the number `95` — so if we want to do math, we need `int()` to convert it:
+Each piece on a line is called a **field**.  We can pull the fields apart with the **`split()`** function, which chops a string into a list wherever a separator character appears.  One thing to watch out for: everything read from a file is a *string*, even things that look like numbers.  `"95"` is not the number `95`  - so if we want to do math, we need `int()` to convert it:
 
 <!-- run: id=cs170-activity-pythonfileio-4 viz=env -->
 ```python
@@ -202,7 +202,7 @@ Alan scored 91
 Average: 94.66666666666667
 ```
 
-Notice the pattern on each line: strip first (to get rid of the newline), *then* split.  If you split first, the newline sneaks into the last field — `"95\n"` — and while `int("95\n")` happens to work, comparing or printing that field would carry a surprise newline along with it.  Strip early and you never have to worry.
+Notice the pattern on each line: strip first (to get rid of the newline), *then* split.  If you split first, the newline sneaks into the last field  - `"95\n"`  - and while `int("95\n")` happens to work, comparing or printing that field would carry a surprise newline along with it.  Strip early and you never have to worry.
 
 ### Writing files
 
@@ -222,11 +222,11 @@ High Score: 100
 Player: Ada
 ```
 
-Two important things to notice.  First, unlike `print`, the `write()` function does *not* add a newline for you — if you forget the `"\n"`, everything lands on one giant line!  Second, `write()` only accepts strings, so if you want to write a number, wrap it in `str()` first: `file.write(str(score) + "\n")`.
+Two important things to notice.  First, unlike `print`, the `write()` function does *not* add a newline for you  - if you forget the `"\n"`, everything lands on one giant line!  Second, `write()` only accepts strings, so if you want to write a number, wrap it in `str()` first: `file.write(str(score) + "\n")`.
 
 ### Closing files, and the tidy habit: `with`
 
-When you're done with a file, call **`close()`**.  This returns your "library book" and — crucially for writing — makes sure everything you wrote is actually saved to disk.  Python sometimes holds written data in a temporary holding area (a **buffer**) for efficiency, and closing the file flushes it out.  Forget to close, and your file might end up empty or incomplete!
+When you're done with a file, call **`close()`**.  This returns your "library book" and  - crucially for writing  - makes sure everything you wrote is actually saved to disk.  Python sometimes holds written data in a temporary holding area (a **buffer**) for efficiency, and closing the file flushes it out.  Forget to close, and your file might end up empty or incomplete!
 
 Because forgetting `close()` is such a common slip, Python gives us a construct that closes the file for us automatically, no matter what:
 
@@ -246,21 +246,21 @@ eggs
 bread
 ```
 
-The `with` statement means: "open this file, call it `file`, run the indented block, and close the file when the block ends — even if something goes wrong in the middle."  It's the tidy habit that professional Python programmers use almost exclusively, and we encourage you to use it too.
+The `with` statement means: "open this file, call it `file`, run the indented block, and close the file when the block ends  - even if something goes wrong in the middle."  It's the tidy habit that professional Python programmers use almost exclusively, and we encourage you to use it too.
 
 ### Common mistakes to avoid
 
-* **Forgetting that `"w"` erases the file.**  Opening in write mode wipes the file *immediately*, before you write anything.  If you want to keep what's there and add to it, use `"a"` (append) instead.
-* **Leaving the newline on lines you read.**  Every line comes with `"\n"` attached.  If your comparisons mysteriously fail (`line == "milk"` is `False`!) or your output is double-spaced, you probably forgot `strip()`.
-* **Forgetting to convert strings to numbers.**  Everything read from a file is a string.  `"95" + "5"` is `"955"`, not `100`!  Use `int()` or `float()` before doing math, and `str()` before writing numbers back out.
-* **Trying to read a file twice without reopening it.**  The file handle's bookmark stays at the end after the first read.  Close and reopen (or use `file.seek(0)` once you learn about it) to read again.
-* **Wrong filename or wrong folder.**  A `FileNotFoundError` usually means Python is looking in a different folder than you think.  Make sure the file is in the same folder your program runs from, and check the spelling (including the `.txt` extension!).
-* **Forgetting to close a file you wrote.**  Your data may sit in the buffer and never reach the disk.  Use `with open(...) as file:` and this can never happen.
-* **Forgetting `"\n"` when writing.**  `write()` doesn't add newlines for you, so successive writes run together on one line unless you add them yourself.
+- **Forgetting that `"w"` erases the file.**  Opening in write mode wipes the file *immediately*, before you write anything.  If you want to keep what's there and add to it, use `"a"` (append) instead.
+- **Leaving the newline on lines you read.**  Every line comes with `"\n"` attached.  If your comparisons mysteriously fail (`line == "milk"` is `False`!) or your output is double-spaced, you probably forgot `strip()`.
+- **Forgetting to convert strings to numbers.**  Everything read from a file is a string.  `"95" + "5"` is `"955"`, not `100`!  Use `int()` or `float()` before doing math, and `str()` before writing numbers back out.
+- **Trying to read a file twice without reopening it.**  The file handle's bookmark stays at the end after the first read.  Close and reopen (or use `file.seek(0)` once you learn about it) to read again.
+- **Wrong filename or wrong folder.**  A `FileNotFoundError` usually means Python is looking in a different folder than you think.  Make sure the file is in the same folder your program runs from, and check the spelling (including the `.txt` extension!).
+- **Forgetting to close a file you wrote.**  Your data may sit in the buffer and never reach the disk.  Use `with open(...) as file:` and this can never happen.
+- **Forgetting `"\n"` when writing.**  `write()` doesn't add newlines for you, so successive writes run together on one line unless you add them yourself.
 
 ## Practice Exercises
 
-Work through these in order — each builds on the one before.  Try each one yourself before peeking at the solution!
+Work through these in order  - each builds on the one before.  Try each one yourself before peeking at the solution!
 
 ### Exercise 1 (warm-up): Print a file with line numbers
 
@@ -293,7 +293,7 @@ with open("poem.txt", "r") as file:
         count = count + 1
 ```
 
-The key idea is stripping each line before printing so that `print`'s own newline is the only one — otherwise the output would be double-spaced.
+The key idea is stripping each line before printing so that `print`'s own newline is the only one  - otherwise the output would be double-spaced.
 
 </details>
 
@@ -329,7 +329,7 @@ with open("shopping.txt", "w") as file:
         file.write(item + "\n")
 ```
 
-Remember that `write()` never adds a newline for you — without the `+ "\n"`, all three items would run together on a single line.
+Remember that `write()` never adds a newline for you  - without the `+ "\n"`, all three items would run together on a single line.
 
 </details>
 
@@ -412,7 +412,7 @@ This exercise combines everything: reading line by line, `strip()` then `split()
 
 ### Exercise 5 (challenge): A persistent high score
 
-Write a program for a (pretend) game: it asks the user for their score, reads the current high score from `highscore.txt` (if the file exists), and — if the new score is higher — writes the new score back to the file and congratulates the player.  Hint: the very first time, the file won't exist, so use `try`/`except FileNotFoundError` (or just create the file with a `0` in it first) to handle that case.
+Write a program for a (pretend) game: it asks the user for their score, reads the current high score from `highscore.txt` (if the file exists), and  - if the new score is higher  - writes the new score back to the file and congratulates the player.  Hint: the very first time, the file won't exist, so use `try`/`except FileNotFoundError` (or just create the file with a `0` in it first) to handle that case.
 
 Sample run (when `highscore.txt` contains `100`):
 
@@ -443,6 +443,6 @@ else:
     print("The high score is still " + str(highscore) + ".")
 ```
 
-Notice that this is one of the rare times we *want* `"w"` mode's erasing behavior — the old high score should be replaced, not appended to.  This is also why files matter in the first place: the high score survives after the program ends, so next time you play, it's still there.
+Notice that this is one of the rare times we *want* `"w"` mode's erasing behavior  - the old high score should be replaced, not appended to.  This is also why files matter in the first place: the high score survives after the program ends, so next time you play, it's still there.
 
 </details>

@@ -139,9 +139,9 @@ Second, that `snacks[-1]` at the end: negative indices count backwards from the 
 
 Lists are not "read-only" -- we can change them as our program runs.  There are three big operations to know:
 
-* **Assigning to an index** replaces one element with a new value, like erasing one line of your grocery list and writing something else there.
-* **Appending** adds a new element onto the *end* of the list, making the list one element longer.  The word comes from "append," meaning to attach at the end.
-* **Removing** takes an element out of the list, and everything after it slides down to fill the gap.
+- **Assigning to an index** replaces one element with a new value, like erasing one line of your grocery list and writing something else there.
+- **Appending** adds a new element onto the *end* of the list, making the list one element longer.  The word comes from "append," meaning to attach at the end.
+- **Removing** takes an element out of the list, and everything after it slides down to fill the gap.
 
 <!-- run: id=cs170-activity-pythonlists-3 viz=env -->
 ```python
@@ -263,12 +263,12 @@ Why did we start `biggest` at `scores[0]` instead of 0?  What would go wrong if 
 
 ### Common mistakes to avoid
 
-* **Forgetting that indexing starts at 0.**  The first element is `mylist[0]`, and the last is `mylist[len(mylist) - 1]` (or `mylist[-1]`).
-* **Index out of range.**  Asking for `mylist[len(mylist)]` (or beyond) crashes with an `IndexError`.  If your loop crashes on its last pass, check your `range` bounds first.
-* **Confusing `append` with `+`.**  `mylist.append(5)` adds the number 5 to the end of the list.  `mylist + 5` is an error, and `mylist = mylist + [5]` works but only if you wrap the 5 in brackets.  When in doubt, use `append`.
-* **Expecting `append` to return the new list.**  Writing `mylist = mylist.append(5)` actually sets `mylist` to `None`!  Just call `mylist.append(5)` on its own line.
-* **Removing elements from a list while looping over it.**  Remember step 4 of our trace: removal shifts every later element's index.  If you delete while iterating, the loop can skip elements.  It's safer to build a new list of the elements you want to keep.
-* **Using `=` to copy a list.**  `list2 = list1` doesn't make a copy -- both names now point at the *same* list, so changing one changes "both."  Use `list2 = list(list1)` for a true copy.
+- **Forgetting that indexing starts at 0.**  The first element is `mylist[0]`, and the last is `mylist[len(mylist) - 1]` (or `mylist[-1]`).
+- **Index out of range.**  Asking for `mylist[len(mylist)]` (or beyond) crashes with an `IndexError`.  If your loop crashes on its last pass, check your `range` bounds first.
+- **Confusing `append` with `+`.**  `mylist.append(5)` adds the number 5 to the end of the list.  `mylist + 5` is an error, and `mylist = mylist + [5]` works but only if you wrap the 5 in brackets.  When in doubt, use `append`.
+- **Expecting `append` to return the new list.**  Writing `mylist = mylist.append(5)` actually sets `mylist` to `None`!  Just call `mylist.append(5)` on its own line.
+- **Removing elements from a list while looping over it.**  Remember step 4 of our trace: removal shifts every later element's index.  If you delete while iterating, the loop can skip elements.  It's safer to build a new list of the elements you want to keep.
+- **Using `=` to copy a list.**  `list2 = list1` doesn't make a copy -- both names now point at the *same* list, so changing one changes "both."  Use `list2 = list(list1)` for a true copy.
 
 ## Practice Exercises
 

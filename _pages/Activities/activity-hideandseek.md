@@ -112,10 +112,10 @@ Between messages 2 and 3, the seeker turned and walked the wrong way - and the d
 
 ### Common Mistakes
 
-* **Forgetting `radio.set_group(...)`** on *both* devices, or using different group numbers: the radios will never hear each other, and nothing happens.
-* **Forgetting `global`** in the event handler: without it, updating `previous_strength` creates a local variable, and the comparison never changes.
-* **Updating `previous_strength` before comparing**: if you copy the current value into the previous variable first, you'll always compare a number to itself, and neither arrow will ever appear.
-* **Mixing up "stronger" and "larger"**: -60 is *larger* than -90, and it's also *stronger*.  With negative numbers, students often flip the comparison by accident.
+- **Forgetting `radio.set_group(...)`** on *both* devices, or using different group numbers: the radios will never hear each other, and nothing happens.
+- **Forgetting `global`** in the event handler: without it, updating `previous_strength` creates a local variable, and the comparison never changes.
+- **Updating `previous_strength` before comparing**: if you copy the current value into the previous variable first, you'll always compare a number to itself, and neither arrow will ever appear.
+- **Mixing up "stronger" and "larger"**: -60 is *larger* than -90, and it's also *stronger*.  With negative numbers, students often flip the comparison by accident.
 
 ## Practice Exercises
 

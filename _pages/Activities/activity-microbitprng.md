@@ -134,10 +134,10 @@ The sequence 7, 6, 1, 8, ... looks scattered and unpredictable - but if your nei
 
 ### Common Mistakes
 
-* **Forgetting `global`**: if you assign to `current` inside a function without `global current`, Python quietly creates a new local variable, and your sequence never advances.
-* **Confusing `mod` with division**: `38 % 16` is the *remainder* (6), not the quotient (2).
-* **Reusing the seed**: if you set `current` back to the seed inside the button handler, you'll get the same number every press instead of a sequence.
-* **Choosing `m = 0`**: you can't take a remainder after dividing by zero - the program will crash.
+- **Forgetting `global`**: if you assign to `current` inside a function without `global current`, Python quietly creates a new local variable, and your sequence never advances.
+- **Confusing `mod` with division**: `38 % 16` is the *remainder* (6), not the quotient (2).
+- **Reusing the seed**: if you set `current` back to the seed inside the button handler, you'll get the same number every press instead of a sequence.
+- **Choosing `m = 0`**: you can't take a remainder after dividing by zero - the program will crash.
 
 ## Practice Exercises
 

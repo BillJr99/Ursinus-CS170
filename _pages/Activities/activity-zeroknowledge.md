@@ -187,8 +187,8 @@ Here is the program for the hashing version of the Zero Knowledge Coin Flip:
 
 There's a lot going on above, so let's boil it down to the two ideas that make the whole thing work:
 
-* A **commitment**: before the guesser guesses, the flipper hands over a piece of evidence (the phone number, or the hash) that *locks in* the coin flip.  The flipper can't change their answer later, because the evidence wouldn't match.
-* A **one-way function**: the evidence must be easy to check but nearly impossible to reverse.  Looking up a phone number *from a name* is easy; finding a name *from a phone number* in a paper phone book is hopeless.  A cryptographic **hash** like SHA-256 is the industrial-strength version: any text goes in, a scrambled fixed-length code comes out, and there is no practical way to run it backward.
+- A **commitment**: before the guesser guesses, the flipper hands over a piece of evidence (the phone number, or the hash) that *locks in* the coin flip.  The flipper can't change their answer later, because the evidence wouldn't match.
+- A **one-way function**: the evidence must be easy to check but nearly impossible to reverse.  Looking up a phone number *from a name* is easy; finding a name *from a phone number* in a paper phone book is hopeless.  A cryptographic **hash** like SHA-256 is the industrial-strength version: any text goes in, a scrambled fixed-length code comes out, and there is no practical way to run it backward.
 
 Put together, neither player has to trust the other: the flipper commits before hearing the guess, and the guesser can verify the commitment after the reveal.  That's a **zero-knowledge**-style exchange - proof without a spoiler.
 
@@ -208,11 +208,11 @@ If Priya had tried to switch her answer in step 4, her revealed string would has
 
 ### Common Mistakes
 
-* **Hashing just "Heads" or "Tails" with no salt**: there are only two possible answers, so Quinn could hash both himself, compare against the commitment, and *know the flip before guessing*.  The random phrase makes the input unguessable - that's why the salt matters.
-* **Revealing the salt early**: the salt is part of the secret until the reveal step; sharing it beforehand reopens the two-hashes attack above.
-* **Changing even one character between commit and reveal**: hashes are extremely sensitive - `purple elephant Heads` and `Purple elephant Heads` produce totally different codes, so send the string *exactly* as hashed.
-* **In the micro:bit version, forgetting to set the radio group** (or two pairs sharing group 1): another team's `num:` and `name:` messages will barge into your protocol.
-* **Skipping the split-at-`:` convention**: message strings like `num:5551234` carry the *type* on the left of the colon and the *data* on the right; grabbing index 0 when you need index 1 hands you the word `num` instead of the phone number.
+- **Hashing just "Heads" or "Tails" with no salt**: there are only two possible answers, so Quinn could hash both himself, compare against the commitment, and *know the flip before guessing*.  The random phrase makes the input unguessable - that's why the salt matters.
+- **Revealing the salt early**: the salt is part of the secret until the reveal step; sharing it beforehand reopens the two-hashes attack above.
+- **Changing even one character between commit and reveal**: hashes are extremely sensitive - `purple elephant Heads` and `Purple elephant Heads` produce totally different codes, so send the string *exactly* as hashed.
+- **In the micro:bit version, forgetting to set the radio group** (or two pairs sharing group 1): another team's `num:` and `name:` messages will barge into your protocol.
+- **Skipping the split-at-`:` convention**: message strings like `num:5551234` carry the *type* on the left of the colon and the *data* on the right; grabbing index 0 when you need index 1 hands you the word `num` instead of the phone number.
 
 ## Practice Exercises
 

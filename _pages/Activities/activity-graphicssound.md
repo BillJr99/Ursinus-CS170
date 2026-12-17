@@ -290,9 +290,9 @@ Your screen is a giant grid of tiny colored dots called **pixels** (short for "p
 
 That last part surprises everyone: on a computer screen, **y increases downward**, not upward like the graphs in math class!  The point `(0, 0)` is the *top-left* corner of the window.  So in our first model above, a `GraphicsWindow(640, 480)` is 640 pixels wide and 480 pixels tall, `(639, 0)` is the top-*right* corner, and `(0, 479)` is the *bottom*-left.
 
-The `ezgraphics` library that this activity uses gives us two objects to work with.  The **window** (`win`) is the frame that appears on your screen, and the **canvas** (`canvas = win.canvas()`) is the drawing surface inside it — like a real painter's canvas mounted in a frame.  We paint on the canvas by calling its drawing functions.
+The `ezgraphics` library that this activity uses gives us two objects to work with.  The **window** (`win`) is the frame that appears on your screen, and the **canvas** (`canvas = win.canvas()`) is the drawing surface inside it  - like a real painter's canvas mounted in a frame.  We paint on the canvas by calling its drawing functions.
 
-Colors are described with three numbers from 0 to 255 for the amounts of **red, green, and blue** light to mix (this is called **RGB**).  `(255, 0, 0)` is pure red, `(0, 0, 0)` is black (no light), and `(255, 255, 255)` is white (all the light).  In `ezgraphics`, `canvas.setFill(r, g, b)` picks the color used to fill the *inside* of shapes, and `canvas.setOutline(r, g, b)` picks the color of their border — and each stays in effect for every shape you draw afterward, until you change it.
+Colors are described with three numbers from 0 to 255 for the amounts of **red, green, and blue** light to mix (this is called **RGB**).  `(255, 0, 0)` is pure red, `(0, 0, 0)` is black (no light), and `(255, 255, 255)` is white (all the light).  In `ezgraphics`, `canvas.setFill(r, g, b)` picks the color used to fill the *inside* of shapes, and `canvas.setOutline(r, g, b)` picks the color of their border  - and each stays in effect for every shape you draw afterward, until you change it.
 
 Let's put that together in a small example.  Text first, then code: we'll open a window, paint the sky, and draw a sun in the top-right area.
 
@@ -317,15 +317,15 @@ win.wait()
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS170/viz/#cs170-activity-graphicssound-1) <!-- code-viz link -->
 
-This program prints nothing, but a 400-by-300 window appears titled "Sunny Day": the entire window is light blue, with a yellow circle 60 pixels across whose top-left corner sits at `(300, 30)` — up near the right edge.  The window stays open until you close it, because `win.wait()` tells the program to pause and wait for you.
+This program prints nothing, but a 400-by-300 window appears titled "Sunny Day": the entire window is light blue, with a yellow circle 60 pixels across whose top-left corner sits at `(300, 30)`  - up near the right edge.  The window stays open until you close it, because `win.wait()` tells the program to pause and wait for you.
 
-Notice the *order* of the calls.  The sky rectangle covers the whole canvas, so we draw it **first**; anything drawn earlier gets painted over by anything drawn later, just like layers of paint.  What do you think would happen if you swapped the sky and the sun?  Try it out — the sun disappears behind the sky!
+Notice the *order* of the calls.  The sky rectangle covers the whole canvas, so we draw it **first**; anything drawn earlier gets painted over by anything drawn later, just like layers of paint.  What do you think would happen if you swapped the sky and the sun?  Try it out  - the sun disappears behind the sky!
 
 ### How animation works: repaint, nudge, pause
 
-Movies and video games don't really move — they show a rapid sequence of still pictures called **frames**, and our eyes blend them into motion.  Look back at the Animation model above: each trip through the `while True:` loop draws one frame.  The recipe inside the loop is always the same three steps:
+Movies and video games don't really move  - they show a rapid sequence of still pictures called **frames**, and our eyes blend them into motion.  Look back at the Animation model above: each trip through the `while True:` loop draws one frame.  The recipe inside the loop is always the same three steps:
 
-1. **Erase** the old drawing (here, by painting a black rectangle over where the shape used to be — black because the background is black).
+1. **Erase** the old drawing (here, by painting a black rectangle over where the shape used to be  - black because the background is black).
 2. **Draw** the shape at its new position.
 3. **Pause** briefly (`win.pause(1)`) so the frame stays on screen long enough to see, then repeat.
 
@@ -334,24 +334,24 @@ Here's a conceptual frame-by-frame trace of the Animation model, supposing the r
 | Step | Call | Variable values | What appears on screen |
 |------|------|-----------------|------------------------|
 | 1 | `canvas.setFill(0,0,0)` / `canvas.drawRectangle(0, 0, 640, 480)` | `i` = 0, `j` = 0 | The whole canvas is painted black: our background. |
-| 2 | `if i > 0 and j > 0:` | `i` = 0, `j` = 0 | False on the first frame — there's no old rectangle to erase yet, so we skip the erase step. |
+| 2 | `if i > 0 and j > 0:` | `i` = 0, `j` = 0 | False on the first frame  - there's no old rectangle to erase yet, so we skip the erase step. |
 | 3 | `canvas.setFill(255,255,255)` / `canvas.drawRectangle(0, 0, 10, 20)` | `i` = 0, `j` = 0 | Frame 1: a white 10x20 rectangle appears in the top-left corner. |
-| 4 | `i = i + random.randint(-1, 1)` etc. | `i` = 1, `j` = 1 (say the dice rolled +1, +1) | Nothing visible changes yet — we've only updated the numbers. |
+| 4 | `i = i + random.randint(-1, 1)` etc. | `i` = 1, `j` = 1 (say the dice rolled +1, +1) | Nothing visible changes yet  - we've only updated the numbers. |
 | 5 | `win.pause(1)` | `i` = 1, `j` = 1 | The picture holds for a moment so our eyes can see frame 1. |
 | 6 | `canvas.setFill(0,0,0)` / `canvas.drawRectangle(0, 0, 10, 20)` | `i` = 1, `j` = 1 | A black rectangle is painted over the old spot, "erasing" frame 1's rectangle. |
 | 7 | `canvas.setFill(255,255,255)` / `canvas.drawRectangle(1, 1, 10, 20)` | `i` = 1, `j` = 1 | Frame 2: the white rectangle reappears one pixel right and one pixel *down* (remember, bigger `j` means lower!). |
 | 8 | `i = i + ...`, `j = j + ...` | `i` = 1, `j` = 2 (dice: 0, +1) | Position updated for the next frame. |
 | 9 | `win.pause(1)` | `i` = 1, `j` = 2 | Frame 2 holds; the loop repeats, and the rectangle wanders randomly around the window forever. |
 
-The `if i > 640: i = 639` checks at the bottom of the loop are guard rails: they keep the rectangle from wandering off the edge of the 640x480 canvas.  Nothing stops you from drawing at `x = 900` — you just won't see it, because it's beyond the window!
+The `if i > 640: i = 639` checks at the bottom of the loop are guard rails: they keep the rectangle from wandering off the edge of the 640x480 canvas.  Nothing stops you from drawing at `x = 900`  - you just won't see it, because it's beyond the window!
 
 ### How the computer thinks about sound
 
-Sound is a vibration in the air.  The **frequency** of the vibration — how many times it wiggles back and forth per second, measured in **hertz (Hz)** — determines the pitch: more wiggles per second means a higher note.  Middle C is about 261.63 Hz; the A that orchestras tune to is 440 Hz.
+Sound is a vibration in the air.  The **frequency** of the vibration  - how many times it wiggles back and forth per second, measured in **hertz (Hz)**  - determines the pitch: more wiggles per second means a higher note.  Middle C is about 261.63 Hz; the A that orchestras tune to is 440 Hz.
 
-A computer can't wiggle the air directly, so it plays sound the same way it shows animation: with lots of tiny snapshots.  Each snapshot of the wave's height is called a **sample**, and the **sample rate** is how many samples are played per second (our `sounds.py` model uses 22050 per second).  The `sine_tone` function in the model computes each sample using the `sin` function from math — that's why a pure, smooth whistle-like tone is called a **sine tone** — and hands the samples to the speaker through the PyAudio library.  The `square_tone` function uses a square-shaped wave instead, which sounds buzzier (this is the classic retro-video-game sound!).  You don't need to follow every line inside `sounds.py`; the important thing is what its functions let *you* say: "play this frequency, for this long, at this volume."
+A computer can't wiggle the air directly, so it plays sound the same way it shows animation: with lots of tiny snapshots.  Each snapshot of the wave's height is called a **sample**, and the **sample rate** is how many samples are played per second (our `sounds.py` model uses 22050 per second).  The `sine_tone` function in the model computes each sample using the `sin` function from math  - that's why a pure, smooth whistle-like tone is called a **sine tone**  - and hands the samples to the speaker through the PyAudio library.  The `square_tone` function uses a square-shaped wave instead, which sounds buzzier (this is the classic retro-video-game sound!).  You don't need to follow every line inside `sounds.py`; the important thing is what its functions let *you* say: "play this frequency, for this long, at this volume."
 
-Using the `sounds` module from the model above, here's a tiny melody — the first three notes of a major scale, each half a second long:
+Using the `sounds` module from the model above, here's a tiny melody  - the first three notes of a major scale, each half a second long:
 
 ```python
 import sounds
@@ -365,20 +365,20 @@ sounds.sine_tone(D, 0.5, volume=0.25)
 sounds.sine_tone(E, 0.5, volume=0.25)
 ```
 
-This program prints nothing, but you hear three smooth ascending beeps — do, re, mi — one after another, each lasting half a second.  Notice the notes play in sequence, not at once: each `sine_tone` call finishes before the next begins, just like `print` statements run one at a time.  When you *do* want notes at the same time, that's a **chord**, and the model's `sine_chord` function plays a list of frequencies together.
+This program prints nothing, but you hear three smooth ascending beeps  - do, re, mi  - one after another, each lasting half a second.  Notice the notes play in sequence, not at once: each `sine_tone` call finishes before the next begins, just like `print` statements run one at a time.  When you *do* want notes at the same time, that's a **chord**, and the model's `sine_chord` function plays a list of frequencies together.
 
-The DTMF example in the model deserves one note (pun intended): **DTMF** stands for Dual-Tone Multi-Frequency — it's the system touch-tone telephones use, where every key on the keypad plays *two* frequencies at once (one from its row, one from its column) so the phone company's equipment can tell which key you pressed.  That's why the `DTMF_TABLE` maps each key to a pair of numbers, and why the model program sounds exactly like dialing a phone.
+The DTMF example in the model deserves one note (pun intended): **DTMF** stands for Dual-Tone Multi-Frequency  - it's the system touch-tone telephones use, where every key on the keypad plays *two* frequencies at once (one from its row, one from its column) so the phone company's equipment can tell which key you pressed.  That's why the `DTMF_TABLE` maps each key to a pair of numbers, and why the model program sounds exactly like dialing a phone.
 
 ### Common mistakes to avoid
 
-* **Forgetting that y increases downward.**  If your shape moves the "wrong way" vertically, remember that *adding* to `y` moves the shape *down* the screen, and `(0, 0)` is the top-left corner.
-* **Drawing in the wrong order.**  Later drawings paint over earlier ones.  Draw your background first and your foreground shapes last, or they'll be hidden.
-* **Forgetting that `setFill` is "sticky."**  The fill color stays in effect for every shape until you change it.  If your sun comes out sky-blue, you probably forgot to call `setFill` again before drawing it.
-* **Forgetting to erase between frames.**  If you move a shape without painting over its old position, you get a smear of copies across the screen.  (Sometimes that's a fun effect — but usually it's a bug!)
-* **Forgetting `win.pause(...)` in an animation loop.**  Without a pause, the loop runs as fast as the computer can go and the animation is an invisible blur (and the window may freeze up, since it never gets a chance to breathe).
-* **Forgetting `win.wait()` at the end of a non-animated drawing.**  The program ends the instant the last line runs, and the window vanishes before you can see your masterpiece.
-* **Drawing off the edge of the canvas.**  Coordinates beyond the window's width and height aren't errors — the shapes are just invisible.  Keep `x` between 0 and the width, and `y` between 0 and the height (that's what the boundary `if` statements in the Animation model are for).
-* **Saving the sound helper file under the wrong name.**  The second sound program says `import sounds`, so the first file must be saved as exactly `sounds.py`, in the same folder.
+- **Forgetting that y increases downward.**  If your shape moves the "wrong way" vertically, remember that *adding* to `y` moves the shape *down* the screen, and `(0, 0)` is the top-left corner.
+- **Drawing in the wrong order.**  Later drawings paint over earlier ones.  Draw your background first and your foreground shapes last, or they'll be hidden.
+- **Forgetting that `setFill` is "sticky."**  The fill color stays in effect for every shape until you change it.  If your sun comes out sky-blue, you probably forgot to call `setFill` again before drawing it.
+- **Forgetting to erase between frames.**  If you move a shape without painting over its old position, you get a smear of copies across the screen.  (Sometimes that's a fun effect  - but usually it's a bug!)
+- **Forgetting `win.pause(...)` in an animation loop.**  Without a pause, the loop runs as fast as the computer can go and the animation is an invisible blur (and the window may freeze up, since it never gets a chance to breathe).
+- **Forgetting `win.wait()` at the end of a non-animated drawing.**  The program ends the instant the last line runs, and the window vanishes before you can see your masterpiece.
+- **Drawing off the edge of the canvas.**  Coordinates beyond the window's width and height aren't errors  - the shapes are just invisible.  Keep `x` between 0 and the width, and `y` between 0 and the height (that's what the boundary `if` statements in the Animation model are for).
+- **Saving the sound helper file under the wrong name.**  The second sound program says `import sounds`, so the first file must be saved as exactly `sounds.py`, in the same folder.
 
 ## Practice Exercises
 
@@ -386,7 +386,7 @@ Try each one on your own before revealing the solution!  The graphics exercises 
 
 ### Exercise 1 (warm-up): A traffic light
 
-Draw a traffic light: a tall dark-gray rectangle with three circles inside it — red on top, yellow in the middle, green on the bottom.  Remember: smaller `y` values are *higher* on the screen!
+Draw a traffic light: a tall dark-gray rectangle with three circles inside it  - red on top, yellow in the middle, green on the bottom.  Remember: smaller `y` values are *higher* on the screen!
 
 Expected result: a window showing a gray vertical rectangle with red, yellow, and green circles stacked top to bottom inside it, staying open until you close it.
 
@@ -426,7 +426,7 @@ The two key ideas: the housing is drawn first so the circles paint on top of it,
 
 ### Exercise 2: A row of shapes with a loop
 
-Use a `for` loop to draw five blue squares in a horizontal row across the middle of a 640x480 window, each 50 pixels wide with a 20-pixel gap between them.  Hint: only the x coordinate changes from square to square — can you compute it from the loop variable?
+Use a `for` loop to draw five blue squares in a horizontal row across the middle of a 640x480 window, each 50 pixels wide with a 20-pixel gap between them.  Hint: only the x coordinate changes from square to square  - can you compute it from the loop variable?
 
 Expected result: five evenly spaced blue squares in a row across the middle of the window.
 
@@ -456,7 +456,7 @@ The formula `x = 40 + i * 70` is the whole trick: as `i` counts 0, 1, 2, 3, 4, t
 
 ### Exercise 3: A bouncing ball
 
-Modify the Animation model so that, instead of wandering randomly, a small white square moves steadily to the right by 2 pixels per frame, and when it reaches the right edge it reverses direction and comes back — bouncing back and forth forever.  Hint: keep the amount to move in a variable (say `speed = 2`), and flip its sign (`speed = -speed`) at the edges.
+Modify the Animation model so that, instead of wandering randomly, a small white square moves steadily to the right by 2 pixels per frame, and when it reaches the right edge it reverses direction and comes back  - bouncing back and forth forever.  Hint: keep the amount to move in a variable (say `speed = 2`), and flip its sign (`speed = -speed`) at the edges.
 
 Expected result: a white square gliding left and right across a black window, bouncing off both side walls.
 
@@ -502,9 +502,9 @@ The bounce is just one line: when the square touches a wall, `speed = -speed` tu
 
 ### Exercise 4 (challenge): Play "Hot Cross Buns"
 
-Using the `sounds` module from the model, play the melody "Hot Cross Buns": E, D, C, (rest), E, D, C.  Use E = 329.63, D = 293.66, C = 261.63, half a second per note.  For the rest (a moment of silence), you can play a tone at `volume=0` — or think of another way!  Bonus: store the melody in a *list* of frequencies and play it with a `for` loop.
+Using the `sounds` module from the model, play the melody "Hot Cross Buns": E, D, C, (rest), E, D, C.  Use E = 329.63, D = 293.66, C = 261.63, half a second per note.  For the rest (a moment of silence), you can play a tone at `volume=0`  - or think of another way!  Bonus: store the melody in a *list* of frequencies and play it with a `for` loop.
 
-Expected result: you hear the seven-note tune — three descending notes, a beat of silence, then the same three notes again.
+Expected result: you hear the seven-note tune  - three descending notes, a beat of silence, then the same three notes again.
 
 <details>
 <summary>Click to reveal a solution to Exercise 4</summary>
@@ -528,13 +528,13 @@ for note in melody:
         sounds.sine_tone(note, 0.5, volume=0.25)
 ```
 
-Putting the melody in a list means the playing code never changes when the song does — to play a different tune, you only edit the data.  That separation of *data* from *instructions* is one of the most powerful ideas in programming.
+Putting the melody in a list means the playing code never changes when the song does  - to play a different tune, you only edit the data.  That separation of *data* from *instructions* is one of the most powerful ideas in programming.
 
 </details>
 
 ### Exercise 5 (challenge): Dial your phone number
 
-Using the `DTMF_TABLE` from the model, write a program that asks the user for a phone number with `input()`, then plays a 2-second dial tone followed by the DTMF tone for each digit (0.25 seconds each).  Hint: a string is a sequence you can loop over with `for digit in number:` — and each `digit` is exactly the kind of string key the table expects.
+Using the `DTMF_TABLE` from the model, write a program that asks the user for a phone number with `input()`, then plays a 2-second dial tone followed by the DTMF tone for each digit (0.25 seconds each).  Hint: a string is a sequence you can loop over with `for digit in number:`  - and each `digit` is exactly the kind of string key the table expects.
 
 Sample run:
 

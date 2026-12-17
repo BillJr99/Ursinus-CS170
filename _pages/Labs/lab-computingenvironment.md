@@ -35,9 +35,9 @@ First, download and install [Visual Studio Code](https://code.visualstudio.com/d
 #### Extensions
 Within Visual Studio Code, click the **Extensions** icon or press Control-Shift-X to bring up the set of extensions.  There are a few that you'll want to install:
 
-* Python
-* Live Share
-* Archiver
+- Python
+- Live Share
+- Archiver
 
 #### Trying out Visual Studio Code
 Create a folder on your desktop by right clicking on your desktop and choosing `New Folder`.  You can give it any name you like.

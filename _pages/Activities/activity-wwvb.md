@@ -243,9 +243,9 @@ The complete source code for all the programs is available at [https://www.githu
 
 That was a big journey - from flashlights to Fourier Transforms!  Here are the three ideas to hold onto:
 
-* **Modulation** means shaping a signal onto a carrier wave.  WWVB uses **Pulse-Width Modulation** (PWM): every second it sends one symbol, and the *width* of the quiet (attenuated) part of that second tells you which symbol it was - 0.2 s of quiet means a `0`, 0.5 s means a `1`, and 0.8 s means a *marker*.
-* An **encoding** is an agreed-upon meaning for each position in a message.  In WWVB's 60-second frame, each second has a job: some bits add an amount to the minutes, some to the hours, some to the day of the year.  A bit only *adds its amount if it is a 1*.
-* **Framing**: markers don't carry numbers - they're punctuation.  They mark the boundaries between fields, and two markers in a row mean "a new minute is starting," so a late listener knows where to begin counting.
+- **Modulation** means shaping a signal onto a carrier wave.  WWVB uses **Pulse-Width Modulation** (PWM): every second it sends one symbol, and the *width* of the quiet (attenuated) part of that second tells you which symbol it was - 0.2 s of quiet means a `0`, 0.5 s means a `1`, and 0.8 s means a *marker*.
+- An **encoding** is an agreed-upon meaning for each position in a message.  In WWVB's 60-second frame, each second has a job: some bits add an amount to the minutes, some to the hours, some to the day of the year.  A bit only *adds its amount if it is a 1*.
+- **Framing**: markers don't carry numbers - they're punctuation.  They mark the boundaries between fields, and two markers in a row mean "a new minute is starting," so a late listener knows where to begin counting.
 
 ### Tracing the Decoder
 
@@ -271,10 +271,10 @@ Adding the contributions: 20 + 8 + 1 = **29 minutes past the hour**.  Every fiel
 
 ### Common Mistakes
 
-* **Counting a marker as a number**: markers are worth nothing; they only separate fields.  Adding a marker's position weight will scramble your time.
-* **Off-by-one on bit positions**: the frame's first second is bit 0 (a marker), so "add 40 to the minutes" is bit 1, the *second* second.  Being one position off shifts every weight and produces nonsense.
-* **Expecting exact widths**: real signals are noisy, so classify with ranges (thresholds), not equality checks like `width == 0.5`.
-* **Forgetting time zones**: WWVB broadcasts UTC.  If your decoded time looks "wrong by a few hours," it's probably just not converted to your local time zone.
+- **Counting a marker as a number**: markers are worth nothing; they only separate fields.  Adding a marker's position weight will scramble your time.
+- **Off-by-one on bit positions**: the frame's first second is bit 0 (a marker), so "add 40 to the minutes" is bit 1, the *second* second.  Being one position off shifts every weight and produces nonsense.
+- **Expecting exact widths**: real signals are noisy, so classify with ranges (thresholds), not equality checks like `width == 0.5`.
+- **Forgetting time zones**: WWVB broadcasts UTC.  If your decoded time looks "wrong by a few hours," it's probably just not converted to your local time zone.
 
 ## Practice Exercises
 

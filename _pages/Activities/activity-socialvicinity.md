@@ -111,10 +111,10 @@ After five messages, `seen[1]` is 3 and `seen[3]` is 2: you've been near device 
 
 ### Common Mistakes
 
-* **Off-by-one indexing**: the first slot is `seen[0]`, and a 5-slot array has no `seen[5]`.  Asking for an index that doesn't exist stops the program.
-* **Forgetting `radio.set_group(...)`**: devices on different groups never hear each other, and every count stays 0.
-* **Two people with the same radio number**: their messages land in the same array slot, and the counts get merged.  That's why you display your ID when choosing it - so you can make sure it's unique.
-* **Counting your own broadcasts**: without the `receivedNumber != radio_number` check, some radio setups can let you hear yourself, inflating your own slot.
+- **Off-by-one indexing**: the first slot is `seen[0]`, and a 5-slot array has no `seen[5]`.  Asking for an index that doesn't exist stops the program.
+- **Forgetting `radio.set_group(...)`**: devices on different groups never hear each other, and every count stays 0.
+- **Two people with the same radio number**: their messages land in the same array slot, and the counts get merged.  That's why you display your ID when choosing it - so you can make sure it's unique.
+- **Counting your own broadcasts**: without the `receivedNumber != radio_number` check, some radio setups can let you hear yourself, inflating your own slot.
 
 ## Practice Exercises
 

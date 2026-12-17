@@ -665,7 +665,7 @@ university:
   academicyear: "2024-25"
   fall:
   - kname: "Add Deadline"
-    kdate: "2024/09/6"
+    kdate: "2024/09/06"
     kdisplay: true
   - kname: "Mid Semester Grades Posted"
     kdate: "2024/10/11"
@@ -684,10 +684,10 @@ university:
     kdisplay: false
   spring:
   - kname: "Add Deadline"
-    kdate: "2025/02/4"
+    kdate: "2025/02/04"
     kdisplay: true
   - kname: "Mid Semester Grades Posted"
-    kdate: "2025/03/7"
+    kdate: "2025/03/07"
     kdisplay: false
   - kname: "Drop with a W Deadline"
     kdate: "2025/04/18"
@@ -696,7 +696,7 @@ university:
     kdate: "2025/04/23"
     kdisplay: true   
   - kname: "Reading Day"
-    kdate: "2025/05/8"
+    kdate: "2025/05/08"
     kdisplay: false
   - kname: "Finals Week Begins"
     kdate: "2025/05/09"
@@ -726,6 +726,8 @@ university:
   - date: "2025/03/13"
   - date: "2025/03/14"
   
+tags:
+  - syllabus
 ---
 
 Welcome to CS170Q!

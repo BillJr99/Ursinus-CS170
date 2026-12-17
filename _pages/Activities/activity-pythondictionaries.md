@@ -233,18 +233,18 @@ This little pattern -- check with `in`, then add or update -- shows up everywher
 
 Both structures hold collections of data, so how do you choose?  Ask yourself: *how will I look things up?*
 
-* If your data is naturally a numbered sequence -- the 1st, 2nd, 3rd reading from a sensor, where order matters and positions are meaningful -- use a **list**.
-* If you look things up by a meaningful label -- a name, a course number like `"CS170"`, a word -- use a **dictionary**.  `courses["CS170"]` says exactly what you mean; scanning a list for the entry whose first item is `"CS170"` makes the computer (and the reader of your code) do extra work.
-* If you don't know ahead of time *what* items will show up (like the words in a sentence), a dictionary lets you add keys as you discover them -- that's exactly what made the counting example so tidy.
+- If your data is naturally a numbered sequence -- the 1st, 2nd, 3rd reading from a sensor, where order matters and positions are meaningful -- use a **list**.
+- If you look things up by a meaningful label -- a name, a course number like `"CS170"`, a word -- use a **dictionary**.  `courses["CS170"]` says exactly what you mean; scanning a list for the entry whose first item is `"CS170"` makes the computer (and the reader of your code) do extra work.
+- If you don't know ahead of time *what* items will show up (like the words in a sentence), a dictionary lets you add keys as you discover them -- that's exactly what made the counting example so tidy.
 
 ### Common mistakes to avoid
 
-* **`KeyError` on a missing key.**  Looking up `menu["pizza"]` when `"pizza"` isn't a key crashes your program.  Check with `if "pizza" in menu:` first (or remember this is exactly what the counting pattern's `if`/`else` is for).
-* **Confusing keys and values.**  You look up *by key* to get a *value*.  There's no direct `menu[3]` to ask "which item costs 3?" -- if you need to search by value, you have to loop over `.items()` and check each one.
-* **Using `[]` when you mean `{}`.**  Square brackets `[]` create a *list*; curly braces `{}` create a *dictionary*.  If you write `menu = []` and then try `menu["coffee"] = 3`, Python complains that list indices must be integers.
-* **Expecting duplicate keys.**  Assigning to an existing key replaces its value -- it never creates a second pair.  If you need several values under one key, store a *list* as the value (like the `students` list inside the complex dictionary model above).
-* **Assuming a position/order like a list.**  There's no `menu[0]` "first pair" -- dictionaries are looked up by key, not by position.
-* **Forgetting that `in` checks keys, not values.**  `"coffee" in menu` is `True`; `3 in menu` is `False` even if some value is 3.
+- **`KeyError` on a missing key.**  Looking up `menu["pizza"]` when `"pizza"` isn't a key crashes your program.  Check with `if "pizza" in menu:` first (or remember this is exactly what the counting pattern's `if`/`else` is for).
+- **Confusing keys and values.**  You look up *by key* to get a *value*.  There's no direct `menu[3]` to ask "which item costs 3?" -- if you need to search by value, you have to loop over `.items()` and check each one.
+- **Using `[]` when you mean `{}`.**  Square brackets `[]` create a *list*; curly braces `{}` create a *dictionary*.  If you write `menu = []` and then try `menu["coffee"] = 3`, Python complains that list indices must be integers.
+- **Expecting duplicate keys.**  Assigning to an existing key replaces its value -- it never creates a second pair.  If you need several values under one key, store a *list* as the value (like the `students` list inside the complex dictionary model above).
+- **Assuming a position/order like a list.**  There's no `menu[0]` "first pair" -- dictionaries are looked up by key, not by position.
+- **Forgetting that `in` checks keys, not values.**  `"coffee" in menu` is `True`; `3 in menu` is `False` even if some value is 3.
 
 ## Practice Exercises
 

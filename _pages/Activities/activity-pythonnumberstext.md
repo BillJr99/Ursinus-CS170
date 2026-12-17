@@ -98,7 +98,7 @@ Think about your locker at school.  It has a label on it (your name or a number)
 pizzas = 3
 ```
 
-we're telling Python: "make a locker named `pizzas` and put the value 3 inside."  The `=` sign here doesn't mean "equals" like it does in math class — it means **assignment**: "take whatever is on the right, and store it in the name on the left."  What do you think happens if we assign to the same name twice?  Try it out!
+we're telling Python: "make a locker named `pizzas` and put the value 3 inside."  The `=` sign here doesn't mean "equals" like it does in math class  - it means **assignment**: "take whatever is on the right, and store it in the name on the left."  What do you think happens if we assign to the same name twice?  Try it out!
 
 <!-- run: id=cs170-activity-pythonnumberstext-1 viz=env -->
 ```python
@@ -116,7 +116,7 @@ This program prints:
 5
 ```
 
-The second assignment *replaces* the old value — the locker only holds one thing at a time.
+The second assignment *replaces* the old value  - the locker only holds one thing at a time.
 
 ### Expressions: Letting Python Do the Math
 An **expression** is anything Python can compute down to a single value, like `2 + 3` or `pizzas * 8`.  Python evaluates the right-hand side of an assignment *first*, and only then stores the result.  Remember the operator table in the model above?  Let's put it to work.  Suppose each pizza has 8 slices, and we want to share them among 6 people:
@@ -142,7 +142,7 @@ This program prints:
 0
 ```
 
-Wait — why did `each` print as `4.0` and not `4`?  This is our first clue that values have **types**.  A **type** is the *kind* of value something is: `24` is an **integer** (`int`, a whole number), while `4.0` is a **floating point number** (`float`, a number that can have a decimal part).  In Python, the `/` division operator *always* produces a `float`, even when the division comes out evenly.  The `%` (modulus) operator gives you the *remainder* after division — super handy for questions like "how many slices are left over?" or "is this number even or odd?"
+Wait  - why did `each` print as `4.0` and not `4`?  This is our first clue that values have **types**.  A **type** is the *kind* of value something is: `24` is an **integer** (`int`, a whole number), while `4.0` is a **floating point number** (`float`, a number that can have a decimal part).  In Python, the `/` division operator *always* produces a `float`, even when the division comes out evenly.  The `%` (modulus) operator gives you the *remainder* after division  - super handy for questions like "how many slices are left over?" or "is this number even or odd?"
 
 Here's a trace of exactly what Python does, line by line.  Reading a trace like this is a great habit: it's how you can "be the computer" and predict what a program will do before you run it.
 
@@ -151,7 +151,7 @@ Here's a trace of exactly what Python does, line by line.  Reading a trace like 
 | 1 | `pizzas = 3` | `pizzas = 3` | 3 is stored in `pizzas` |
 | 2 | `slices = pizzas * 8` | `pizzas = 3`, `slices = 24` | Python looks up `pizzas` (3), computes `3 * 8 = 24`, stores it |
 | 3 | `people = 6` | ... `people = 6` | 6 is stored in `people` |
-| 4 | `each = slices / people` | ... `each = 4.0` | `24 / 6` is `4.0` — division always gives a `float`! |
+| 4 | `each = slices / people` | ... `each = 4.0` | `24 / 6` is `4.0`  - division always gives a `float`! |
 | 5 | `leftover = slices % people` | ... `leftover = 0` | `24 % 6` is `0`: no remainder |
 | 6-8 | the `print` lines | (unchanged) | Prints `24`, `4.0`, `0` |
 
@@ -174,9 +174,9 @@ This program prints:
 Hello, Grizz!
 ```
 
-The `+` operator does something different with strings than with numbers: instead of adding, it **concatenates** — a fancy word that just means "glues the strings together end-to-end."  Notice the space inside `"Hello, "` — Python glues *exactly* what you give it, so if you forget the space, you'd get `Hello,Grizz!`.  Try it and see!
+The `+` operator does something different with strings than with numbers: instead of adding, it **concatenates**  - a fancy word that just means "glues the strings together end-to-end."  Notice the space inside `"Hello, "`  - Python glues *exactly* what you give it, so if you forget the space, you'd get `Hello,Grizz!`.  Try it and see!
 
-Here's a question to ponder: what do you think `"2" + "3"` gives you?  It's not `5` — it's the string `"23"`, because with quotes around them, those are strings being glued together, not numbers being added.  The quotes make all the difference!
+Here's a question to ponder: what do you think `"2" + "3"` gives you?  It's not `5`  - it's the string `"23"`, because with quotes around them, those are strings being glued together, not numbers being added.  The quotes make all the difference!
 
 ### Getting Input from the User
 So far, our programs do exactly the same thing every time.  Let's make them interactive!  The `input()` function pauses the program, shows a prompt, and waits for the user to type something and press Enter.  Whatever they type comes back to us so we can store it in a variable:
@@ -193,7 +193,7 @@ What's your name? Bella
 Nice to meet you, Bella!
 ```
 
-Here's the catch — and it trips up nearly everyone at first: **`input()` always gives you back a string**, even if the user types a number.  If the user types `19`, you get the *string* `"19"`, not the *number* 19.  Why does that matter?  Because `"19" + 1` is an error (you can't glue a string to a number), and `"19" + "1"` is `"191"` (glue!), not 20.
+Here's the catch  - and it trips up nearly everyone at first: **`input()` always gives you back a string**, even if the user types a number.  If the user types `19`, you get the *string* `"19"`, not the *number* 19.  Why does that matter?  Because `"19" + 1` is an error (you can't glue a string to a number), and `"19" + "1"` is `"191"` (glue!), not 20.
 
 ### Type Conversion: int() and float()
 When we want to do math with something the user typed, we have to **convert** it from a string to a number first.  The `int()` function converts to a whole number, and `float()` converts to a decimal number.  Going the other way, `str()` converts a number into a string so we can glue it into a message.  Let's revisit the graduation-year idea from the model:
@@ -212,7 +212,7 @@ What year will you graduate? 2029
 Only 3 more years to go!
 ```
 
-Let's trace this carefully, paying attention to the *type* of each value — this is the single most important trace in this whole activity:
+Let's trace this carefully, paying attention to the *type* of each value  - this is the single most important trace in this whole activity:
 
 | Step | Line | Variable values (and types!) | What happens / Output |
 |------|------|------------------------------|------------------------|
@@ -221,7 +221,7 @@ Let's trace this carefully, paying attention to the *type* of each value — thi
 | 3 | `years_left = year - 2026` | `years_left = 3` (an `int`) | Now that `year` is a number, subtraction works: `2029 - 2026 = 3` |
 | 4 | `print("Only " + str(years_left) + ...)` | (unchanged) | `str(3)` turns 3 back into `"3"` so it can be glued into the message; prints `Only 3 more years to go!` |
 
-What do you think would happen if we skipped step 2 and tried `"2029" - 2026`?  Try it — reading error messages is a skill, and this one is worth seeing at least once.
+What do you think would happen if we skipped step 2 and tried `"2029" - 2026`?  Try it  - reading error messages is a skill, and this one is worth seeing at least once.
 
 ### Putting It All Together: A Sales Tax Calculator
 Remember the sales tax question from the model?  Let's build the whole thing.  We'll ask for a price, convert it to a `float` (prices have cents, so `int()` won't do!), compute the total with 6% tax, and print it nicely:
@@ -239,7 +239,7 @@ What is the price of your item? 1250
 Your total with tax is $1,325.00
 ```
 
-A couple of things to notice.  First, we nested `input()` *inside* `float()` — Python evaluates the inside first (get the text), then the outside (convert it), all in one line.  Second, that mysterious `{0:,.2f}` is a **format specifier**: the `0` means "insert the first value given to `format()` here," the `,` means "put commas in big numbers," and `.2f` means "show exactly 2 digits after the decimal point."  Perfect for money!  What do you think would print if we left the formatting out and just used `print(totalcost)`?  (Hint: floats sometimes have *lots* of decimal places...)
+A couple of things to notice.  First, we nested `input()` *inside* `float()`  - Python evaluates the inside first (get the text), then the outside (convert it), all in one line.  Second, that mysterious `{0:,.2f}` is a **format specifier**: the `0` means "insert the first value given to `format()` here," the `,` means "put commas in big numbers," and `.2f` means "show exactly 2 digits after the decimal point."  Perfect for money!  What do you think would print if we left the formatting out and just used `print(totalcost)`?  (Hint: floats sometimes have *lots* of decimal places...)
 
 ### Common mistakes to avoid
 - **Forgetting that `input()` gives a string.**  `age = input("Age? ")` followed by `age + 1` is an error.  Convert first: `age = int(input("Age? "))`.
@@ -250,7 +250,7 @@ A couple of things to notice.  First, we nested `input()` *inside* `float()` —
 - **Case matters and spelling matters.**  `Print("hi")` and `print(nmae)` are both errors.  Python only knows names *exactly* as you wrote them.
 
 ## Practice Exercises
-Work through these in order — each one builds on the last.  Write your best attempt *before* peeking at the solution!
+Work through these in order  - each one builds on the last.  Write your best attempt *before* peeking at the solution!
 
 ### Exercise 1 (warm-up)
 Create a variable called `favorite_number` and set it to your favorite number.  Print the number, then print its square (use the `**` operator from the model table).
@@ -295,7 +295,7 @@ food = input("What's your favorite food? ")
 print(name + " loves " + food + "!")   # concatenation glues strings together
 ```
 
-No type conversion needed here — names and foods are text, and `input()` already gives us text.  Watch the spaces inside the quoted pieces!
+No type conversion needed here  - names and foods are text, and `input()` already gives us text.  Watch the spaces inside the quoted pieces!
 
 </details>
 
@@ -322,7 +322,7 @@ print("Each person gets " + str(slices / people) + " slices")
 print("Leftover whole slices: " + str(slices % people))
 ```
 
-Two ideas at work: `int()` converts the typed text into numbers we can do math with, and `%` (modulus) finds the remainder — the slices that can't be split evenly.
+Two ideas at work: `int()` converts the typed text into numbers we can do math with, and `%` (modulus) finds the remainder  - the slices that can't be split evenly.
 
 </details>
 

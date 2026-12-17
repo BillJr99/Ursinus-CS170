@@ -45,8 +45,8 @@ In this lab, we will practice writing `for` loops using the `range` function to 
 
 The `range` function takes two forms:
 
-* `range(N)`: generates all values from `0` to `N-1`
-* `range(start, end)`: generates all values from `start` to `end-1`
+- `range(N)`: generates all values from `0` to `N-1`
+- `range(start, end)`: generates all values from `start` to `end-1`
 
 Write a `for` loop that loops 4 times over a variable called `i`.  Inside this loop, loop from all values between `1` and `14` (inclusive) over a variable called `j`.
 

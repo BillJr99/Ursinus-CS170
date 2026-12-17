@@ -111,10 +111,10 @@ Notice that buttons only change the *settings*; sound only happens when the P1 e
 
 ### Common Mistakes
 
-* **Not touching GND**: the circuit needs a complete loop.  If you touch only the P1 foil, no current flows and nothing happens.  Keep one hand (or finger) on the ground foil.
-* **Forgetting `global`**: if `calculate_frequency` doesn't declare `global frequency`, the new value never leaves the function and the pitch never changes.
-* **Doing the math in ten places**: recomputing the formula inside every button handler works, but if you ever change the formula you must fix every copy.  One function, called everywhere, is the way.
-* **Using `^` for exponents**: in Python, `^` is *not* "to the power of" - you need `**`.
+- **Not touching GND**: the circuit needs a complete loop.  If you touch only the P1 foil, no current flows and nothing happens.  Keep one hand (or finger) on the ground foil.
+- **Forgetting `global`**: if `calculate_frequency` doesn't declare `global frequency`, the new value never leaves the function and the pitch never changes.
+- **Doing the math in ten places**: recomputing the formula inside every button handler works, but if you ever change the formula you must fix every copy.  One function, called everywhere, is the way.
+- **Using `^` for exponents**: in Python, `^` is *not* "to the power of" - you need `**`.
 
 ## Practice Exercises
 

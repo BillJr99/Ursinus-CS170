@@ -53,9 +53,9 @@ In this icebreaker assignment, you will use the Python [turtle](https://docs.pyt
 
 The turtle has a number of operations that it can perform, and we will use a few of them in this assignment:
 
-* `turtle.forward(100)` - move the turtle forward by a certain number of dots (called "pixels") on the screen.  In this case, it will move 100 pixels straight ahead in the direction the turtle is facing.
-* `turtle.right(90)` - turn the turtle to the right by a certain number of degrees.  In this case, the turtle will rotate 90 degrees and face right from where it was facing before.
-* `turtle.left(90)` - the opposite of `turtle.right`
+- `turtle.forward(100)` - move the turtle forward by a certain number of dots (called "pixels") on the screen.  In this case, it will move 100 pixels straight ahead in the direction the turtle is facing.
+- `turtle.right(90)` - turn the turtle to the right by a certain number of degrees.  In this case, the turtle will rotate 90 degrees and face right from where it was facing before.
+- `turtle.left(90)` - the opposite of `turtle.right`
 
 For example, to turn my turtle in a square with right-hand turns, I would write the following code:
 

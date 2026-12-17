@@ -97,7 +97,7 @@ tags:
 
 ## Notes and Walkthrough
 
-You have learned about variables, conditionals, loops, functions, lists, and dictionaries — today they all come together to do the single most common thing people use Python for in the real world: **answering questions about data**.  Biologists tally species observations, athletic trainers summarize workout logs, businesses total their sales, and journalists fact-check claims — all with programs shaped exactly like the one you'll build in this activity.  No new language features are required; the skill we're practicing is *composing* the pieces you already know.
+You have learned about variables, conditionals, loops, functions, lists, and dictionaries  - today they all come together to do the single most common thing people use Python for in the real world: **answering questions about data**.  Biologists tally species observations, athletic trainers summarize workout logs, businesses total their sales, and journalists fact-check claims  - all with programs shaped exactly like the one you'll build in this activity.  No new language features are required; the skill we're practicing is *composing* the pieces you already know.
 
 ### The Shape of Every Data Analysis Program
 
@@ -111,7 +111,7 @@ Keep this shape in mind and even a blank editor won't feel intimidating: you alw
 
 ### Our Dataset
 
-We'll analyze a tiny snack bar sales file, `snacks.csv`.  Create it in your editor by making a new file with exactly these lines (or invent your own snacks — the program won't mind!):
+We'll analyze a tiny snack bar sales file, `snacks.csv`.  Create it in your editor by making a new file with exactly these lines (or invent your own snacks  - the program won't mind!):
 
 ```
 name,category,price
@@ -122,13 +122,13 @@ Banana,fruit,1.00
 Chocolate Bar,candy,2.00
 ```
 
-The first line is the **header**: it names the columns for humans.  Every other line is one **record**: a snack's name, its category, and its price, separated by commas.  This is a *CSV* ("comma separated values") file — the humble format behind an enormous amount of the world's data, and one you can open in any spreadsheet program too.
+The first line is the **header**: it names the columns for humans.  Every other line is one **record**: a snack's name, its category, and its price, separated by commas.  This is a *CSV* ("comma separated values") file  - the humble format behind an enormous amount of the world's data, and one you can open in any spreadsheet program too.
 
-### Step 1: Read — From Text File to Lists
+### Step 1: Read  - From Text File to Lists
 
 The first model above reads the file into three *parallel lists*.  Two conversions happen along the way, and they trip up everyone at first:
 
-- Each `line` arrives as a **string** ending in an invisible newline character; `line.strip()` removes it.  Without it, the last column of every row would be `"2.50\n"` — and printing your data would look mysteriously double-spaced.
+- Each `line` arrives as a **string** ending in an invisible newline character; `line.strip()` removes it.  Without it, the last column of every row would be `"2.50\n"`  - and printing your data would look mysteriously double-spaced.
 - Everything read from a file is text, even the numbers!  `"2.50" + "0.75"` is `"2.500.75"` (string gluing), not `3.25`.  That's why we convert with `float(parts[2])` *before* appending.
 
 Here is a trace of the reading loop for the first three lines of the file:
@@ -139,13 +139,13 @@ Here is a trace of the reading loop for the first three lines of the file:
 | 2 | `Pretzels,salty,2.50` | 1 | Split into 3 parts; `2.50` becomes the float `2.5` | `[2.5]` |
 | 3 | `Apple,fruit,0.75` | 2 | Split; `0.75` becomes `0.75` | `[2.5, 0.75]` |
 
-After the whole file, `names` has 5 strings, `categories` has 5 strings, and `prices` has 5 floats — and index `i` of each list describes the same snack.
+After the whole file, `names` has 5 strings, `categories` has 5 strings, and `prices` has 5 floats  - and index `i` of each list describes the same snack.
 
-### Step 2: Compute — Asking the Data Questions
+### Step 2: Compute  - Asking the Data Questions
 
 **How many snacks?**  That's just `len(names)`.
 
-**What do they cost on average?**  Total them with the *accumulator pattern* — start a running total at 0 and add each value:
+**What do they cost on average?**  Total them with the *accumulator pattern*  - start a running total at 0 and add each value:
 
 ```python
 total = 0
@@ -172,7 +172,7 @@ print("Most expensive:", names[biggest], "at $" + str(prices[biggest]))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS170/viz/#cs170-activity-datapython-4) <!-- code-viz link -->
 
-Trace it against our data — `prices` is `[2.5, 0.75, 3.25, 1.0, 2.0]`:
+Trace it against our data  - `prices` is `[2.5, 0.75, 3.25, 1.0, 2.0]`:
 
 | `i` | `prices[i]` | `prices[biggest]` before | Is it bigger? | `biggest` after |
 |-----|-------------|--------------------------|---------------|-----------------|
@@ -184,7 +184,7 @@ Trace it against our data — `prices` is `[2.5, 0.75, 3.25, 1.0, 2.0]`:
 
 The loop ends with `biggest = 2`, so it prints `Most expensive: Trail Mix at $3.25`.
 
-**How many snacks per category?**  Categories are *labels*, so counting them calls for a dictionary mapping each label to its count — the third model above.  Trace its loop over `["salty", "fruit", "salty", "candy", "fruit"]`:
+**How many snacks per category?**  Categories are *labels*, so counting them calls for a dictionary mapping each label to its count  - the third model above.  Trace its loop over `["salty", "fruit", "salty", "candy", "fruit"]`:
 
 | Iteration | `category` | Already in `counts`? | `counts` afterward |
 |-----------|------------|----------------------|--------------------|
@@ -194,7 +194,7 @@ The loop ends with `biggest = 2`, so it prints `Most expensive: Trail Mix at $3.
 | 4 | `candy` | no  | `{'salty': 2, 'fruit': 1, 'candy': 1}` |
 | 5 | `fruit` | yes | `{'salty': 2, 'fruit': 2, 'candy': 1}` |
 
-### Step 3: Report — Presenting the Answers
+### Step 3: Report  - Presenting the Answers
 
 Raw numbers dumped to the screen make readers work too hard.  A few `print` calls turn your analysis into a report:
 
@@ -229,15 +229,15 @@ Notice the loop at the bottom: looping over a dictionary visits its *keys*, and 
 
 ### Common Mistakes to Avoid
 
-- **Forgetting to skip the header** — your program crashes with `ValueError: could not convert string to float: 'price'`.  Now you know exactly what that message means!
-- **Forgetting `float(...)`** — no crash, but totals come out as strangely glued-together text, or you get a `TypeError` when dividing.
-- **Dividing by `len(...)` of an empty list** — if your file path is wrong or the file is empty, you'll divide by zero.  Print `len(names)` early to confirm the data actually loaded.
-- **Using a new dictionary key without creating it** — `counts[category] = counts[category] + 1` on a first-time key raises a `KeyError`; that's what the `if category in counts` check prevents.
-- **Mixing up index and value** — `prices[biggest]` (with `biggest` an index) versus `biggest` itself.  If your "maximum price" prints as `2`, you printed the index!
+- **Forgetting to skip the header**  - your program crashes with `ValueError: could not convert string to float: 'price'`.  Now you know exactly what that message means!
+- **Forgetting `float(...)`**  - no crash, but totals come out as strangely glued-together text, or you get a `TypeError` when dividing.
+- **Dividing by `len(...)` of an empty list**  - if your file path is wrong or the file is empty, you'll divide by zero.  Print `len(names)` early to confirm the data actually loaded.
+- **Using a new dictionary key without creating it**  - `counts[category] = counts[category] + 1` on a first-time key raises a `KeyError`; that's what the `if category in counts` check prevents.
+- **Mixing up index and value**  - `prices[biggest]` (with `biggest` an index) versus `biggest` itself.  If your "maximum price" prints as `2`, you printed the index!
 
 ## Practice Exercises
 
-Work through these in order — each builds on the last.  **Choose your own dataset if you like**: instead of snacks, make a CSV of your music library (title, genre, minutes), a sports team (player, position, points), books you've read (title, genre, pages) — anything with one text column, one category column, and one numeric column will work with exactly the same code.
+Work through these in order  - each builds on the last.  **Choose your own dataset if you like**: instead of snacks, make a CSV of your music library (title, genre, minutes), a sports team (player, position, points), books you've read (title, genre, pages)  - anything with one text column, one category column, and one numeric column will work with exactly the same code.
 
 ### Exercise 1 (warm-up): Count and Total
 
@@ -353,7 +353,7 @@ The `float(...)` around `input()` matters: comparing a string to a float raises 
 
 ### Exercise 5 (challenge): Write the Report to a File
 
-Combine everything into a full report — count, average, cheapest, most expensive, and per-category counts — and *write* it to `report.txt` instead of the screen, using `open("report.txt", "w")` and `file.write(...)`.  Open the result in your editor to admire it.  (Remember: `write` does not add newlines for you — end each line with `"\n"`.)
+Combine everything into a full report  - count, average, cheapest, most expensive, and per-category counts  - and *write* it to `report.txt` instead of the screen, using `open("report.txt", "w")` and `file.write(...)`.  Open the result in your editor to admire it.  (Remember: `write` does not add newlines for you  - end each line with `"\n"`.)
 
 <details>
 <summary>Click to reveal a solution to Exercise 5</summary>
@@ -375,7 +375,7 @@ report.close()
 print("Report written to report.txt")
 ```
 
-Forgetting `report.close()` can leave the file empty — Python may not flush your writes to disk until the file is closed.
+Forgetting `report.close()` can leave the file empty  - Python may not flush your writes to disk until the file is closed.
 
 </details>
 
