@@ -96,10 +96,10 @@ info:
       proficient: 'The program follows the page''s order: input, loop, checksum, comparison, with comments marking each step; the layout is easy to follow, files are grouped logically and formatting is consistent'
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: The program file has a descriptive name such as `creditcard.py`, and variables like `ccnumber`, `lastdigit`, `total` and `checksum` say what they hold
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Every name the assignment specifies is used exactly, and any other names follow a reasonable convention of your choosing, applied consistently (for example `ccnumber`, `lastdigit`, `total` and `checksum` for the variables, and the program file name)'
     
 tags:
   - python
@@ -210,7 +210,7 @@ which will place `1234567890123456` into `sys.argv[1]`.  Be sure to import the `
 
 - Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
 - Files in the ZIP: the Python program (for example `creditcard.py`) and the README (the `sys.argv` version only if you did that extra credit).
-- Naming: use the file names this page gives. Before you export, name your project folder `creditcardvalidator-<lastname>` so the ZIP is named the same (for example `creditcardvalidator-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).
 

@@ -109,10 +109,10 @@ info:
       proficient: The report follows a logical order (purpose, approach, results, deliverable, links) with consistent headings and formatting; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: Files are named for the stage and project (for example `proposal`, `first-draft`, `final-report`), and the report has a clear title
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Every name the assignment specifies is used exactly, files are named clearly so the stage (proposal, first draft or final report) is evident, with one convention used throughout, and the report has a clear title'
 
 tags:
   - project
@@ -150,7 +150,7 @@ It is **highly recommended** that you review your first draft with a [Writing Fe
 
 ## What to Turn In
 
-- This project has three stages that share one grading rubric: the proposal (20 points), the first draft (30 points) and the final draft (50 points). Submit each stage as its own submission, and say which stage it is in the file name: `proposal`, `first-draft` or `final-report`, followed by your last name (for example `proposal-smith`).
+- This project has three stages that share one grading rubric: the proposal (20 points), the first draft (30 points) and the final draft (50 points). Submit each stage as its own submission. Name files clearly so the stage is evident, and use the same convention throughout.
 - Proposal: one document with the names of all members (1 or 2), a summary of the project, and each member's responsibilities. Each member emails this identical document to the instructor by the proposal deadline, and submits it in Canvas as a written submission.
 - First draft: your written draft, showing real progress toward your conclusion, submitted in Canvas as one submission.
 - Final draft: your complete report, plus the link to where you shared the project on a public forum (a website, GitHub repository, article, paper submission, podcast or similar), submitted in Canvas as one submission. Make sure every attachment and link opens.

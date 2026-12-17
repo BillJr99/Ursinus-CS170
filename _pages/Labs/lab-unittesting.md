@@ -122,10 +122,10 @@ info:
       proficient: The function, `main` and the call to `main` are in `FinancialAid.py`, and the tests are in `test_aid.py` in the same folder; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: The files are named `FinancialAid.py` and `test_aid.py`, the function is `computeAssistance(income, numKids)`, the test class is `Test_Aid` and tests are named `test_aid_1`, `test_aid_2` and so on
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'The files are named `FinancialAid.py` and `test_aid.py`, the function is `computeAssistance(income, numKids)`, the test class is `Test_Aid` and tests are named `test_aid_1`, `test_aid_2` and so on'
   questions:
     - "On paper, how much financial aid would a household receive if their income is $35,000 with one child?  What questions did you have to ask to determine which rule to apply, and how did you compute the amount once you had the correct rule?"      
 
@@ -334,7 +334,7 @@ If there is a `testMain` test, you can remove that.  It is only necessary to tes
 
 - Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
 - Files in the ZIP: `FinancialAid.py`, `test_aid.py` and the README.
-- Naming: use the file names this page gives. Before you export, name your project folder `unittesting-<lastname>` so the ZIP is named the same (for example `unittesting-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).
 

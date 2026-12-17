@@ -41,9 +41,9 @@ info:
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
         three: The draft is pushed to the GitHub Classroom repository with the program and `respiratoryexample.csv`, in a clear layout, with nothing extraneous
       - description: Naming
-        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
-        two: Mostly meaningful names, with one wrong file name or one unclear name
-        three: The functions are `moving_average` and `find_peaks`, constants are in capitals, and files have descriptive names, and commit messages describe each change
+        one: 'Names ignore the names the assignment specifies, or are single letters or defaults such as `untitled.py`'
+        two: 'Mostly consistent names, with one wrong required name or one name that breaks your convention'
+        three: 'Every name the assignment specifies is used exactly, and all other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
   rubric:
     - weight: 7
       description: Read the CSV into parallel lists
@@ -137,10 +137,10 @@ info:
       proficient: Constants come first, then functions, then the main flow; the CSV is next to the program so a fresh clone runs; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: Functions are named `moving_average` and `find_peaks`, constants are written in capital letters (`SAMPLE_RATE`, `WINDOW_SIZE`, `MIN_SPACING`), and variables like `times` and `ys` match the page; commit messages describe each change
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Functions are named `moving_average` and `find_peaks`, the constants are `SAMPLE_RATE`, `WINDOW_SIZE` and `MIN_SPACING`, variables like `times` and `ys` match the page, and any other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
     - weight: 10
       description: Use of first-draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
@@ -388,7 +388,7 @@ Your Code Quality score is informed by pylint: see the [Code Quality and Linting
 
 - Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
 - Files in the repository: your program, `respiratoryexample.csv`, and `README.md` (stating the window size, threshold and minimum spacing you chose).
-- Naming: use the file and function names this page gives. Where the page gives none, use short descriptive lowercase names such as `<assignment>-<lastname>.py`.
+- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
 - Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
 - This is an individual assignment: you submit your own repository.
 

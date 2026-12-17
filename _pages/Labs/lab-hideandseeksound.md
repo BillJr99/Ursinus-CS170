@@ -108,10 +108,10 @@ info:
       proficient: Blocks are grouped by event, with the receive, send and threshold logic each in its own group; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: The file has a descriptive name, and variables are named for what they hold (`frequency`, `difference`)
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Every name the assignment specifies is used exactly, and any other names follow a reasonable convention of your choosing, applied consistently (including the file name and variables such as `frequency` and `difference`)'
     
 tags:
   - microbit
@@ -144,7 +144,7 @@ Create a new variable to represent the change in RSSI between the prior signal s
 
 - Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
 - Files in the ZIP: the micro:bit program (the project file or a snapshot of your blocks) and the README.
-- Naming: use the file names this page gives. Before you export, name your project folder `hideandseeksound-<lastname>` so the ZIP is named the same (for example `hideandseeksound-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).
 

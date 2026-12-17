@@ -105,10 +105,10 @@ info:
       proficient: Reading, counting, predicting and plotting are separate functions in a logical order, with the main flow at the bottom; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: Functions are named as the page does (`get_federalist_paper`, `count_words_fast`, `predict_author`) and variables like `word_counts` say what they hold; commit messages describe each change
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Functions are named as the page does (`get_federalist_paper`, `count_words_fast`, `predict_author`), and any other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
       
 tags:
   - python
@@ -437,7 +437,7 @@ In historical context, can you infer who had more common values from their word 
 
 - Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
 - Files in the repository: your Python program(s), the saved bar chart if you saved one, and `README.md` (with your answers to the Follow-Up questions).
-- Naming: use the file and function names this page gives. Where the page gives none, use short descriptive lowercase names such as `<assignment>-<lastname>.py`.
+- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
 - Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
 - This is an individual assignment: you submit your own repository.
 

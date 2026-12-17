@@ -37,9 +37,9 @@ info:
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
         three: The draft is pushed to the GitHub Classroom repository with the program and image written so far, in a clear layout, with nothing extraneous
       - description: Naming
-        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
-        two: Mostly meaningful names, with one wrong file name or one unclear name
-        three: The program is `turtlemaze.py` (not `turtle.py`), images are `maze1.png` and so on, and commit messages describe each change
+        one: 'Names ignore the names the assignment specifies, or are single letters or defaults such as `untitled.py`'
+        two: 'Mostly consistent names, with one wrong required name or one name that breaks your convention'
+        three: 'Every name the assignment specifies is used exactly, and all other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
   rubric:
     - weight: 8
       description: Planning question answered in the README
@@ -121,10 +121,10 @@ info:
       proficient: Each maze has its own Python file next to its image in the repository root, and the README comes first in the listing of what to run; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: The first program is `turtlemaze.py` and never `turtle.py` (that would shadow the library), the images are `maze1.png` through `maze4.png`, and each maze file name says which maze it solves; commit messages describe each change
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'The images are `maze1.png` through `maze4.png`, no file is named `turtle.py` (that would shadow the library), and any other names follow a reasonable convention of your choosing, applied consistently (including the program file names); commit messages describe each change'
     - weight: 10
       description: Use of first-draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
@@ -213,7 +213,7 @@ In a paint program on your computer, generate your own maze.  Exchange it with a
 
 - Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
 - Files in the repository: the Python files for mazes 1 to 4, the four maze images (`maze1.png` to `maze4.png`), and `README.md` (add your own maze and its solution only if you did the extra credit). Never name a file `turtle.py`.
-- Naming: use the file and function names this page gives. Where the page gives none, use short descriptive lowercase names such as `<assignment>-<lastname>.py`.
+- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
 - Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
 - This is an individual assignment: you submit your own repository.
 

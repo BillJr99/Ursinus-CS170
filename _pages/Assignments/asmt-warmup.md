@@ -94,10 +94,10 @@ info:
       proficient: Answers are numbered in the page's order, grouped as survey first and syllabus second; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: The headshot has a clear file name (for example your last name), and each answer is labeled with the question number
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'Any file name the assignment specifies is used, the headshot file has a clear name of your choosing, and each answer is labeled with the question number'
   
 tags:
   - introduction
@@ -198,7 +198,7 @@ Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so r
 
 ## What to Turn In
 
-- Submit everything in one Canvas submission for this assignment: your answers to the personal survey (labeled with the question numbers), your answers to the syllabus questions, and your headshot attached as an image file named with your last name (for example `smith.jpg`).
+- Submit everything in one Canvas submission for this assignment: your answers to the personal survey (labeled with the question numbers), your answers to the syllabus questions, and your headshot attached as an image file with a clear name.
 - Separately in Canvas, post your introduction on the Introductions discussion forum, reply to at least one classmate, and take the Syllabus Quiz.
 - There is no documentation to write and no code to submit, and there is nothing to submit on GitHub yet.
 - This is an individual assignment.

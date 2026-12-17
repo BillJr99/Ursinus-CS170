@@ -104,10 +104,10 @@ info:
       proficient: Part 1 and Part 2 are separate files, and each file's comments separate its steps; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: Files are named for what they do (for example `carddeck.py` and `creditdebt.py`); variables are the names the page asks for (`i`, `j`, `suit`, `card`)
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'The variables the page asks for (`i`, `j`, `suit`, `card`) are used, and any other names follow a reasonable convention of your choosing, applied consistently (including the file names)'
     
 tags:
   - python
@@ -148,7 +148,7 @@ After the loop has ended, print out the total amount they spent over the 12 mont
 
 - Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
 - Files in the ZIP: the Part 1 card deck program (for example `carddeck.py`), the Part 2 credit card debt simulator (for example `creditdebt.py`), and the README.
-- Naming: use the file names this page gives. Before you export, name your project folder `carddeck-<lastname>` so the ZIP is named the same (for example `carddeck-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).
 

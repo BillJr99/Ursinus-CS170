@@ -122,10 +122,10 @@ info:
       proficient: Part 1 and Part 2 are separate files; each follows the page's order of load, train, predict, score, plot; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
-      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
-      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
-      proficient: Files are named by part (for example `iris.py` and `tumor.py`), and variables follow the page (`X`, `y`, `iris`, `clf`)
+      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
+      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      proficient: 'The variables follow the page (`X`, `y`, `iris`, `clf`), and any other names follow a reasonable convention of your choosing, applied consistently (including the file names)'
     
 tags:
   - python
@@ -525,7 +525,7 @@ Here is the result:
 
 - Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
 - Files in the ZIP: the Part 1 program (for example `iris.py`), the Part 2 program (for example `tumor.py`), any saved plots, and the README.
-- Naming: use the file names this page gives. Before you export, name your project folder `machinelearning-<lastname>` so the ZIP is named the same (for example `machinelearning-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).
 
