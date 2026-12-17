@@ -195,7 +195,6 @@ schedule:
   - dtitle: "Programming Assignment: Warmup Handed Out"
     dlink: "./Assignments/Warmup"
     points: 10   
-    submission_types: "noupload"    
 - week: "0"
   date: "1"
   title: "Course Overview Continued: What is Computer Science?"  
@@ -215,7 +214,6 @@ schedule:
   - dtitle: "Programming Assignment: Warmup Due"
     dlink: "./Assignments/Warmup"
     points: 10   
-    submission_types: "noupload"    
 - week: "1"
   date: "1"
   title: "Lab: Setting up Your Computing Environment"
