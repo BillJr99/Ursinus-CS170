@@ -37,9 +37,9 @@ info:
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
         three: The draft is pushed to the GitHub Classroom repository with the program and image written so far, in a clear layout, with nothing extraneous
       - description: Naming
-        one: 'Names ignore the names the assignment specifies, or are single letters or defaults such as `untitled.py`'
-        two: 'Mostly consistent names, with one wrong required name or one name that breaks your convention'
-        three: 'Every name the assignment specifies is used exactly, and all other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
+        one: 'Names do not match what the assignment specifies, or are single letters or defaults such as `untitled.py`'
+        two: 'Mostly consistent names, with one wrong required name or one name that breaks your own convention'
+        three: 'Every name the assignment specifies is used exactly, and all other names follow a convention you choose and apply consistently; commit messages describe each change'
   rubric:
     - weight: 8
       description: Planning question answered in the README
@@ -49,7 +49,7 @@ info:
       proficient: The README writes down the steps the turtle needs (forward, left, right with distances and angles) to get from the top arrow to the bottom arrow of maze 1, and says how the plan was compared with a partner and revised
     - weight: 10
       description: Maze 1 solution
-      preemerging: The maze 1 program does not run, or the turtle makes no meaningful progress
+      preemerging: The maze 1 program does not run, or the turtle makes no real progress
       beginning: The turtle moves into maze 1 but leaves the path (a wrong angle or distance) and does not reach the exit
       progressing: The turtle reaches the exit of maze 1 but clips a wall corner, or the start position needed a small fix
       proficient: The turtle travels from the entry arrow to the exit arrow of maze 1 without crossing any wall, using forward, left and right
@@ -121,10 +121,10 @@ info:
       proficient: Each maze has its own Python file next to its image in the repository root, and the README comes first in the listing of what to run; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
-      proficient: 'The images are `maze1.png` through `maze4.png`, no file is named `turtle.py` (that would shadow the library), and any other names follow a reasonable convention of your choosing, applied consistently (including the program file names); commit messages describe each change'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
+      proficient: 'The images are `maze1.png` through `maze4.png`, no file is named `turtle.py` (that would shadow the library), and any other names follow a convention you choose and apply consistently (including the program file names); commit messages describe each change'
     - weight: 10
       description: Use of first-draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.

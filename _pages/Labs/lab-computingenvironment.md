@@ -98,9 +98,9 @@ info:
       proficient: The project folder contains only `main.py` and the README, with the README easy to find; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'The program is named `main.py` and the README is named `README`, as the page directs'
     
 tags:
@@ -153,9 +153,9 @@ Go to the `View - Command Palette` menu.  Type `Archive Folder` into the menu at
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
+- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
 - Files in the ZIP: `main.py` and the README (named `README`), exported with `Archive Folder`.
-- Also publish the project to your GitHub account and add the instructor as a collaborator, as described above; the grading checks the repository as well as the ZIP.
+- Also publish the project to your GitHub account and add the instructor as a collaborator, as described above; we also check the repository.
 - Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
 - This is an individual lab (you may talk with your buddy, but your submission must be your own).

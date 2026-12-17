@@ -45,7 +45,7 @@ info:
       preemerging: No answer
       beginning: A delay is given with no reasoning
       progressing: A delay is given with weak reasoning
-      proficient: The README gives the delay and why it is appropriate
+      proficient: The README gives the delay and why you chose it
     - weight: 8
       description: Change in RSSI computed and shown
       preemerging: The difference is not computed
@@ -69,7 +69,7 @@ info:
       preemerging: The program is a tangle of disconnected blocks or default names, and cannot be followed
       beginning: Several stray blocks or poorly named variables make the program hard to read
       progressing: One stray block or one unclear or unused variable remains
-      proficient: Blocks are grouped by event (on start, on button, forever), each group does one job, there are no stray or disconnected blocks, variables have meaningful names, and no variable is unused
+      proficient: Blocks are grouped by event (on start, on button, forever), each group does one job, there are no stray or disconnected blocks, variables have clear names, and no variable is unused
     - weight: 5
       description: Submitted on time
       preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
@@ -108,10 +108,10 @@ info:
       proficient: Blocks are grouped by event, with the receive, send and threshold logic each in its own group; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
-      proficient: 'Every name the assignment specifies is used exactly, and any other names follow a reasonable convention of your choosing, applied consistently (including the file name and variables such as `frequency` and `difference`)'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
+      proficient: 'Every name the assignment specifies is used exactly, and any other names follow a convention you choose and apply consistently (including the file name and variables such as `frequency` and `difference`)'
     
 tags:
   - microbit
@@ -142,7 +142,7 @@ Create a new variable to represent the change in RSSI between the prior signal s
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
+- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
 - Files in the ZIP: the micro:bit program (the project file or a snapshot of your blocks) and the README.
 - Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
 - Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.

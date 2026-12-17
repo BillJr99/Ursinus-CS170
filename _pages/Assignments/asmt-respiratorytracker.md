@@ -41,9 +41,9 @@ info:
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
         three: The draft is pushed to the GitHub Classroom repository with the program and `respiratoryexample.csv`, in a clear layout, with nothing extraneous
       - description: Naming
-        one: 'Names ignore the names the assignment specifies, or are single letters or defaults such as `untitled.py`'
-        two: 'Mostly consistent names, with one wrong required name or one name that breaks your convention'
-        three: 'Every name the assignment specifies is used exactly, and all other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
+        one: 'Names do not match what the assignment specifies, or are single letters or defaults such as `untitled.py`'
+        two: 'Mostly consistent names, with one wrong required name or one name that breaks your own convention'
+        three: 'Every name the assignment specifies is used exactly, and all other names follow a convention you choose and apply consistently; commit messages describe each change'
   rubric:
     - weight: 7
       description: Read the CSV into parallel lists
@@ -137,10 +137,10 @@ info:
       proficient: Constants come first, then functions, then the main flow; the CSV is next to the program so a fresh clone runs; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
-      proficient: 'Functions are named `moving_average` and `find_peaks`, the constants are `SAMPLE_RATE`, `WINDOW_SIZE` and `MIN_SPACING`, variables like `times` and `ys` match the page, and any other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
+      proficient: 'Functions are named `moving_average` and `find_peaks`, the constants are `SAMPLE_RATE`, `WINDOW_SIZE` and `MIN_SPACING`, variables like `times` and `ys` match the page, and any other names follow a convention you choose and apply consistently; commit messages describe each change'
     - weight: 10
       description: Use of first-draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.

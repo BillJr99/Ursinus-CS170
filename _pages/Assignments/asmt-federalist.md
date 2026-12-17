@@ -105,10 +105,10 @@ info:
       proficient: Reading, counting, predicting and plotting are separate functions in a logical order, with the main flow at the bottom; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
-      proficient: 'Functions are named as the page does (`get_federalist_paper`, `count_words_fast`, `predict_author`), and any other names follow a reasonable convention of your choosing, applied consistently; commit messages describe each change'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
+      proficient: 'Functions are named as the page does (`get_federalist_paper`, `count_words_fast`, `predict_author`), and any other names follow a convention you choose and apply consistently; commit messages describe each change'
       
 tags:
   - python

@@ -130,10 +130,10 @@ info:
       proficient: The source, tests, data and README are laid out in clear folders, with `main` easy to find; the layout is easy to follow, files are grouped logically and formatting is consistent
     - weight: 4
       description: Naming
-      preemerging: 'Names ignore the names the assignment specifies, or are default names such as `untitled.py`'
-      beginning: 'Several names do not follow the assignment, or no consistent naming convention is evident (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: one name the assignment specifies is wrong, or one name breaks your own convention'
-      proficient: 'Every name the assignment specifies is used exactly, and files, functions and variables follow a reasonable convention of your choosing, applied consistently (for example a `test_` prefix for test files if your test tool expects it); each member''s commits say what changed'
+      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
+      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
+      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
+      proficient: 'Every name the assignment specifies is used exactly, and files, functions and variables follow a convention you choose and apply consistently (for example a `test_` prefix for test files if your test tool expects it); each member''s commits say what changed'
 
 tags:
   - project
