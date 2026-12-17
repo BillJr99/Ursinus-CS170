@@ -1,7 +1,7 @@
 {
  "course": "cs170",
  "site": "https://billjr99.github.io/Ursinus-CS170",
- "built": "2026-12-17 21:31",
+ "built": "2026-12-17 22:26",
  "examples": [
   {
    "id": "cs170-activity-datapython-1",
@@ -708,7 +708,7 @@
    "viz": "plain",
    "lang": "python",
    "page": "_pages/Assignments/asmt-computerart.md",
-   "line": 79,
+   "line": 154,
    "page_url": "https://billjr99.github.io/Ursinus-CS170/Assignments/asmt-computerart",
    "error": null,
    "steps": 0,
@@ -722,7 +722,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Labs/lab-storytelling.md",
-   "line": 93,
+   "line": 177,
    "page_url": "https://billjr99.github.io/Ursinus-CS170/Labs/lab-storytelling",
    "error": null,
    "steps": 8,
