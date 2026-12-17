@@ -8,7 +8,7 @@ instructorgithub: BillJr99
 
 info:
   coursenum: CS170
-  points: 50
+  points: 100
   goals:
     - To set up the computing tools needed for CS170
   rubric:
@@ -152,5 +152,12 @@ Go to the `File - New Text File` menu, and type your name and a README describin
 Go to the `View - Command Palette` menu.  Type `Archive Folder` into the menu at the top to export your project.  It will be saved as a zip file just outside of the folder you created (i.e., on your desktop).
 
 ## What to Turn In
+
+- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files will lose points.
+- Files in the ZIP: `main.py` and the README (named `README`), exported with `Archive Folder`.
+- Also publish the project to your GitHub account and add the instructor as a collaborator, as described above; the grading checks the repository as well as the ZIP.
+- Naming: use the file names this page gives. Before you export, name your project folder `computingenvironment-<lastname>` so the ZIP is named the same (for example `computingenvironment-smith.zip`), and use short descriptive lowercase names for your Python files.
+- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
+- This is an individual lab (you may talk with your buddy, but your submission must be your own).
 
 When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.** 

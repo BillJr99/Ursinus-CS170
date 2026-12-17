@@ -256,6 +256,12 @@ As a summary, here is what to do.  You might want to write a separate program (f
 
 ## What to Turn In
 
+- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
+- Files in the repository: every Python program for key generation, encryption, decryption and cracking (for example `keygen.py`, `encrypt.py`, `decrypt.py`, `crack.py`), and `README.md`.
+- Naming: use the file and function names this page gives. Where the page gives none, use short descriptive lowercase names such as `<assignment>-<lastname>.py`.
+- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
+- This is an individual assignment: you submit your own repository.
+
 When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (all of your Python programs and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
 
 ## Before You Submit: Self-Check

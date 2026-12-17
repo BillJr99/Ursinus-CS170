@@ -214,6 +214,7 @@ schedule:
   - dtitle: "Programming Assignment: Warmup Due"
     dlink: "./Assignments/Warmup"
     points: 10   
+    rubricpath: "_pages/Assignments/asmt-warmup.md"
 - week: "1"
   date: "1"
   title: "Lab: Setting up Your Computing Environment"

@@ -148,6 +148,15 @@ It is best if one's first draft is not also the final draft, especially as your 
 
 It is **highly recommended** that you review your first draft with a [Writing Fellow from the Writing and Speaking Center](https://www.ursinus.edu/offices/center-for-writing-and-speaking/).  Based on this feedback and the feedback from your instructor (and possibly from classmates), revise your report into a final draft.  
 
+## What to Turn In
+
+- This project has three stages that share one grading rubric: the proposal (20 points), the first draft (30 points) and the final draft (50 points). Submit each stage as its own submission, and say which stage it is in the file name: `proposal`, `first-draft` or `final-report`, followed by your last name (for example `proposal-smith`).
+- Proposal: one document with the names of all members (1 or 2), a summary of the project, and each member's responsibilities. Each member emails this identical document to the instructor by the proposal deadline, and submits it in Canvas as a written submission.
+- First draft: your written draft, showing real progress toward your conclusion, submitted in Canvas as one submission.
+- Final draft: your complete report, plus the link to where you shared the project on a public forum (a website, GitHub repository, article, paper submission, podcast or similar), submitted in Canvas as one submission. Make sure every attachment and link opens.
+- Format: a PDF or Word document for written work. If you use GitHub, add a `.gitignore` file and leave out build output, `__pycache__` folders, `.venv` folders, editor or operating-system files, old copies, and passwords or keys.
+- Teams: show in the report what each member contributed. One member may submit for the group only if the report names every member; otherwise each member submits.
+
 ## Before You Submit: Self-Check
 
 Before you submit your final draft, walk through this checklist - if you can check every box, you're in great shape!

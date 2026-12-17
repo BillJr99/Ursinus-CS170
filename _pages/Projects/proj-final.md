@@ -166,6 +166,15 @@ Should a member of the team fail to participate to the standards set in the prop
 
 See [this video](../Modules/Github/Module) for more information on using Git as a version control system to synchronize your project with your partners, and [this video](https://www.youtube.com/watch?v=5rgp8HkRTzc) for a tutorial on using Git with NetBeans.
 
+## What to Turn In
+
+- Proposal stage: one text document with the names of all team members (2 or 3), a summary of the project, and each member's responsibilities. Every member emails this identical document to the instructor for approval, by the proposal deadline.
+- Final stage: submit by pushing to the one repository your team created from the GitHub Classroom link. Your team's latest pushed commit before the deadline is graded. Only one repository per team: no duplicates or forks.
+- Files in the repository: your Python source, the input text file your program reads, your unit tests (files named with a `test_` prefix), `README.md` (list every team member and explain how to run the program), and your presentation materials if you post them (put them in the repository).
+- Naming: meaningful names in consistent case; each member's commits describe what changed. If the page gives no name, use short descriptive lowercase names.
+- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
+- Teams: every member must have commits in the repository. Each member also presents live to the class.
+
 ## Before You Submit: Self-Check
 
 Before your team submits, walk through this checklist together - if you can check every box, you're in great shape!

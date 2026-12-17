@@ -386,6 +386,12 @@ Your Code Quality score is informed by pylint: see the [Code Quality and Linting
 
 ## What to Turn In
 
+- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
+- Files in the repository: your program, `respiratoryexample.csv`, and `README.md` (stating the window size, threshold and minimum spacing you chose).
+- Naming: use the file and function names this page gives. Where the page gives none, use short descriptive lowercase names such as `<assignment>-<lastname>.py`.
+- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
+- This is an individual assignment: you submit your own repository.
+
 When you're done, write a `README.md` for your project in your repository, and commit and push all of your files to GitHub; your latest pushed commit is your submission.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program  - including the window size, threshold, and minimum spacing you settled on, and why.  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
 
 ## Before You Submit: Self-Check
