@@ -31,6 +31,109 @@ info:
     - "Variable and function names are meaningful and consistently written in terms of character case"
     d:
     - "Each member of the group makes meaningful contributions to the implementation of the project, demonstrated through version control commits or comments in the code"
+  rubric:
+    - weight: 8
+      description: Proposal and approval
+      preemerging: No proposal was submitted, or the project has no connection to it
+      beginning: The proposal was sent but not approved before work began, or the project differs from it in a large way
+      progressing: The proposal was sent and approved late, or the final project differs from it in a small way
+      proficient: 'Proposal: each member emailed the same document (names, project summary, responsibilities) and the professor approved it. Final: the project matches the approved proposal'
+    - weight: 3
+      description: Group size
+      preemerging: Group is not stated
+      beginning: A group of one
+      progressing: The group differs from the approved group without notice
+      proficient: The group has at least 2 and no more than 3 members, as approved
+    - weight: 9
+      description: Reads a text file into a list, dictionary or class
+      preemerging: No file is read
+      beginning: The data is typed into the code, not read
+      progressing: The file is read, but only partly used (for example read and then ignored)
+      proficient: The program reads a text file at run time and uses it to initialize a list, dictionary or class, and the file is in the repository
+    - weight: 6
+      description: Loop and conditional
+      preemerging: Neither is present
+      beginning: Both are present but trivial
+      progressing: One of the two is present, or one is trivial
+      proficient: The project includes a loop and a conditional that do real work in the program
+    - weight: 7
+      description: Functions break up the work
+      preemerging: No functions
+      beginning: Most of the work is in one long block with one function
+      progressing: Functions exist, but `main` still does a lot
+      proficient: Functions split the work so that the main function is small, and each function does one job
+    - weight: 9
+      description: Unit tests with boundary cases
+      preemerging: No unit tests
+      beginning: A few tests exist, or several fail
+      progressing: Tests exist for most functions, or boundaries are missing
+      proficient: Unit tests exist for each function, with multiple tests per function including boundary inputs, and all tests pass
+    - weight: 8
+      description: Presentation
+      preemerging: No presentation
+      beginning: Only some members speak
+      progressing: One member has a very small speaking role, or the demo is partly shown
+      proficient: Every member has a speaking role in the live presentation, and the presentation shows the project working
+    - weight: 8
+      description: Each member's contributions in version control
+      preemerging: No contributions are visible
+      beginning: Most of the work is committed by one member
+      progressing: One member's contributions are small or arrive in one commit
+      proficient: Every member's meaningful contributions show in commits, or comments with initials, and the commit history is spread over time
+    - weight: 6
+      description: Runs on a fresh clone
+      preemerging: It does not run
+      beginning: It runs only after several fixes
+      progressing: It runs after one small fix, such as a missing file or install step
+      proficient: The program runs from top to bottom on a fresh clone of the repository, following the README
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks); every team member is listed in the README and has commits
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` describes the project, who did what, how to install what is needed and how to run it and the tests, and every function has a comment or docstring stating its purpose, inputs and output; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: Python source, the input text file, unit tests, `README.md`, and the presentation materials if posted (for the proposal: the single emailed proposal document)'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files, or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: The source, tests, data and README are laid out in clear folders, with `main` easy to find; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Files, functions and variables have meaningful names in consistent case (for example `test_` for test files), and each member's commits say what changed; commit messages describe each change
 
 tags:
   - project

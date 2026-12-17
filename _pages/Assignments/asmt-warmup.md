@@ -13,6 +13,91 @@ info:
   submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on Microsoft Teams if you have a question or want to say hello, but that is optional."
   vpn: false
   points: 10
+  rubric:
+    - weight: 14
+      description: Personal survey answers
+      preemerging: Few or none of the survey questions are answered
+      beginning: About half of the survey questions are answered
+      progressing: Most survey questions are answered, with one or two skipped
+      proficient: Every survey question (name and pronouns, reason for the course, major, plans, experience, excitement, worries, fun fact, anything else, pseudonym, department events) has an answer in the Canvas submission
+    - weight: 6
+      description: Headshot attached
+      preemerging: No headshot
+      beginning: A picture is mentioned but not attached
+      progressing: A picture is attached but does not show the face clearly, or is hard to open
+      proficient: A headshot picture is attached to the Canvas submission and opens
+    - weight: 8
+      description: Introduction post
+      preemerging: No introduction
+      beginning: A post is made on the wrong forum
+      progressing: A post is made, but is only a line with nothing about you
+      proficient: A short introduction and hello is posted on the Canvas Introductions discussion forum
+    - weight: 6
+      description: Reply to a classmate
+      preemerging: No reply
+      beginning: A reply is posted to your own post
+      progressing: A reply is posted but says only 'hi'
+      proficient: A reply is posted to at least one classmate's introduction, preferably one that had no reply
+    - weight: 12
+      description: Syllabus true/false questions
+      preemerging: One or none is answered correctly, or the questions are not answered
+      beginning: Two or three of five are answered correctly
+      progressing: Four of five are answered correctly
+      proficient: Syllabus questions 1 to 5 (collaboration, incompletes) are answered true or false, and all agree with the syllabus
+    - weight: 12
+      description: Syllabus short questions
+      preemerging: One or none is answered correctly, or the questions are not answered
+      beginning: Two or three of five are answered correctly
+      progressing: Four of five are answered correctly
+      proficient: Syllabus questions 6 to 10 (help room, office hours, tutoring link, late deduction per day, slack days) are answered and all agree with the syllabus
+    - weight: 14
+      description: Syllabus Quiz
+      preemerging: The quiz is not taken, or three or more answers are incorrect
+      beginning: The quiz is taken with two answers incorrect
+      progressing: The quiz is taken with one answer incorrect
+      proficient: The Syllabus Quiz is taken in Canvas and answered correctly on the late, closing, On-Time Submissions and final exams week policies
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted in Canvas, or the submission cannot be opened
+      beginning: Submitted in the wrong place or form (for example answers sent only by message, or split across several submissions) so some parts must be hunted for
+      progressing: Submitted in Canvas in one submission, with a minor slip such as one attachment that will not open or a missing link
+      proficient: Everything is submitted in Canvas as the page directs, as one submission, and every attachment and link opens
+    - weight: 5
+      description: Documentation
+      preemerging: Answers are missing or cannot be matched to the questions
+      beginning: Answers are brief or unlabeled, so the reader must guess which question each one answers
+      progressing: Answers are mostly complete and clear, with one item that is vague or unlabeled
+      proficient: Survey and syllabus answers are in one numbered list that matches the numbering on the page, so each answer can be matched to its question without guessing. No README or code documentation is needed
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: Your survey and syllabus answers, the headshot image, and (in Canvas) the Introductions post, the reply and the Syllabus Quiz'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: unrelated files, duplicate attachments, or private information beyond what the questions ask, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Answers are numbered in the page's order, grouped as survey first and syllabus second; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: The headshot has a clear file name (for example your last name), and each answer is labeled with the question number
   
 tags:
   - introduction

@@ -10,24 +10,96 @@ info:
   goals:
     - To debug a Python program and to fix errors
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 6
+      description: Part 1 program entered
+      preemerging: No program is entered
+      beginning: Only part of the program is entered
+      progressing: The program is entered with a typo that you corrected
+      proficient: The GPA program from the page is entered in a new project and runs
+    - weight: 12
+      description: Debugger use explained
+      preemerging: The debugger is not described
+      beginning: The README says only that a breakpoint was used
+      progressing: The README mentions the debugger, but is vague about the watch values
+      proficient: The README says where you set the breakpoint (line 19), what the `Watch` panel showed for `totalcredits` and `gradepoints`, and answers how these produce a GPA of 3.5
+    - weight: 14
+      description: Part 1 bug fixed
+      preemerging: The bug is not fixed
+      beginning: A fix is attempted, but the result is still wrong
+      progressing: The program is fixed for that case but still wrong for another
+      proficient: The fixed program reports 3.5 for a 4 credit A and a 4 credit B, and the README says which line changed
+    - weight: 8
+      description: Part 2 stepping through
+      preemerging: Stepping is not described
+      beginning: Stepping is mentioned in one sentence
+      progressing: Stepping is described, but not what the watch showed
+      proficient: A breakpoint is set at line 4, a watch for `temperature` is added, and the README says what you saw when stepping over each line at 75
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+      description: Part 2 first bug fixed
+      preemerging: The bug is not fixed
+      beginning: A change is made but the output is still wrong
+      progressing: The bug is partly fixed
+      proficient: The wrong output for 75 degrees is fixed and the program prints the correct message
+    - weight: 10
+      description: Part 2 second bug fixed
+      preemerging: The bug is not fixed
+      beginning: A change is made that breaks other temperatures
+      progressing: At 72 degrees one message still prints
+      proficient: At exactly 72 degrees neither the heat nor the air conditioner message prints
+    - weight: 4
+      description: Bug hunt posts
+      preemerging: Nothing is posted
+      beginning: One bug is posted
+      progressing: Two bugs are posted but one lacks the message or the fix
+      proficient: At least two bugs are posted on the discussion board, each saying syntax or logic error, the error message, the problem and the fix
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: The code is not consistently indented, is hard to read, or is mostly unused and leftover code
+      beginning: Indentation and spacing are inconsistent in several places, or unused and leftover code hurts readability
+      progressing: One place has inconsistent indentation or spacing, or one unused variable or leftover test line remains
+      proficient: Code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables or imports and no dead code; the logic is organized so each part has one job
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including what you saw in the debugger); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The fixed GPA program, the fixed temperature program, and the README'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Part 1 and Part 2 are separate files with the fixes marked by comments; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Files are named for their part (for example `gpa.py` and `temperature.py`)
     
 tags:
   - debugging

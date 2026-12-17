@@ -13,36 +13,102 @@ info:
     - To use dictionaries to associate related data in Python
     - To visualize data programmatically using a Python library
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: "The program does not run, or it fails to download the Federalist Papers text and split it into individual papers"
-      beginning: "The program runs but a core step has a logic slip, such as get_federalist_paper failing on the last paper (where there is no next FEDERALIST No. marker), papers grouped under the wrong author, or boilerplate text like PUBLIUS and the author names left in the text being analyzed"
-      progressing: "The program groups all 85 papers by author, accumulates word frequencies with count_words_fast, and predicts an author for each paper with compute_score, but one component has a minor issue: for example, the overall accuracy percentage is not computed, the joint MADISON, HAMILTON papers are not handled in their own bucket, or the top-10 bar chart does not display"
-      proficient: "The program downloads and splits all 85 papers (correctly handling the last paper and papers that cannot be found), groups them by author including the joint MADISON, HAMILTON bucket, accumulates per-author word frequencies, predicts each paper's author using compute_score and prints the prediction beside the actual author, reports the overall accuracy percentage, and displays the top-10 word frequency bar chart for each author"
     - weight: 10
-      description: Code Indentation and Spacing
-      preemerging: "Indentation and spacing are inconsistent enough to make the program hard to follow, or indentation errors inside the loops or functions prevent the program from running"
-      beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven indentation inside the paper-processing loop or around function definitions"
-      progressing: "Indentation and spacing are consistent, with only a minor adjustment needed (for example, missing blank lines between function definitions)"
-      proficient: "Indentation and spacing are consistent throughout: function and loop bodies are indented uniformly, blank lines separate each function definition, and long expressions are spaced consistently"
+      description: Reading and splitting the papers
+      preemerging: The program does not download or split the papers
+      beginning: It returns text, but often the wrong paper or extra text from the next one
+      progressing: It works for normal papers but fails on the last paper or a missing paper
+      proficient: '`get_federalist_paper` downloads the text and returns the right paper for the first paper, a middle paper, the last paper (no next marker) and a paper number that does not exist, without crashing'
+    - weight: 8
+      description: Authors found and text cleaned
+      preemerging: No author is identified
+      beginning: Only some authors are identified
+      progressing: Authors are found, but boilerplate stays in the text or the joint papers are mislabeled
+      proficient: Each paper is assigned to Madison, Hamilton or Jay (jointly authored papers go in a "MADISON, HAMILTON" bucket), and the names and "PUBLIUS" are stripped before analysis
     - weight: 10
-      description: Code Quality
-      preemerging: "The code has not been run through pylint, and there are widespread style issues such as unclear names or the paper-extraction logic copy-pasted instead of written as the get_federalist_paper function"
-      beginning: "pylint reports several warnings that were not addressed (for example, unused variables, or shadowing the built-in input name), or logic is duplicated where the planned functions (read_web, get_federalist_paper, count_words_fast, predict_author, compute_score) would do"
-      progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; the program is organized into the planned functions with descriptive snake_case names, with a few isolated style issues remaining"
-      proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): the program is organized into the planned functions (read_web, get_federalist_paper, count_words_fast, predict_author, compute_score, plot_counts), names are descriptive snake_case, and there are no unused variables or duplicated blocks"
+      description: Word frequency per author
+      preemerging: No word frequencies are computed
+      beginning: Counts are made for a single paper only
+      progressing: Counts are accumulated, but combined across authors or computed for only some papers
+      proficient: Word counts are accumulated per author across all that author's papers (with `count_words_fast`, cited to its source), as a dictionary of counts
     - weight: 10
-      description: Code Documentation
-      preemerging: "The code contains no comments, or comments are so sparse that a reader cannot follow the analysis pipeline"
-      beginning: "Some functions are commented, but key steps such as extracting a paper between its FEDERALIST No. markers or scoring an author by word-rank differences are unexplained"
-      progressing: "Comments are present for each function, but they mostly restate the code rather than explaining why (for example, why short words are excluded, or why the score is inverted with 1/score)"
-      proficient: "Every function has a comment or docstring stating its purpose, inputs, and output (with the adapted count_words_fast code cited to its source); non-obvious steps such as why short words are excluded from the counts and why the rank-difference score is inverted are explained; comments explain why, not just what"
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: "No README.md is committed to the repository, or the repository is missing the Python files needed to run the analysis"
-      beginning: "A README.md is committed, but it does not address the Follow-Up questions (modifying the program to remove the unknown paper from the training set, and what the word frequencies suggest about each author's values and collaborations), or the final version was not pushed to GitHub before the deadline"
-      progressing: "The README.md addresses the Follow-Up questions and reports the prediction accuracy, with a minor omission such as not describing how to run the program"
-      proficient: "The README.md addresses both Follow-Up questions, reports the prediction accuracy percentage, explains how to run the program and what each function does, and the final version of all files is committed and pushed to GitHub"
+      description: '`predict_author` function'
+      preemerging: There is no `predict_author` function
+      beginning: The function runs but always predicts the same author
+      progressing: The function returns a prediction but not the actual author, or uses the paper itself in the training counts
+      proficient: '`predict_author` takes the papers, author counts and a paper number, and returns the actual and predicted author, using the rank-difference score'
+    - weight: 8
+      description: Predictions for all 85 papers and accuracy
+      preemerging: No predictions are printed
+      beginning: Predictions print for a few papers
+      progressing: Predictions print for most papers, or accuracy is missing
+      proficient: A loop prints the actual and predicted author for all 85 papers and the overall accuracy percentage
+    - weight: 8
+      description: Top-10 word bar chart
+      preemerging: No chart
+      beginning: A chart is attempted but fails to display
+      progressing: The chart appears but shows only one or two authors or lacks labels
+      proficient: A bar chart shows the top 10 most common words for each of the three authors, with labeled axes and a legend or titles
+    - weight: 5
+      description: 'README: training approach'
+      preemerging: Not answered
+      beginning: The questions are answered in a sentence each
+      progressing: One of the follow-up questions is answered well
+      proficient: The README answers the Follow-Up questions about learning style without known authorship and removing the unknown paper from the training set
+    - weight: 5
+      description: 'README: writing style implications'
+      preemerging: Not discussed
+      beginning: One sentence of discussion
+      progressing: A discussion is present but generic
+      proficient: The README discusses what the results say about each author's writing style and what the limits of the method are
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each program, and explains each function you wrote (including the Follow-Up answers); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The Python program(s), the saved bar chart if you saved one, and `README.md`'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, and no copy of the downloaded book text, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Reading, counting, predicting and plotting are separate functions in a logical order, with the main flow at the bottom; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Functions are named as the page does (`get_federalist_paper`, `count_words_fast`, `predict_author`) and variables like `word_counts` say what they hold; commit messages describe each change
       
 tags:
   - python

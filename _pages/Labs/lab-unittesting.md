@@ -12,42 +12,120 @@ info:
     - To map variables to expression parameters
     - To identify and implement appropriate unit test cases
   rubric:
-    - weight: 40
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 20
-      description: Test Cases
-      preemerging: Testing was performed outside of the unit test framework, or not performed at all
-      beginning: Trivial test cases are provided in a unit test framework
-      progressing: Test cases that cover some, but not all, boundary cases and branches of the program are provided
-      proficient: Test cases that cover all boundary cases and branches of the program are provided
-    - weight: 10
-      description: Code Indentation and Spacing
-      preemerging: Code indentation and spacing are generally inappropriate or inconsistent
-      beginning: Code indentation or spacing are generally appropriate but inconsistent in a few isolated instances
-      progressing: Code indentation or spacing are appropriate or consistent, with minor adjustments needed
-      proficient: Code indentation and spacing are appropriate and consistent
-    - weight: 10
-      description: Code Quality
-      preemerging: Prior code quality feedback and style guide standards are not reflected in the submitted code to a great extent
-      beginning: Code quality conforms to several standards in the course Style Guide, and progress is demonstrated in improving code quality from prior feedback
-      progressing: Code quality conforms to the standards in the course Style Guide to a great extent, with a few identified areas of improvement
-      proficient: Code quality substantially conforms to the standards in the course Style Guide
-    - weight: 10
-      description: Code Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program; specifically, javadoc style comments are present for some functions
-      progressing: Code documentation is present that re-states the explicit code definitions
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program; specifically, javadoc style comments are present for all functions
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+    - weight: 6
+      description: 'Part 1: `main` collects input'
+      preemerging: No input is asked for
+      beginning: Only one value is asked for
+      progressing: '`main()` asks for both but one conversion is missing'
+      proficient: '`main()` asks for the annual income and the number of kids with `input`, converts them, and passes them to `computeAssistance`'
+    - weight: 5
+      description: '`computeAssistance` returns the amount'
+      preemerging: There is no function
+      beginning: The function prints rather than returns
+      progressing: The function returns the amount, but also prints inside
+      proficient: '`computeAssistance(income, numKids)` returns the aid amount from one `return` and prints nothing; `main` prints the result'
+    - weight: 6
+      description: Income above $40,000
+      preemerging: Not handled
+      beginning: Only some high incomes get no aid
+      progressing: The cutoff is off by one (for example 40,000 itself)
+      proficient: Households above $40,000 get no aid
+    - weight: 7
+      description: Income $30,000 to $40,000
+      preemerging: Not handled
+      beginning: Only one of the two child cases is right
+      progressing: Rules are right but a boundary is wrong
+      proficient: Aid is $1,000 per child for three or more children, and $500 per child for two or fewer, with both boundaries inclusive
+    - weight: 8
+      description: Income $20,000 to under $30,000
+      preemerging: Not handled
+      beginning: One case is right
+      progressing: Two of the three cases are right
+      proficient: Aid is $1,500 per child for two or more, $2,000 total for exactly one child (`==`), and none for no children
+    - weight: 5
+      description: Income under $20,000
+      preemerging: Not handled
+      beginning: The rate is wrong
+      progressing: The rate is right but a boundary is off
+      proficient: Aid is $2,100 per child
+    - weight: 4
+      description: Negative children
+      preemerging: Not handled
+      beginning: It is noticed in a comment but not handled
+      progressing: The negative case is handled in only one income band
+      proficient: A negative number of children never gives negative aid
+    - weight: 5
+      description: '`test_aid.py` runs'
+      preemerging: There is no test file
+      beginning: A test file exists but has no working test
+      progressing: The test file exists but does not run without a fix
+      proficient: '`test_aid.py` is a `unittest` class that imports `FinancialAid`, is configured in VS Code and runs'
+    - weight: 9
+      description: One test per rule and boundary
+      preemerging: Only the template test exists
+      beginning: Only a few rules are tested
+      progressing: Each rule has a test but boundaries are missing
+      proficient: There is at least one test for each rule and each boundary, such as 40,000, 30,000 and 20,000 and for a negative number of kids
+    - weight: 5
+      description: Every branch covered
+      preemerging: No branches are covered
+      beginning: Several branches are not covered
+      progressing: One branch is not covered, or one test fails
+      proficient: Every `if` and `else` block of `computeAssistance` is exercised by at least one test, and all tests pass
+    - weight: 4
+      description: README test list
+      preemerging: No list
+      beginning: A short list
+      progressing: The list is present but misses boundaries
+      proficient: The README lists the tests you planned before writing them, including boundaries and error values
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: The code is not consistently indented, is hard to read, or is mostly unused and leftover code
+      beginning: Indentation and spacing are inconsistent in several places, or unused and leftover code hurts readability
+      progressing: One place has inconsistent indentation or spacing, or one unused variable or leftover test line remains
+      proficient: Code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables or imports and no dead code; the logic is organized so each part has one job
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including your list of planned unit tests); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: `FinancialAid.py`, `test_aid.py` and the README'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: The function, `main` and the call to `main` are in `FinancialAid.py`, and the tests are in `test_aid.py` in the same folder; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: The files are named `FinancialAid.py` and `test_aid.py`, the function is `computeAssistance(income, numKids)`, the test class is `Test_Aid` and tests are named `test_aid_1`, `test_aid_2` and so on
   questions:
     - "On paper, how much financial aid would a household receive if their income is $35,000 with one child?  What questions did you have to ask to determine which rule to apply, and how did you compute the amount once you had the correct rule?"      
 

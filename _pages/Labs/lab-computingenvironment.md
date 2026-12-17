@@ -12,12 +12,96 @@ info:
   goals:
     - To set up the computing tools needed for CS170
   rubric:
-    - weight: 100
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+    - weight: 8
+      description: GitHub account created
+      preemerging: No GitHub account is evident
+      beginning: An account exists but no repository was published
+      progressing: The account exists but the repository is under a different account or name
+      proficient: A GitHub account exists, and the repository you published is under it
+    - weight: 10
+      description: Visual Studio Code and extensions
+      preemerging: VS Code is not installed
+      beginning: VS Code is installed with only one extension
+      progressing: Two of the three extensions are installed
+      proficient: VS Code is installed, and the Python, Live Share and Archiver extensions are installed, as the README or a screenshot shows
+    - weight: 10
+      description: '`main.py` created and run'
+      preemerging: No program was created
+      beginning: A file exists with another name or in another folder
+      progressing: '`main.py` is saved but its contents differ from the page, or it was not run'
+      proficient: A project folder was created, the provided code is saved as `main.py`, and it runs with the run button
+    - weight: 10
+      description: Live Share session
+      preemerging: Live Share is not addressed
+      beginning: Live Share is mentioned but not used
+      progressing: A Live Share session is described, but the added print statement is not
+      proficient: The README says you joined or hosted a Live Share session with a partner and added your own print statement to their project
+    - weight: 12
+      description: Project published to GitHub
+      preemerging: The project is not on GitHub
+      beginning: The repository exists but is empty
+      progressing: The repository exists but is missing the latest commit or a file
+      proficient: The project was published from Source Control to GitHub with a commit message, and the repository shows `main.py` on github.com
+    - weight: 10
+      description: Instructor added as collaborator
+      preemerging: The repository is not shared with the instructor
+      beginning: Collaboration is mentioned but not set up
+      progressing: A collaborator is added with a wrong username, so the invitation cannot be accepted
+      proficient: The instructor's GitHub account is added as a collaborator under Settings, then Collaborators
+    - weight: 6
+      description: README created
+      preemerging: There is no README
+      beginning: The README is blank
+      progressing: A README exists with a name but no description
+      proficient: A README with your name and a description of what you did is saved with the project
+    - weight: 6
+      description: Project exported as ZIP
+      preemerging: No ZIP was exported
+      beginning: A ZIP exists of the wrong folder
+      progressing: A ZIP exists, but a file is missing from it
+      proficient: The project was exported with `Archive Folder` to a ZIP file that contains `main.py` and the README
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` has your name, answers every bolded question on the page, and describes each step you completed (VS Code, extensions, Live Share, GitHub, sharing) and the address of your GitHub repository; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: `main.py` and the README inside one ZIP made with `Archive Folder`'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: The project folder contains only `main.py` and the README, with the README easy to find; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: The program is named `main.py` and the README is named `README`
     
 tags:
   - computing

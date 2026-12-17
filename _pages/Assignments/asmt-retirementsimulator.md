@@ -14,56 +14,131 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
+      - description: Plan
+        one: No plan yet
+        two: 'A plan with gaps: some steps, but not how you will test them'
+        three: 'A clear plan in the README: the steps, the data you need, and how you will check it works'
+      - description: Working start
+        one: No simulation runs yet
+        two: The pi estimator runs but the estimate is wrong, or the retirement part is not started
+        three: The pi estimator runs and prints an estimate for a given N
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: The draft is 3 or more days late, or never submitted
+        two: The draft is 1 to 2 days late
+        three: The draft is submitted by its due date
+      - description: Documentation
+        one: There is no README or notes, and the code has no comments
+        two: Some notes or comments exist, but they leave out how to run the draft or what is still unfinished
+        three: A README or notes say what works, what does not work yet and how to run the draft, and each section written so far has comments
+      - description: Files and organization
+        one: The draft is not on GitHub, or the repository is missing files or cluttered
+        two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
+        three: The draft is pushed to the GitHub Classroom repository with the Part 1 program, in a clear layout, with nothing extraneous
+      - description: Naming
+        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
+        two: Mostly meaningful names, with one wrong file name or one unclear name
+        three: Files and variables have meaningful names, with the plot saved or named `portfolio_history`, and commit messages describe each change
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: "The programs do not run, or neither the pi estimation nor the retirement simulation produces output"
-      beginning: "The programs run but a core calculation has a logic slip, such as forgetting to multiply the inside-circle ratio by 4, testing the dart condition x**2 + y**2 <= 1 incorrectly, or failing to subtract the annual spending S at the start of each simulated year"
-      progressing: "The pi estimation and the single retirement simulation both produce correct results for the required inputs, but one component has a minor issue: for example, the multi-trial version does not re-initialize the starting balance for each new trial, the run-out-of-money case does not exit both the day and year loops, or portfolio_history is not built correctly so the plot is empty or wrong"
-      proficient: "The pi estimator approximates pi for N = 100 through 1,000,000 dart throws and prints the approximation, absolute error, and percentage error; the retirement simulation subtracts annual spending, applies a random daily change between -P_down and P_up, and stops correctly (reporting the day and year) when money runs out; and the k-trial version re-initializes its variables each trial, reports the percentage of successful trials, and builds portfolio_history for the matplotlib plot"
-    - weight: 9
-      description: Code Indentation and Spacing
-      preemerging: "Indentation and spacing are inconsistent enough to make the programs hard to follow, or indentation errors in the nested year and day loops prevent the programs from running"
-      beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven indentation inside the nested trial, year, and day loops"
-      progressing: "Indentation and spacing are consistent, with only a minor adjustment needed (for example, missing blank lines between the initialization and simulation sections)"
-      proficient: "Indentation and spacing are consistent throughout: each level of the trial, year, and day loops is indented one level deeper than the last, operators are consistently spaced, and blank lines separate the initialization, simulation, and output sections"
-    - weight: 9
-      description: Code Quality
-      preemerging: "The code has not been run through pylint, and there are widespread style issues such as unclear names or the simulation logic copy-pasted between the single-trial and multi-trial versions"
-      beginning: "pylint reports several warnings that were not addressed (for example, unused variables or imports left over from experimenting)"
-      progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; names like count_inside, percent_error, and portfolio_history are descriptive snake_case, with a few isolated style issues remaining"
-      proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names such as count_inside and portfolio_history, no unused variables, and the simulation logic written once rather than copy-pasted between the single-trial and multi-trial versions"
-    - weight: 9
-      description: Code Documentation
-      preemerging: "The code contains no comments, or comments are so sparse that a reader cannot follow the simulation logic"
-      beginning: "Some sections are commented, but key steps such as the dart-inside-the-circle test or the yearly spending subtraction are unexplained"
-      progressing: "Comments are present at each major step, but they mostly restate the code rather than explaining why (for example, why the ratio is multiplied by 4, or why variables are re-initialized each trial)"
-      proficient: "Every function has a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as why the inside-circle ratio approximates pi/4 and why the balance variables must be re-initialized at the start of each trial are explained; comments explain why, not just what"
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: "No README.md is committed to the repository, or the repository is missing the simulation programs or the required plots"
-      beginning: "A README.md is committed, but it is missing the output table, one of the plots, or the answers to the bolded questions (the areas of the square and circle, and how accuracy improves as N increases), or the final version was not pushed to GitHub before the deadline"
-      progressing: "The README.md includes the output table, both plots, and answers to the bolded questions, with a minor omission such as a missing row of the table or a brief discussion paragraph"
-      proficient: "The README.md includes the output table for all five values of N, the percentage-error plot, the portfolio balance plot with a paragraph discussing the patterns you observe, answers to both bolded questions, a description of how to run the programs, and the final version of all files is committed and pushed to GitHub"
-      
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: Pi estimator (Part 1)
+      preemerging: There is no pi estimator
+      beginning: The program draws points but the estimate is not computed correctly
+      progressing: The estimator works, but the points are generated in the wrong range or the count has an off-by-one
+      proficient: The program asks for `N`, draws N random points in the square, counts those inside the circle, and prints the estimate of pi (4 times the fraction inside)
+    - weight: 6
+      description: Pi results table
+      preemerging: There is no results table
+      beginning: Only one or two values of N are recorded
+      progressing: The table has most values of N, or lacks one error column
+      proficient: The output table lists the approximation, absolute error and percentage error for N = 100, 1,000, 10,000, 100,000 and 1,000,000
+    - weight: 7
+      description: Pi README and error plot
+      preemerging: Neither is included
+      beginning: A sentence of discussion with no plot, or a plot with no discussion
+      progressing: The discussion or plot is present, but not both fully
+      proficient: The README gives the areas of the square and circle, discusses why accuracy improves as N grows and how percentage error changes, and includes the percentage-error plot
+    - weight: 10
+      description: Single retirement simulation (Part 2, Step 1)
+      preemerging: There is no single simulation
+      beginning: The simulation runs but its balance does not change in a sensible way
+      progressing: The simulation runs, but spending or the daily change is applied wrongly, or the day and year are not reported
+      proficient: The simulation subtracts spending each year, applies a random daily change, and reports the day and year if the money runs out
+    - weight: 9
+      description: Multiple simulations (Step 2)
+      preemerging: There is no multi-trial version
+      beginning: A loop repeats the simulation but results are not counted
+      progressing: Trials run, but state carries over between trials or only a count is printed
+      proficient: Multiple trials re-initialize the balance variables at the start of each trial, and the program prints the number and percentage of successful trials
+    - weight: 6
+      description: Portfolio history plot (Part 3)
+      preemerging: There is no plot
+      beginning: The plot data is collected but the plot does not display
+      progressing: A plot displays, but axes are unlabeled or only one trial appears
+      proficient: A `portfolio_history` plot displays balances over time for the trials, with labeled axes
+    - weight: 6
+      description: README plot discussion
+      preemerging: No discussion is included
+      beginning: One sentence about the plot
+      progressing: The paragraph is present but only describes, with no explanation
+      proficient: The README includes the plot and a paragraph discussing the patterns (for example the spread of outcomes and the trials that run out)
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each program, and explains each function you wrote (including the plots); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The Python programs for Part 1, Part 2 and Part 3, the saved plots, and `README.md` with the results table'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: One file per part (or one sectioned file), with the plots and README in the root of the repository; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Programs are named by part (for example `pi_estimator.py`, `retirement.py`), the plot is `portfolio_history`, and variables like `balance`, `trials` and `N` say what they hold; commit messages describe each change
+    - weight: 10
+      description: Use of first-draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
+      beginning: The feedback is mentioned, but the revision changes little.
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
 tags:
   - python
   - numeric

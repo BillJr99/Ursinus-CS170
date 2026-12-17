@@ -11,24 +11,84 @@ info:
     - To explore ubiquitous sensors and actuators via the Internet-of-Things
     - To design an algorithm for an agruicultural solution
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+    - weight: 8
+      description: Built from the Social Vicinity program
+      preemerging: The program is unrelated to it
+      beginning: Only some blocks resemble it
+      progressing: The program is based on it, but one of those parts is removed or broken
+      proficient: The program starts from the Social Vicinity radio program and keeps its radio group and signal strength reading
+    - weight: 14
+      description: Signal strength threshold
+      preemerging: No threshold is used
+      beginning: The signal is read but never compared
+      progressing: A threshold is used but hard-coded in the comparison
+      proficient: The program checks when the signal strength crosses a threshold stored in a named variable
+    - weight: 14
+      description: Duration condition
+      preemerging: No duration is used
+      beginning: The duration is mentioned but the alarm fires immediately
+      progressing: A duration is used, but it does not reset
+      proficient: The alarm waits until the signal has crossed the threshold for a set period of time, and resets when the signal goes back across it
+    - weight: 12
+      description: Audible alarm
+      preemerging: No alarm sounds
+      beginning: A sound is coded but never triggered
+      progressing: The alarm sounds, but also at wrong times
+      proficient: A sound or tone plays when both the threshold and duration are satisfied, and stops afterward
+    - weight: 16
+      description: 'README: how you chose the threshold and time'
+      preemerging: No answer
+      beginning: The README gives numbers with no reasoning
+      progressing: The README gives a threshold and time but not what was measured
+      proficient: 'The README answers the bolded question: how you chose the threshold and time, what you measured at the chosen distance (for example two inches), and the measurement you obtained'
+    - weight: 8
+      description: Program tidiness and structure
+      preemerging: The program is a tangle of disconnected blocks or default names, and cannot be followed
+      beginning: Several stray blocks or poorly named variables make the program hard to read
+      progressing: One stray block or one unclear or unused variable remains
+      proficient: Blocks are grouped by event (on start, on button, forever), each group does one job, there are no stray or disconnected blocks, variables have meaningful names, and no variable is unused
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including the measurements behind your threshold and time); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The micro:bit program (project file or snapshot of the blocks) and the README'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Blocks are grouped by event, with the radio receive, threshold and alarm logic in separate groups; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: The file has a descriptive name, and variables are named for what they hold (for example `threshold`, `seconds_near`)
     
 tags:
   - microbit

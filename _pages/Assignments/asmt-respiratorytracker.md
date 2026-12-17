@@ -16,56 +16,137 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
+      - description: Plan
+        one: No plan yet
+        two: 'A plan with gaps: some steps, but not how you will test them'
+        three: 'A clear plan in the README: the steps, the data you need, and how you will check it works'
+      - description: Working start
+        one: The program does not read the file yet
+        two: The file is read but the lists or the moving average are wrong
+        three: The CSV is read into parallel lists (header skipped) and the first times and y values print
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: The draft is 3 or more days late, or never submitted
+        two: The draft is 1 to 2 days late
+        three: The draft is submitted by its due date
+      - description: Documentation
+        one: There is no README or notes, and the code has no comments
+        two: Some notes or comments exist, but they leave out how to run the draft or what is still unfinished
+        three: A README or notes say what works, what does not work yet and how to run the draft, and each section written so far has comments
+      - description: Files and organization
+        one: The draft is not on GitHub, or the repository is missing files or cluttered
+        two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
+        three: The draft is pushed to the GitHub Classroom repository with the program and `respiratoryexample.csv`, in a clear layout, with nothing extraneous
+      - description: Naming
+        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
+        two: Mostly meaningful names, with one wrong file name or one unclear name
+        three: The functions are `moving_average` and `find_peaks`, constants are in capitals, and files have descriptive names, and commit messages describe each change
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: "The program fails to run, or one or more core components (file reading into parallel lists, moving average smoothing, peak detection with threshold and spacing filters, BPM computation) is absent or does not execute"
-      beginning: "The program runs and reads the CSV into parallel lists, but the smoothing or peak detection contains a logic error (for example, an incorrect window average, a missing threshold or spacing check, or an off-by-one) that produces a clearly incorrect breath count on the provided sample file"
-      progressing: "The program reports approximately correct BPM values (near 20, 12, and 15 for the three segments of the provided sample file), but one component would fail in a more general case; for example, the moving average mishandles the ends of the list, the minimum-spacing filter is hard-coded to this file's peak positions, or the low-rate alert does not trigger correctly at the 12 BPM segment"
-      proficient: "All components are correctly implemented and clearly separated (functions for smoothing and peak finding): the CSV is read into parallel time and y lists skipping the header, the moving average is computed correctly for the chosen window size, local maxima are detected and filtered by both a height threshold and a minimum spacing, the reported BPM values are approximately 20, 12, and 15 for the three segments of the sample file with no hard-coded answers, and the low-rate alert triggers during the 12 BPM segment"
+    - weight: 7
+      description: Read the CSV into parallel lists
+      preemerging: The file is not read
+      beginning: The file is opened but the lists are not filled correctly
+      progressing: The data is read, but the header is not skipped or one column is left as text
+      proficient: The program reads `respiratoryexample.csv`, skips the header row, converts each value with `float()`, and fills parallel `times` and `ys` lists
+    - weight: 8
+      description: '`moving_average` function'
+      preemerging: There is no `moving_average` function
+      beginning: The function returns a list, but the averages are incorrect
+      progressing: The averages are right in the middle but wrong at the ends of the list
+      proficient: '`moving_average(values, window)` returns the values in the page''s worked example table for the example list and window 3, and handles the ends of the list'
+    - weight: 8
+      description: '`find_peaks` function and threshold'
+      preemerging: There is no peak detection
+      beginning: Local maxima are found with no threshold, so noise adds false peaks
+      progressing: Peaks are found, but the threshold is hard-coded or one extra peak appears in the worked example
+      proficient: '`find_peaks` finds local maxima above a height threshold computed from the smoothed data (halfway between max and min), and returns exactly one peak for the worked example'
+    - weight: 6
+      description: Minimum spacing filter
+      preemerging: There is no spacing filter
+      beginning: A spacing value is defined but not used
+      progressing: A spacing filter exists but allows duplicates in some cases
+      proficient: Candidate peaks closer together than `MIN_SPACING` samples are rejected, so only one peak is kept per breath
     - weight: 9
-      description: Code Indentation and Spacing
-      preemerging: "Indentation is inconsistent enough that the program's structure cannot be followed, or the program fails to run due to indentation errors"
-      beginning: "Indentation runs, but block structure is misleading in places (for example, statements indented as if inside a loop or function when they are not), or spacing around operators and functions is haphazard"
-      progressing: "Indentation is correct and consistent (4 spaces per level) with only isolated lapses in blank-line or operator spacing"
-      proficient: "Indentation is correct and consistent (4 spaces per level), functions are separated by blank lines, and spacing makes each loop and conditional easy to follow at a glance"
-    - weight: 9
-      description: Code Quality
-      preemerging: "The code does not reflect course style standards: names like x, a, and data2 dominate, dead or duplicated code remains, and pylint reports numerous unaddressed errors and warnings"
-      beginning: "Some names are descriptive and some duplication is factored into functions, but pylint reports several unaddressed warnings (for example unused variables or non-snake_case names) that were flagged on prior assignments"
-      progressing: "Names are descriptive snake_case, constants like SAMPLE_RATE and WINDOW_SIZE are named rather than sprinkled as magic numbers, and only a few minor pylint conventions (for example a long line or missing docstring) remain"
-      proficient: "Code runs cleanly through pylint aside from any findings the instructor has designated acceptable: descriptive snake_case names, named constants for the sample rate, window size, threshold, and minimum spacing, no unused variables, and no duplicated logic that a function could remove"
-    - weight: 9
-      description: Code Documentation
-      preemerging: "Comments and docstrings are absent, or comments contradict what the code actually does"
-      beginning: "Some comments are present, but moving_average or find_peaks lacks a docstring describing its inputs and return value"
-      progressing: "Every function has a docstring or comment stating its purpose, inputs, and return value, but non-obvious steps (for example why the threshold uses the midpoint of min and max, or why the spacing filter exists) are uncommented"
-      proficient: "Every function has a docstring stating purpose, inputs, and return value, and comments at non-trivial points explain why (for example, why the peaks must be at least MIN_SPACING samples apart), enhancing rather than restating the code"
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: "No repository was pushed, or the pushed repository is missing the program or has a blank README"
-      beginning: "The repository is pushed but the README is missing answers to one or more of the bolded questions, or does not describe how to run the program"
-      progressing: "The repository is pushed with a README that describes the solution and how to run it and answers nearly all bolded questions, with a minor omission or correction needed"
-      proficient: "The final version is pushed to GitHub before the deadline with a README that explains how to run the program, describes the smoothing and peak detection approach and the window, threshold, and spacing values chosen (and why), and answers every bolded question on this page"
-      
+      description: Respiratory rate
+      preemerging: No rate is reported
+      beginning: BPM is computed but the values are wrong for most segments
+      progressing: BPM is computed, but one segment is off or the output is missing the time
+      proficient: BPM is computed from the gap between neighboring peaks (`60 * SAMPLE_RATE / delta`) and reports approximately 20, then 12, then 15 BPM on the sample file, with no hard-coded answers
+    - weight: 5
+      description: Low-rate alert
+      preemerging: There is no alert
+      beginning: The alert prints for the wrong segment
+      progressing: The alert prints, but also at a boundary where it should not
+      proficient: An alert prints for the 12 BPM section and only there, using a named limit
+    - weight: 3
+      description: Named constants
+      preemerging: No constants are used
+      beginning: Most values are magic numbers
+      progressing: Most are named; one value is a magic number
+      proficient: '`SAMPLE_RATE`, `WINDOW_SIZE`, `MIN_SPACING` and the alert limit are named constants at the top, not magic numbers'
+    - weight: 8
+      description: README questions and chosen parameters
+      preemerging: No questions are answered
+      beginning: One or two questions are answered
+      progressing: Three questions or the parameters are answered well; the rest are thin
+      proficient: The README answers all four bolded questions (why naive neighbor comparison over-counts, a too-large window, height versus spacing filters, and the rate boundaries) and states the window size, threshold and minimum spacing used and why
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each program, and explains each function you wrote (including the window size, threshold and minimum spacing you settled on, and why); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The program, `respiratoryexample.csv`, and `README.md`'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Constants come first, then functions, then the main flow; the CSV is next to the program so a fresh clone runs; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Functions are named `moving_average` and `find_peaks`, constants are written in capital letters (`SAMPLE_RATE`, `WINDOW_SIZE`, `MIN_SPACING`), and variables like `times` and `ys` match the page; commit messages describe each change
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: Use of first-draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
+      beginning: The feedback is mentioned, but the revision changes little.
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
 tags:
   - python
   - numeric

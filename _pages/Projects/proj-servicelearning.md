@@ -28,6 +28,91 @@ info:
     - "The first draft substantially describes progress toward the project's conclusion"
     d:
     - "Each member of the group makes meaningful contributions to the implementation of the project"
+  rubric:
+    - weight: 14
+      description: Content required at this stage
+      preemerging: The submission has little of what this stage asks, or is not on topic
+      beginning: The submission has about half of what this stage asks, or is mostly an outline
+      progressing: The submission has most of what this stage asks, with one part missing or only outlined
+      proficient: 'The submission has what this stage asks. Proposal: names of all members, a summary of the project and each member''s responsibilities. First draft: real written progress toward the conclusion. Final draft: a complete report'
+    - weight: 10
+      description: Project goals and rationale
+      preemerging: Goals and rationale are absent
+      beginning: Goals are stated but with no rationale
+      progressing: Goals are stated with a rationale that is thin or generic
+      proficient: 'The goals and why the project matters to others are stated and discussed in substance (proposal: planned goals; first draft: goals and rationale as written so far; final: a substantial discussion)'
+    - weight: 10
+      description: Development approach
+      preemerging: No approach is described
+      beginning: The approach is named in a sentence or two
+      progressing: The approach is described, but with gaps in steps or in the reasons for them
+      proficient: 'The approach is described in enough detail that a reader could follow what was or will be done and why (proposal: the plan and timeline; first draft: approach so far; final: approach as carried out)'
+    - weight: 10
+      description: Results
+      preemerging: No results are given
+      beginning: Results are listed with no discussion
+      progressing: Results are given, but with little discussion of what they mean
+      proficient: 'The results are discussed in substance (proposal: the results you expect and how you will judge them; first draft: early results or progress; final: the final results and what they mean)'
+    - weight: 10
+      description: Deliverable others can use or extend
+      preemerging: There is no deliverable
+      beginning: The deliverable is included with little or no explanation
+      progressing: The deliverable is included, with an explanation that is hard to follow or missing a step
+      proficient: 'The deliverable (for example a lesson plan, code, interview, podcast or report) is included, and is explained clearly enough that someone else could use or extend it (proposal: the planned deliverable; first draft: the deliverable in progress)'
+    - weight: 8
+      description: Public dissemination
+      preemerging: No public sharing is planned or done
+      beginning: A forum is named but nothing is shared there
+      progressing: The project is shared, but the link is missing from the report or only partly works
+      proficient: 'The project is shared on a public forum (a website, GitHub repository, article, paper submission, podcast or similar), and the report links to it that opens (proposal: the planned forum; first draft: the planned forum or a draft there)'
+    - weight: 10
+      description: Group contributions and match to approved proposal
+      preemerging: The submission has no clear connection to the approved proposal
+      beginning: The submission drifts from the proposal without saying why
+      progressing: The submission matches the proposal, but the contributions of members are unclear
+      proficient: The submission substantially matches the approved proposal, group size is 1 or 2, and the report shows what each member contributed
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted in Canvas, or the submission cannot be opened
+      beginning: Submitted in the wrong place or form (for example answers sent only by message, or split across several submissions) so some parts must be hunted for
+      progressing: Submitted in Canvas in one submission, with a minor slip such as one attachment that will not open or a missing link
+      proficient: Everything is submitted in Canvas as the page directs, as one submission, and every attachment and link opens
+    - weight: 5
+      description: Documentation
+      preemerging: Answers are missing or cannot be matched to the questions
+      beginning: Answers are brief or unlabeled, so the reader must guess which question each one answers
+      progressing: Answers are mostly complete and clear, with one item that is vague or unlabeled
+      proficient: The report or document is in a clear structure with headings for goals, rationale, approach, results, deliverable and links, reads in plain English, and cites its sources; each member's role is named
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The proposal document (names, summary, responsibilities), the first draft, or the final report, plus the deliverable and its public link'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: unrelated drafts, duplicate copies, screenshots that are not discussed, or personal information about people you interviewed or served that they have not agreed to share, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: The report follows a logical order (purpose, approach, results, deliverable, links) with consistent headings and formatting; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Files are named for the stage and project (for example `proposal`, `first-draft`, `final-report`), and the report has a clear title
 
 tags:
   - project

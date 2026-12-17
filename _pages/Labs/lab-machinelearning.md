@@ -12,24 +12,120 @@ info:
     - To explore the automatic separability of data for making predictions
     - To visualize data
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+    - weight: 6
+      description: 'Part 1: Iris data loaded with two features'
+      preemerging: The data is not loaded
+      beginning: The data loads but is not split into `X` and `y`
+      progressing: The data loads, but the wrong columns are selected
+      proficient: The Iris dataset is loaded with scikit-learn and the sepal length and petal length columns (0 and 2) are selected as `X`, with the species as `y`
+    - weight: 8
+      description: 'Part 1: decision tree trained'
+      preemerging: No classifier is created
+      beginning: The classifier is created but never trained
+      progressing: The classifier is trained with a different depth, or `fit` is called with the arguments reversed
+      proficient: A `DecisionTreeClassifier` with `max_depth=4` is created and trained with `fit(X, y)`
+    - weight: 7
+      description: 'Part 1: predictions and accuracy'
+      preemerging: No predictions are made
+      beginning: Accuracy is printed from a wrong comparison
+      progressing: Predictions are made but accuracy is not scored
+      proficient: Predictions are made and `accuracy_score` is printed as a percentage
+    - weight: 5
+      description: 'Part 1: decision boundary plot'
+      preemerging: There is no plot
+      beginning: The plot code runs but nothing appears
+      progressing: The plot displays but without the training points or labels
+      proficient: '`DecisionBoundaryDisplay` and `matplotlib` show the cutoff regions with the training points, and the plot displays'
+    - weight: 5
+      description: 'Part 1: decision tree displayed'
+      preemerging: There is no tree plot
+      beginning: The tree is drawn incorrectly
+      progressing: The tree shows, but without names
+      proficient: '`plot_tree` shows the tree with feature and class names'
+    - weight: 8
+      description: 'Part 1: README questions'
+      preemerging: No questions are answered
+      beginning: One or two questions are answered
+      progressing: Most questions are answered; one is thin
+      proficient: 'The README answers the bolded Part 1 questions: the ''guess who'' questions, the four questions seen in the boundary graph, why sample counts shrink with depth, and what changing `max_depth` did with the values you tried'
+    - weight: 3
+      description: 'Part 2: Breast Cancer data loaded'
+      preemerging: The data is not loaded
+      beginning: The data is loaded but not used
+      progressing: The data loads but the features and labels are mixed
+      proficient: The breast cancer dataset is loaded with features and labels separated into variables
+    - weight: 8
+      description: 'Part 2: your own train/test split function'
+      preemerging: There is no split function
+      beginning: The function uses `train_test_split` from the library instead of your own
+      progressing: The function splits, but the proportion or the labels do not line up
+      proficient: Your own function splits features and labels by removing the first 33% of the rows for testing, and returns the four pieces
+    - weight: 5
+      description: 'Part 2: Naive Bayes trained'
+      preemerging: No classifier
+      beginning: A classifier is created but not trained
+      progressing: It is trained on all rows, including the test rows
+      proficient: A `GaussianNB` classifier is trained only on the training rows
+    - weight: 4
+      description: 'Part 2: accuracy on the test set'
+      preemerging: No accuracy is reported
+      beginning: Predictions are made without a score
+      progressing: Accuracy is printed from the training rows
+      proficient: Predictions are made on the test rows and the accuracy score is printed
+    - weight: 5
+      description: 'Part 2: boundary plot and README'
+      preemerging: Neither is done
+      beginning: The plot code runs but nothing appears and the answer is vague
+      progressing: The plot displays or the question is answered, not both
+      proficient: The radius and texture decision boundary plot displays, and the README answers why a random split is better than taking the first third
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: The code is not consistently indented, is hard to read, or is mostly unused and leftover code
+      beginning: Indentation and spacing are inconsistent in several places, or unused and leftover code hurts readability
+      progressing: One place has inconsistent indentation or spacing, or one unused variable or leftover test line remains
+      proficient: Code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables or imports and no dead code; the logic is organized so each part has one job
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including your answers about the decision tree and the random split); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The Part 1 program, the Part 2 program, any saved plots, and the README'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Part 1 and Part 2 are separate files; each follows the page's order of load, train, predict, score, plot; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Files are named by part (for example `iris.py` and `tumor.py`), and variables follow the page (`X`, `y`, `iris`, `clf`)
     
 tags:
   - python

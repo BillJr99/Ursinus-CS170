@@ -10,24 +10,108 @@ info:
   goals:
     - To use an alternative modality to enhance program accessibility
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 12
+      description: Sound plays when the radio receives
+      preemerging: No sound plays
+      beginning: A fixed tone plays
+      progressing: A tone plays, but the pitch does not follow the change
+      proficient: The program plays a tone when the radio receives a value, higher if the RSSI got stronger and lower if it got weaker
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided, or the README file submitted is blank
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup or missing answers to written questions)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, including a readme writeup describing the solution and answering nearly all questions posed in the instructions
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution and answering all questions posed in the instructions
+      description: RSSI mapped to `frequency`
+      preemerging: No mapping is used
+      beginning: A mapping is attempted but does not work
+      progressing: The mapping is used with different limits
+      proficient: A `frequency` variable uses `Math Map` from RSSI -70 to -30 onto 200 to 1000 Hz
+    - weight: 5
+      description: 'README: other modalities'
+      preemerging: No answer
+      beginning: A vague answer
+      progressing: One modality is named
+      proficient: The README names at least two other modalities for visually or hearing impaired users, and why each helps
+    - weight: 5
+      description: Radio group set
+      preemerging: No group is set
+      beginning: A group is set but does not match your partner's
+      progressing: The group matches your partner's but is a common default
+      proficient: The radio group matches your partner's and differs from everyone else's
+    - weight: 8
+      description: Forever loop sends with a pause
+      preemerging: Nothing is sent
+      beginning: The loop sends without a pause
+      progressing: The loop sends, but the pause is too short to save energy
+      proficient: A `Forever` loop sends a radio signal and includes a pause block
+    - weight: 5
+      description: 'README: delay choice'
+      preemerging: No answer
+      beginning: A delay is given with no reasoning
+      progressing: A delay is given with weak reasoning
+      proficient: The README gives the delay and why it is appropriate
+    - weight: 8
+      description: Change in RSSI computed and shown
+      preemerging: The difference is not computed
+      beginning: The difference is computed incorrectly
+      progressing: The difference is computed but not shown
+      proficient: A variable holds the difference between the current and prior RSSI and shows it on the screen
+    - weight: 7
+      description: Threshold applied
+      preemerging: There is no threshold
+      beginning: A threshold is defined but not used
+      progressing: A threshold exists but is not chosen from observation
+      proficient: Output or sound happens only when the difference exceeds a threshold chosen from the values you observed
+    - weight: 4
+      description: 'README: why RSSI fluctuates'
+      preemerging: No answer
+      beginning: A guess with no reasoning
+      progressing: A vague reason is given
+      proficient: The README gives a reason for the fluctuation
+    - weight: 8
+      description: Program tidiness and structure
+      preemerging: The program is a tangle of disconnected blocks or default names, and cannot be followed
+      beginning: Several stray blocks or poorly named variables make the program hard to read
+      progressing: One stray block or one unclear or unused variable remains
+      proficient: Blocks are grouped by event (on start, on button, forever), each group does one job, there are no stray or disconnected blocks, variables have meaningful names, and no variable is unused
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is submitted, or the file cannot be opened
+      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
+      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
+      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including the threshold and delay you chose and the measurements behind them); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The micro:bit program (project file or snapshot of the blocks) and the README'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Blocks are grouped by event, with the receive, send and threshold logic each in its own group; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: The file has a descriptive name, and variables are named for what they hold (`frequency`, `difference`)
     
 tags:
   - microbit

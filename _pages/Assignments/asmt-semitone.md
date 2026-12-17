@@ -14,56 +14,131 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
+      - description: Plan
+        one: No plan yet
+        two: 'A plan with gaps: some steps, but not how you will test them'
+        three: 'A clear plan in the README: the steps, the data you need, and how you will check it works'
+      - description: Working start
+        one: The frequency program does not run yet
+        two: The program asks for input but the printed frequency is wrong
+        three: The program asks for the base and steps and prints a correct frequency for at least a positive step
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: The draft is 3 or more days late, or never submitted
+        two: The draft is 1 to 2 days late
+        three: The draft is submitted by its due date
+      - description: Documentation
+        one: There is no README or notes, and the code has no comments
+        two: Some notes or comments exist, but they leave out how to run the draft or what is still unfinished
+        three: A README or notes say what works, what does not work yet and how to run the draft, and each section written so far has comments
+      - description: Files and organization
+        one: The draft is not on GitHub, or the repository is missing files or cluttered
+        two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
+        three: The draft is pushed to the GitHub Classroom repository with the files written so far, in a clear layout, with nothing extraneous
+      - description: Naming
+        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
+        two: Mostly meaningful names, with one wrong file name or one unclear name
+        three: Files and variables have meaningful names, and the variable holding the result is called `frequency`, and commit messages describe each change
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: "The programs do not run (for example, due to a syntax error, or because sounds.py is missing from the project), or the frequency calculation is not implemented"
-      beginning: "The programs run but the frequency formula has a logic slip - for example, multiplying the base by the step instead of raising (2**(1/12)) to the step power, or forgetting to convert the keyboard input with int() - so the computed frequency does not match the note table"
-      progressing: "The frequency calculation matches the note table for both positive and negative half-steps and a tone plays with sounds.sine_tone, but one component is incomplete: for example, the song plays every note at the same duration instead of using 1/2 and 1/8 notes, or the phone-number program does not use the two-frequency dtmf_tone mixing from the digit table"
-      proficient: "The program reads the base frequency and number of half-steps from the keyboard, computes pitch = base * (2**(1/12))**step correctly for both positive and negative steps (matching the note frequency table), and plays the note with sounds.sine_tone; the song program plays a recognizable melody with appropriate note durations, and the phone-number program plays the correct dtmf_tone frequency pair for each digit"
-    - weight: 9
-      description: Code Indentation and Spacing
-      preemerging: "Indentation and spacing are inconsistent enough to make the programs hard to follow, or indentation errors prevent the programs from running"
-      beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven spacing around the * and ** operators or inconsistent blank lines between sections"
-      progressing: "Indentation and spacing are consistent across the frequency, song, and phone-dialer files, with only a minor adjustment needed"
-      proficient: "Indentation and spacing are consistent throughout every file: statements are indented uniformly, operators are consistently spaced, and blank lines separate the input, calculation, and playback sections of each program"
-    - weight: 9
-      description: Code Quality
-      preemerging: "The code has not been run through pylint, and there are widespread style issues such as one-letter variable names or the song written as one long copy-pasted block"
-      beginning: "pylint reports several warnings that were not addressed (for example, unused imports or variables left over from experimenting), or repeated note-playing lines appear where a duration variable or loop would do"
-      progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; names like base, steps, and frequency are descriptive snake_case, with a few isolated style issues remaining"
-      proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names such as base, steps, and frequency; no unused variables or imports; and no duplicated blocks that a variable or loop could replace"
-    - weight: 9
-      description: Code Documentation
-      preemerging: "The code contains no comments, or comments are so sparse that a reader cannot follow what each program does"
-      beginning: "Some sections are commented, but key steps such as the pitch formula or the note durations in the song are unexplained"
-      progressing: "Comments are present at each major step, but they mostly restate the code (for example, 'multiply base by the ratio') rather than explaining why the step is needed"
-      proficient: "Every file and function begins with a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as the 2**(1/12) semitone ratio, the note durations, and the DTMF frequency pairs are explained; comments explain why, not just what"
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: "No README.md is committed to the repository, or the repository is missing files (such as sounds.py or the song program) needed to run the project"
-      beginning: "A README.md is committed, but it does not answer the bolded questions (what happens to the pitch as frequency increases, and which digit the audio graph shows), or the final version of the code was not pushed to GitHub before the deadline"
-      progressing: "The README.md answers the bolded questions and describes how to run the programs, with a minor omission such as not saying what the user should type at each input prompt"
-      proficient: "The README.md answers both bolded questions, explains how to run each program and what to type at each input prompt, describes what you did and the functions you used, and the final version of all files is committed and pushed to GitHub"
-      
+    - weight: 4
+      description: User input read correctly
+      preemerging: No input is read
+      beginning: Only one value is read; the other is hard-coded
+      progressing: Both are read, but one is left as text until it errors, or the prompt text does not say what to type
+      proficient: The program prompts for the base frequency and the number of half-steps, and converts both to numbers with `int` or `float`
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: Frequency formula
+      preemerging: The frequency is not computed
+      beginning: The formula has an error (for example `2 * 1/12` or a missing exponent)
+      progressing: The formula is right, but the variable is named differently, or the value is not printed clearly
+      proficient: The frequency is computed in a variable named `frequency` with `base * (2 ** (1/12)) ** step`, and printed
+    - weight: 8
+      description: Correct for positive and negative steps
+      preemerging: Results do not match the table
+      beginning: Only the base note comes out right
+      progressing: Positive steps are right but negative steps are wrong, or values are slightly off from rounding
+      proficient: Results match the note frequency table, including a negative step (for example 440 with 1 step gives 466.16, with -1 gives 415.3)
+    - weight: 6
+      description: Note plays with `sounds.py`
+      preemerging: No sound code is present
+      beginning: The program imports `sounds` but the tone does not play without an edit
+      progressing: The note plays, but `sounds.py` is in a different folder than the program or the volume/duration is not as specified
+      proficient: '`sounds.py` is saved in the project, imported, and `sounds.sine_tone(frequency, 1, volume=0.25)` plays the computed note'
+    - weight: 10
+      description: Song program
+      preemerging: There is no song program
+      beginning: Only a few notes play, or the melody is not recognizable
+      progressing: The song plays and is recognizable, but durations are all the same or a rest is missing
+      proficient: A separate Python file plays a recognizable song with `sounds.sine_tone`, using different durations (such as 1/2 and 1/8 notes) and a `time.sleep` rest where the song calls for it
+    - weight: 10
+      description: Phone number tone program
+      preemerging: There is no phone number program
+      beginning: The program uses `dtmf_tone` but most pairs are wrong or all digits play the same tone
+      progressing: Most digits use the right pair, with one or two wrong
+      proficient: A separate Python file plays the correct `dtmf_tone` frequency pair for every digit of a phone number, using the table on the page
+    - weight: 6
+      description: README questions
+      preemerging: The questions are not answered
+      beginning: Both are attempted but not correct
+      progressing: One question is answered correctly and one is incomplete
+      proficient: 'The README answers both bolded questions: pitch rises as frequency increases, and the digit read from the spectrogram, with reasoning'
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each program, and explains each function you wrote; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: The frequency program, the song program, the phone number program, `sounds.py`, and `README.md`'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: Each of the three programs is its own file with an obvious name, and `sounds.py` sits beside them; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Programs are named for what they do (for example `frequency.py`, `song.py`, `phone.py`), `sounds.py` keeps that exact name, and the result variable is called `frequency`; commit messages describe each change
+    - weight: 10
+      description: Use of first-draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
+      beginning: The feedback is mentioned, but the revision changes little.
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
 tags:
   - python
   - music

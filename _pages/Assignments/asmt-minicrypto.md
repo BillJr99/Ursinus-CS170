@@ -13,56 +13,131 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
+      - description: Plan
+        one: No plan yet
+        two: 'A plan with gaps: some steps, but not how you will test them'
+        three: 'A clear plan in the README: the steps, the data you need, and how you will check it works'
+      - description: Working start
+        one: No key program runs yet
+        two: A key program runs but does not compute `E` and `D`
+        three: A key program reads `A` and `B`, computes `C` and `M`, and prints `E`, `D` and `C`
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: The draft is 3 or more days late, or never submitted
+        two: The draft is 1 to 2 days late
+        three: The draft is submitted by its due date
+      - description: Documentation
+        one: There is no README or notes, and the code has no comments
+        two: Some notes or comments exist, but they leave out how to run the draft or what is still unfinished
+        three: A README or notes say what works, what does not work yet and how to run the draft, and each section written so far has comments
+      - description: Files and organization
+        one: The draft is not on GitHub, or the repository is missing files or cluttered
+        two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
+        three: The draft is pushed to the GitHub Classroom repository with the files written so far, in a clear layout, with nothing extraneous
+      - description: Naming
+        one: Names ignore the assignment, or are single letters or defaults such as `untitled.py`
+        two: Mostly meaningful names, with one wrong file name or one unclear name
+        three: Programs have descriptive names such as `keygen.py`, `encrypt.py`, `decrypt.py`, `crack.py`, and variables use the names `A`, `B`, `C`, `D`, `E`, `M` as the page does, and commit messages describe each change
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: "The programs do not run, or key generation does not produce and print values for E, D, and C"
-      beginning: "Key generation runs but produces an invalid key pair - for example, C = A*B is not larger than 127, M is not computed as (A-1)*(B-1), or D is not the modular inverse of E - so characters encrypted with the public key do not decrypt back to the original message"
-      progressing: "Key generation, encryption (applying x**E % C to the ord() value of each typed character), and decryption (applying x**D % C and converting back with chr()) all work on tested characters, but one component has a minor issue: for example, the Step 4 cracking program does not recover a classmate's D from their public key, or the totient of C is not verified against (A-1)*(B-1)"
-      proficient: "All four programs work end-to-end: key generation reads two primes A and B from the keyboard and prints a valid E, D, and C (with the totient of C verified against (A-1)*(B-1)); encryption converts a typed character with ord() and computes x**E % C; decryption computes x**D % C and converts back with chr() to recover the original character; and the Step 4 cracking program recovers a private key D from a public key E and C"
+    - weight: 6
+      description: Key generation inputs
+      preemerging: The program does not read the primes
+      beginning: A and B are typed in but not stored under the named variables, or are not prime
+      progressing: A and B are read, but they are hard-coded in one place, or the 2 to 3 digit limit is not respected
+      proficient: The key program asks for two primes A and B from the keyboard, each 2 or 3 digits, and stores them in variables `A` and `B`
+    - weight: 6
+      description: C and M computed
+      preemerging: Neither `C` nor `M` is computed
+      beginning: '`C` or `M` is computed with the wrong formula'
+      progressing: '`C` and `M` are right, but nothing checks that C covers all characters'
+      proficient: '`C = A * B` is computed and is larger than 127 (or 255 for extended characters), and `M = (A - 1) * (B - 1)` is computed and printed or checked against the totient'
     - weight: 9
-      description: Code Indentation and Spacing
-      preemerging: "Indentation and spacing are inconsistent enough to make the programs hard to follow, or indentation errors (for example, inside the totient or coprime loops) prevent the programs from running"
-      beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven spacing around the ** and % operators"
-      progressing: "Indentation and spacing are consistent across the key-generation, encryption, decryption, and cracking files, with only a minor adjustment needed"
-      proficient: "Indentation and spacing are consistent throughout every file: loop and function bodies are indented one level, operators are consistently spaced, and blank lines separate the input, computation, and output steps of each program"
+      description: Public and private key computed
+      preemerging: Neither `E` nor `D` is computed
+      beginning: '`E` is computed but `D` is not, or `D` is wrong'
+      progressing: '`E` and `D` are computed and printed, but one has an error for some inputs (for example `E` shares a factor with `M`)'
+      proficient: '`E` is co-prime to `M` (using `coprime`), `D` is the modular inverse of `E`, and the program prints `E`, `D` and `C`; the decryption round trip proves the pair works'
     - weight: 9
-      description: Code Quality
-      preemerging: "The code has not been run through pylint, and there are widespread style issues such as unclear one-letter names (beyond the documented key variables A, B, C, D, E, and M) or large copy-pasted blocks shared across the programs"
-      beginning: "pylint reports several warnings that were not addressed (for example, unused imports or variables left over from experimenting), or logic like the totient computation is copy-pasted where a function would do"
-      progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; helper functions like totient and coprime are used rather than duplicating their logic, with a few isolated style issues remaining"
-      proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names for everything beyond the mathematical key variables A, B, C, D, E, and M; no unused variables or imports; and shared logic like totient lives in a function rather than duplicated blocks"
+      description: Encryption program
+      preemerging: There is no encryption program
+      beginning: The program reads a character but the encrypted number is wrong
+      progressing: The program encrypts, but uses the wrong key (for example your own `C`) or only handles one fixed character
+      proficient: A separate program reads a classmate's `E` and `C`, reads one character, converts it with `ord()`, and prints the encrypted number (`ord ** E % C`)
     - weight: 9
-      description: Code Documentation
-      preemerging: "The code contains no comments, or comments are so sparse that a reader cannot tell which program generates keys, which encrypts, and which decrypts"
-      beginning: "Some sections are commented, but key steps such as computing M = (A-1)*(B-1) or the modular inverse that produces D are unexplained"
-      progressing: "Comments are present at each major step, but they mostly restate the code rather than explaining why (for example, why C must be larger than 127, or why D must be kept secret)"
-      proficient: "Every function (including totient and coprime) has a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as why C must exceed 127, why encryption computes x**E % C, and why D must stay secret are explained; comments explain why, not just what"
+      description: Decryption program
+      preemerging: There is no decryption program
+      beginning: The program applies a formula but prints a number or the wrong character
+      progressing: The program decrypts, but fails for some characters or uses the wrong `C`
+      proficient: A separate program reads an encrypted number, applies your private key `D` with your own `C`, and prints the original character with `chr()`; a character encrypted with your public key decrypts back to itself
     - weight: 9
-      description: Writeup and Submission
-      preemerging: "No README.md is committed to the repository, or the repository is missing one or more of the key-generation, encryption, decryption, or cracking programs"
-      beginning: "A README.md is committed, but it does not answer the bolded question (what happens if you encrypt with your own private key, and who could decrypt it), or the final version of the code was not pushed to GitHub before the deadline"
-      progressing: "The README.md answers the bolded question and describes how to run the programs, with a minor omission such as not saying which program to run first or what to type at a prompt"
-      proficient: "The README.md answers the bolded question about encrypting with your own private key, explains how to run the key-generation, encryption, decryption, and cracking programs and what to type at each prompt, describes the message exchange with your classmate, and the final version of all files is committed and pushed to GitHub"
-      
+      description: Cracking program
+      preemerging: There is no cracking program
+      beginning: The program factors `C` but does not reach `D`
+      progressing: The program recovers `D` for small values but not in general, or does not report whether it matched
+      proficient: A program takes a public key `E` and `C`, factors `C` into A and B, computes `M` and `D`, and prints the recovered private key; the README says whether it matched
+    - weight: 6
+      description: README questions
+      preemerging: The questions are not answered
+      beginning: One question is answered, vaguely
+      progressing: Both questions are addressed, but one answer is incomplete
+      proficient: The README answers the bolded question about encrypting with a private key (anyone can decrypt it, which proves who sent it) and why cracking real keys is hard (huge primes make factoring slow)
+    - weight: 8
+      description: Code quality, indentation and spacing
+      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
+      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+    - weight: 5
+      description: Submitted on time
+      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
+      beginning: Final work arrives 2 to 4 days late
+      progressing: Final work arrives 1 day late (10% late penalty tier)
+      proficient: Final work is submitted on or before the due date and time
+    - weight: 4
+      description: Submission logistics
+      preemerging: Nothing is pushed, the repository is empty, or its address does not open
+      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
+      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+    - weight: 5
+      description: Documentation
+      preemerging: There is no README (or it is blank or only a template) and the code has no comments
+      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
+      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
+      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each program, and explains each function you wrote; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+    - weight: 4
+      description: All required files included
+      preemerging: Most required files are missing, or the submission is empty
+      beginning: Several required files are missing, so the work cannot run or be read without repairs
+      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      proficient: 'Every required file is present and opens: Every Python program for key generation, encryption, decryption and cracking, and `README.md`'
+    - weight: 3
+      description: Nothing extraneous
+      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
+      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
+      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+    - weight: 3
+      description: Organization
+      preemerging: There is no discernible structure; everything is in one place with no order
+      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
+      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
+      proficient: One program per step (or one clearly sectioned file), with `totient` and `coprime` defined once and reused; the layout is easy to follow, files are grouped logically and formatting is consistent
+    - weight: 4
+      description: Naming
+      preemerging: Names ignore the page's instructions, or are default names such as `untitled.py`
+      beginning: Several names do not follow the page, or are unclear (for example `x`, `a1`, `final2`)
+      progressing: Names are mostly correct and meaningful, with one wrong file name or one unclear name
+      proficient: Programs are named for their step (for example `keygen.py`, `encrypt.py`, `decrypt.py`, `crack.py`) and the key values use the names `A`, `B`, `C`, `D`, `E`, `M` from the page; commit messages describe each change
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: Use of first-draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
+      beginning: The feedback is mentioned, but the revision changes little.
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
 tags:
   - python
   - math
