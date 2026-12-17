@@ -10,38 +10,59 @@ info:
   goals:
     - To implement mathematical theory in the Python programming language
     - "To implement algorithms that iterate over characters in a text variables"
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 60
+    - weight: 54
       description: Algorithm Implementation
       preemerging: "The programs do not run, or key generation does not produce and print values for E, D, and C"
       beginning: "Key generation runs but produces an invalid key pair - for example, C = A*B is not larger than 127, M is not computed as (A-1)*(B-1), or D is not the modular inverse of E - so characters encrypted with the public key do not decrypt back to the original message"
       progressing: "Key generation, encryption (applying x**E % C to the ord() value of each typed character), and decryption (applying x**D % C and converting back with chr()) all work on tested characters, but one component has a minor issue: for example, the Step 4 cracking program does not recover a classmate's D from their public key, or the totient of C is not verified against (A-1)*(B-1)"
       proficient: "All four programs work end-to-end: key generation reads two primes A and B from the keyboard and prints a valid E, D, and C (with the totient of C verified against (A-1)*(B-1)); encryption converts a typed character with ord() and computes x**E % C; decryption computes x**D % C and converts back with chr() to recover the original character; and the Step 4 cracking program recovers a private key D from a public key E and C"
-    - weight: 10
+    - weight: 9
       description: Code Indentation and Spacing
       preemerging: "Indentation and spacing are inconsistent enough to make the programs hard to follow, or indentation errors (for example, inside the totient or coprime loops) prevent the programs from running"
       beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven spacing around the ** and % operators"
       progressing: "Indentation and spacing are consistent across the key-generation, encryption, decryption, and cracking files, with only a minor adjustment needed"
       proficient: "Indentation and spacing are consistent throughout every file: loop and function bodies are indented one level, operators are consistently spaced, and blank lines separate the input, computation, and output steps of each program"
-    - weight: 10
+    - weight: 9
       description: Code Quality
       preemerging: "The code has not been run through pylint, and there are widespread style issues such as unclear one-letter names (beyond the documented key variables A, B, C, D, E, and M) or large copy-pasted blocks shared across the programs"
       beginning: "pylint reports several warnings that were not addressed (for example, unused imports or variables left over from experimenting), or logic like the totient computation is copy-pasted where a function would do"
       progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; helper functions like totient and coprime are used rather than duplicating their logic, with a few isolated style issues remaining"
       proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names for everything beyond the mathematical key variables A, B, C, D, E, and M; no unused variables or imports; and shared logic like totient lives in a function rather than duplicated blocks"
-    - weight: 10
+    - weight: 9
       description: Code Documentation
       preemerging: "The code contains no comments, or comments are so sparse that a reader cannot tell which program generates keys, which encrypts, and which decrypts"
       beginning: "Some sections are commented, but key steps such as computing M = (A-1)*(B-1) or the modular inverse that produces D are unexplained"
       progressing: "Comments are present at each major step, but they mostly restate the code rather than explaining why (for example, why C must be larger than 127, or why D must be kept secret)"
       proficient: "Every function (including totient and coprime) has a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as why C must exceed 127, why encryption computes x**E % C, and why D must stay secret are explained; comments explain why, not just what"
-    - weight: 10
+    - weight: 9
       description: Writeup and Submission
       preemerging: "No README.md is committed to the repository, or the repository is missing one or more of the key-generation, encryption, decryption, or cracking programs"
       beginning: "A README.md is committed, but it does not answer the bolded question (what happens if you encrypt with your own private key, and who could decrypt it), or the final version of the code was not pushed to GitHub before the deadline"
       progressing: "The README.md answers the bolded question and describes how to run the programs, with a minor omission such as not saying which program to run first or what to type at a prompt"
       proficient: "The README.md answers the bolded question about encrypting with your own private key, explains how to run the key-generation, encryption, decryption, and cracking programs and what to type at each prompt, describes the message exchange with your classmate, and the final version of all files is committed and pushed to GitHub"
       
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - python
   - math

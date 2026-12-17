@@ -263,6 +263,11 @@ schedule:
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100    
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
+  - dtitle: "Programming Assignment: Turtle Maze First Draft Due"
+    dlink: "./Assignments/TurtleMaze"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-turtlemaze.md"
+    rubricsection: first_draft
 - week: "2"
   date: "2"
   title: "Representing Numbers and Text in Python"
@@ -331,6 +336,11 @@ schedule:
     dlink: "./Labs/HideAndSeekSound"
     points: 100      
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"    
+  - dtitle: "Programming Assignment: Semitone Frequency Generator First Draft Due"
+    dlink: "./Assignments/Semitone"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-semitone.md"
+    rubricsection: first_draft
 - week: "4"
   date: "2"
   title: "Conditionals in Python"
@@ -416,6 +426,11 @@ schedule:
   - dtitle: "Service Learning Project: First Draft Handed Out"
     dlink: "./Projects/ServiceLearning"
     points: 30
+  - dtitle: "Programming Assignment: Cryptography First Draft Due"
+    dlink: "./Assignments/MiniCrypto"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-minicrypto.md"
+    rubricsection: first_draft
 - week: "7"
   date: "3"
   title: "Iteration in Python"
@@ -504,6 +519,11 @@ schedule:
     dlink: "./Labs/UnitTesting"
     points: 100     
     rubricpath: "_pages/Labs/lab-unittesting.md"
+  - dtitle: "Programming Assignment: Random Computer Art First Draft Due"
+    dlink: "./Assignments/ComputerArt"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-computerart.md"
+    rubricsection: first_draft
 - week: "10"
   date: "2"
   title: "Hands-On Data Analysis with Python"
@@ -541,6 +561,11 @@ schedule:
     dlink: "./Labs/StoryTelling"
     points: 100         
     rubricpath: "_pages/Labs/lab-storytelling.md"
+  - dtitle: "Programming Assignment: Respiratory Tracker First Draft Due"
+    dlink: "./Assignments/RespiratoryTracker"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
+    rubricsection: first_draft
 - week: "11"
   date: "2"
   title: "Graphics and Sound"      
@@ -610,6 +635,11 @@ schedule:
     points: 50  
     submission_types: "written"  
     rubricpath: "_pages/Projects/proj-servicelearning.md"  
+  - dtitle: "Programming Assignment: Retirement Simulator First Draft Due"
+    dlink: "./Assignments/RetirementSimulator"
+    points: 9
+    rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"
+    rubricsection: first_draft
 - week: "14"
   date: "1"
   title: "Data Encodings: Telling Time with WWVB"  

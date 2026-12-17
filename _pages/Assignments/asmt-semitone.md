@@ -11,38 +11,59 @@ info:
     - To write a Python program that implements a mathematical expression
     - To obtain user input from the keyboard in a Python program
     - To explore the relationship between audio pitch and frequency
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 60
+    - weight: 54
       description: Algorithm Implementation
       preemerging: "The programs do not run (for example, due to a syntax error, or because sounds.py is missing from the project), or the frequency calculation is not implemented"
       beginning: "The programs run but the frequency formula has a logic slip - for example, multiplying the base by the step instead of raising (2**(1/12)) to the step power, or forgetting to convert the keyboard input with int() - so the computed frequency does not match the note table"
       progressing: "The frequency calculation matches the note table for both positive and negative half-steps and a tone plays with sounds.sine_tone, but one component is incomplete: for example, the song plays every note at the same duration instead of using 1/2 and 1/8 notes, or the phone-number program does not use the two-frequency dtmf_tone mixing from the digit table"
       proficient: "The program reads the base frequency and number of half-steps from the keyboard, computes pitch = base * (2**(1/12))**step correctly for both positive and negative steps (matching the note frequency table), and plays the note with sounds.sine_tone; the song program plays a recognizable melody with appropriate note durations, and the phone-number program plays the correct dtmf_tone frequency pair for each digit"
-    - weight: 10
+    - weight: 9
       description: Code Indentation and Spacing
       preemerging: "Indentation and spacing are inconsistent enough to make the programs hard to follow, or indentation errors prevent the programs from running"
       beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as uneven spacing around the * and ** operators or inconsistent blank lines between sections"
       progressing: "Indentation and spacing are consistent across the frequency, song, and phone-dialer files, with only a minor adjustment needed"
       proficient: "Indentation and spacing are consistent throughout every file: statements are indented uniformly, operators are consistently spaced, and blank lines separate the input, calculation, and playback sections of each program"
-    - weight: 10
+    - weight: 9
       description: Code Quality
       preemerging: "The code has not been run through pylint, and there are widespread style issues such as one-letter variable names or the song written as one long copy-pasted block"
       beginning: "pylint reports several warnings that were not addressed (for example, unused imports or variables left over from experimenting), or repeated note-playing lines appear where a duration variable or loop would do"
       progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; names like base, steps, and frequency are descriptive snake_case, with a few isolated style issues remaining"
       proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names such as base, steps, and frequency; no unused variables or imports; and no duplicated blocks that a variable or loop could replace"
-    - weight: 10
+    - weight: 9
       description: Code Documentation
       preemerging: "The code contains no comments, or comments are so sparse that a reader cannot follow what each program does"
       beginning: "Some sections are commented, but key steps such as the pitch formula or the note durations in the song are unexplained"
       progressing: "Comments are present at each major step, but they mostly restate the code (for example, 'multiply base by the ratio') rather than explaining why the step is needed"
       proficient: "Every file and function begins with a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as the 2**(1/12) semitone ratio, the note durations, and the DTMF frequency pairs are explained; comments explain why, not just what"
-    - weight: 10
+    - weight: 9
       description: Writeup and Submission
       preemerging: "No README.md is committed to the repository, or the repository is missing files (such as sounds.py or the song program) needed to run the project"
       beginning: "A README.md is committed, but it does not answer the bolded questions (what happens to the pitch as frequency increases, and which digit the audio graph shows), or the final version of the code was not pushed to GitHub before the deadline"
       progressing: "The README.md answers the bolded questions and describes how to run the programs, with a minor omission such as not saying what the user should type at each input prompt"
       proficient: "The README.md answers both bolded questions, explains how to run each program and what to type at each input prompt, describes what you did and the functions you used, and the final version of all files is committed and pushed to GitHub"
       
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - python
   - music

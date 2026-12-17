@@ -10,38 +10,59 @@ info:
   goals:
     - To use iteration to generate pixel colors
     - To use a random number generator to draw random pixels
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 60
+    - weight: 54
       description: Algorithm Implementation
       preemerging: "The program does not run (for example, ezgraphics is not installed or imported, or the window is never created), or no pixels are drawn to the screen"
       beginning: "The program runs but the random-pixel drawing has a logic slip, such as loops that do not cover the full window width and height, random color values outside the 0-255 range, or rectangles larger than one pixel that overwrite neighboring pixels"
       progressing: "The nested loops fill the window with randomly colored one-pixel rectangles, but the original artwork portion is minimal (for example, a single shape) or is drawn with one long copy-pasted sequence of drawing calls that a loop or function could replace"
       proficient: "The program fills a window of a chosen size with randomly colored pixels using nested loops over the width and height and three random RGB values from 0 to 255 per pixel, and the artwork portion uses loops and/or functions to compose an original drawing of multiple shapes that would still work if the window dimensions were changed"
-    - weight: 10
+    - weight: 9
       description: Code Indentation and Spacing
       preemerging: "Indentation and spacing are inconsistent enough to make the program hard to follow, or indentation errors in the nested pixel loops prevent the program from running"
       beginning: "Indentation and spacing are mostly consistent, with a few isolated issues such as the inner loop body not indented one level beyond the outer loop"
       progressing: "Indentation and spacing are consistent, with only a minor adjustment needed (for example, uneven blank lines between the pixel loop and the artwork section)"
       proficient: "Indentation and spacing are consistent throughout: the inner loop body is indented one level beyond the outer loop, function arguments are uniformly spaced, and blank lines separate the window setup, the pixel loop, and the artwork sections"
-    - weight: 10
+    - weight: 9
       description: Code Quality
       preemerging: "The code has not been run through pylint, and there are widespread style issues such as single-letter variable names or large copy-pasted blocks of drawing calls"
       beginning: "pylint reports several warnings that were not addressed (for example, unused imports or variables), or repeated drawing code appears where a loop or function would do"
       progressing: "The code runs nearly clean through pylint with only one or two unaddressed warnings; window dimensions are stored in variables rather than repeated as magic numbers, with a few isolated style issues remaining"
       proficient: "The code follows the course style guide and runs cleanly through pylint (no warnings other than those the instructor has designated as acceptable): descriptive snake_case names, window dimensions kept in variables like width and height instead of repeated magic numbers, no unused variables, and no duplicated drawing blocks that a loop or function could replace"
-    - weight: 10
+    - weight: 9
       description: Code Documentation
       preemerging: "The code contains no comments, or comments are so sparse that a reader cannot follow how the drawing is produced"
       beginning: "Some sections are commented, but key steps such as the nested pixel loops or the random color choice are unexplained"
       progressing: "Comments are present at each major step, but they mostly restate the code (for example, 'draw a rectangle') rather than explaining why or what the section contributes to the artwork"
       proficient: "Every function (for example, shape-drawing helpers for a house or a person) has a comment or docstring stating its purpose, inputs, and output; non-obvious steps such as why the loops run over the width and height and how the three random values form an RGB color are explained; comments explain why, not just what"
-    - weight: 10
+    - weight: 9
       description: Writeup and Submission
       preemerging: "No README.md is committed to the repository, or the repository is missing the Python files needed to run the program"
       beginning: "A README.md is committed, but it does not answer the bolded questions (how many possible RGB color combinations there are, and how the Mystify screen saver worked), or the final version of the code was not pushed to GitHub before the deadline"
       progressing: "The README.md answers the bolded questions and describes the artwork and how to run the program, with a minor omission such as not describing one of the helper functions"
       proficient: "The README.md answers both bolded questions, describes your artwork and how to run the program, explains the functions you wrote and how another student would use them, and the final version of all files is committed and pushed to GitHub"
       
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - python
   - graphics

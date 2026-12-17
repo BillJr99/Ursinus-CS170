@@ -13,38 +13,59 @@ info:
     - To create parallel arrays to represent associated data
     - To iterate over lists of data
     - To smooth and filter noisy signal data prior to analysis
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 60
+    - weight: 54
       description: Algorithm Implementation
       preemerging: "The program fails to run, or one or more core components (file reading into parallel lists, moving average smoothing, peak detection with threshold and spacing filters, BPM computation) is absent or does not execute"
       beginning: "The program runs and reads the CSV into parallel lists, but the smoothing or peak detection contains a logic error (for example, an incorrect window average, a missing threshold or spacing check, or an off-by-one) that produces a clearly incorrect breath count on the provided sample file"
       progressing: "The program reports approximately correct BPM values (near 20, 12, and 15 for the three segments of the provided sample file), but one component would fail in a more general case; for example, the moving average mishandles the ends of the list, the minimum-spacing filter is hard-coded to this file's peak positions, or the low-rate alert does not trigger correctly at the 12 BPM segment"
       proficient: "All components are correctly implemented and clearly separated (functions for smoothing and peak finding): the CSV is read into parallel time and y lists skipping the header, the moving average is computed correctly for the chosen window size, local maxima are detected and filtered by both a height threshold and a minimum spacing, the reported BPM values are approximately 20, 12, and 15 for the three segments of the sample file with no hard-coded answers, and the low-rate alert triggers during the 12 BPM segment"
-    - weight: 10
+    - weight: 9
       description: Code Indentation and Spacing
       preemerging: "Indentation is inconsistent enough that the program's structure cannot be followed, or the program fails to run due to indentation errors"
       beginning: "Indentation runs, but block structure is misleading in places (for example, statements indented as if inside a loop or function when they are not), or spacing around operators and functions is haphazard"
       progressing: "Indentation is correct and consistent (4 spaces per level) with only isolated lapses in blank-line or operator spacing"
       proficient: "Indentation is correct and consistent (4 spaces per level), functions are separated by blank lines, and spacing makes each loop and conditional easy to follow at a glance"
-    - weight: 10
+    - weight: 9
       description: Code Quality
       preemerging: "The code does not reflect course style standards: names like x, a, and data2 dominate, dead or duplicated code remains, and pylint reports numerous unaddressed errors and warnings"
       beginning: "Some names are descriptive and some duplication is factored into functions, but pylint reports several unaddressed warnings (for example unused variables or non-snake_case names) that were flagged on prior assignments"
       progressing: "Names are descriptive snake_case, constants like SAMPLE_RATE and WINDOW_SIZE are named rather than sprinkled as magic numbers, and only a few minor pylint conventions (for example a long line or missing docstring) remain"
       proficient: "Code runs cleanly through pylint aside from any findings the instructor has designated acceptable: descriptive snake_case names, named constants for the sample rate, window size, threshold, and minimum spacing, no unused variables, and no duplicated logic that a function could remove"
-    - weight: 10
+    - weight: 9
       description: Code Documentation
       preemerging: "Comments and docstrings are absent, or comments contradict what the code actually does"
       beginning: "Some comments are present, but moving_average or find_peaks lacks a docstring describing its inputs and return value"
       progressing: "Every function has a docstring or comment stating its purpose, inputs, and return value, but non-obvious steps (for example why the threshold uses the midpoint of min and max, or why the spacing filter exists) are uncommented"
       proficient: "Every function has a docstring stating purpose, inputs, and return value, and comments at non-trivial points explain why (for example, why the peaks must be at least MIN_SPACING samples apart), enhancing rather than restating the code"
-    - weight: 10
+    - weight: 9
       description: Writeup and Submission
       preemerging: "No repository was pushed, or the pushed repository is missing the program or has a blank README"
       beginning: "The repository is pushed but the README is missing answers to one or more of the bolded questions, or does not describe how to run the program"
       progressing: "The repository is pushed with a README that describes the solution and how to run it and answers nearly all bolded questions, with a minor omission or correction needed"
       proficient: "The final version is pushed to GitHub before the deadline with a README that explains how to run the program, describes the smoothing and peak detection approach and the window, threshold, and spacing values chosen (and why), and answers every bolded question on this page"
       
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - python
   - numeric

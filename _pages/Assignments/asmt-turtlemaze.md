@@ -9,20 +9,41 @@ info:
   points: 100
   goals:
     - To issue instructions using the Python language to move an object on screen to the goal
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 90
+    - weight: 81
       description: Algorithm Implementation
       preemerging: "The programs do not run (for example, due to a syntax error or because the maze image file name does not match the one loaded with turtle.bgpic), or the turtle does not make meaningful progress into any maze"
       beginning: "The programs run but the turtle fails to reach the exit arrow on one or more mazes due to a logic slip such as a wrong turn angle, an incorrect forward distance, or a missing turn, and the path crosses through a wall"
       progressing: "The turtle reaches the exit of all four provided mazes, but with a minor issue: for example, the starting turtle.goto position was not adjusted on a maze where the turtle begins outside the entrance, the path clips through a wall corner, or one maze file loads the wrong image"
       proficient: "The turtle travels from the entry arrow to the exit arrow of all four provided mazes without crossing any walls; each maze solution is in its own Python file that loads the correct maze image, and the starting turtle.goto position has been adjusted wherever the turtle did not begin at the maze entrance"
-    - weight: 10
+    - weight: 9
       description: Writeup and Submission
       preemerging: "No README.md is committed to the repository, or the repository is missing the Python files or maze images needed to run the programs"
       beginning: "A README.md is committed, but it does not answer the bolded planning question (writing down and describing the steps the turtle needs to make), or the final version of the code was not pushed to GitHub before the deadline"
       progressing: "The README.md answers the bolded planning question and describes how to run the maze programs, with a minor omission such as not saying which image file one of the programs needs"
       proficient: "The README.md answers the bolded planning question, explains how to run each of the four maze programs and which image file each one needs, describes what you did and how in a few paragraphs, and the final version of all files is committed and pushed to GitHub"
     
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - python
   
