@@ -239,7 +239,12 @@ schedule:
 - week: "1"
   date: "3"
   title: "Intro to the micro:bit and Random Numbers"
-  link: "./Activities/MicrobitPRNG"
+  link: "Activities/liascript-microbitprng.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-microbitprng-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Turtle Maze Handed Out"
     dlink: "./Assignments/TurtleMaze"
@@ -272,7 +277,8 @@ schedule:
 - week: "2"
   date: "2"
   title: "Representing Numbers and Text in Python"
-  link: "./Activities/PythonNumbersText"
+  link: "Activities/liascript-pythonnumberstext.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 2"
     rlink: false   
@@ -283,6 +289,10 @@ schedule:
 - week: "2"
   date: "3"
   title: "Representing Numbers and Text in Python" 
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythonnumberstext-practice.md"
+    liapage: true
 - week: "3"
   date: "0"
   title: "Representing Numbers and Text in Python"
@@ -302,7 +312,12 @@ schedule:
 - week: "3"
   date: "2"
   title: "Hide and Seek: micro:bit Radio and Conditionals"
-  link: "./Activities/HideAndSeek"  
+  link: "Activities/liascript-hideandseek.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-hideandseek-practice.md"
+    liapage: true
   deliverables:  
   - dtitle: "Programming Assignment: Semitone Generator Handed Out"
     dlink: "./Assignments/Semitone"
@@ -318,12 +333,16 @@ schedule:
 - week: "4"
   date: "0"
   title: "Conditionals in Python"
-  link: "./Activities/PythonConditionals"
+  link: "Activities/liascript-pythonconditionals.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 5"
     rlink: false  
   - rtitle: "Runestone Ch. 4"
     rlink: false      
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythonconditionals-practice.md"
+    liapage: true
   deliverables:  
   - dtitle: "Lab: Random Dice Rolling Due"
     dlink: "./Labs/MicrobitDice"
@@ -351,7 +370,12 @@ schedule:
 - week: "5"
   date: "0"
   title: "Tin Foil Piano: Functions and Loops"
-  link: "./Activities/TinFoilPiano"
+  link: "Activities/liascript-tinfoilpiano.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-tinfoilpiano-practice.md"
+    liapage: true
   deliverables:  
   - dtitle: "Service Learning Project: Proposal Handed Out"
     dlink: "./Projects/ServiceLearning"
@@ -388,16 +412,25 @@ schedule:
 - week: "5"
   date: "3"
   title: "More Practice: Functions and Loops"
-  link: "./Activities/PythonIteration"
+  link: "Activities/liascript-pythoniteration.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythoniteration-practice.md"
+    liapage: true
 - week: "6"
   date: "0"
   title: "Iteration in Python"
-  link: "./Activities/PythonIteration"
+  link: "Activities/liascript-pythoniteration.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 7"
     rlink: false     
   - rtitle: "Runestone Ch. 6"
     rlink: false      
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythoniteration-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Lab: Debugging Due"
     dlink: "./Labs/Debugging"
@@ -438,7 +471,8 @@ schedule:
 - week: "8"
   date: "0"
   title: "Functions in Python"
-  link: "./Activities/PythonFunctions"  
+  link: "Activities/liascript-pythonfunctions.md"
+  liapage: true
   deliverables:
   - dtitle: "Lab: Card Deck Due"
     dlink: "./Labs/CardDeck"
@@ -449,6 +483,9 @@ schedule:
     rlink: false
   - rtitle: "Runestone Ch. 5"
     rlink: false      
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythonfunctions-practice.md"
+    liapage: true
 - week: "8"
   date: "1" 
   title: "Lab: Cryptography"
@@ -461,7 +498,8 @@ schedule:
 - week: "9"
   date: "0"
   title: "Lists in Python"
-  link: "./Activities/PythonLists"
+  link: "Activities/liascript-pythonlists.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 9"
     rlink: false     
@@ -480,6 +518,10 @@ schedule:
 - week: "9"
   date: "2"
   title: "Lists in Python"
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythonlists-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Computer Art Handed Out"
     dlink: "./Assignments/ComputerArt"
@@ -505,7 +547,12 @@ schedule:
 - week: "10"
   date: "0"
   title: "Hands-On Data Analysis with Python"
-  link: "./Activities/DataPython"
+  link: "Activities/liascript-datapython.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-datapython-practice.md"
+    liapage: true
   deliverables:  
   - dtitle: "Final Project: Proposal Handed Out"
     dlink: "./Projects/FinalProject"
@@ -540,12 +587,16 @@ schedule:
 - week: "10"
   date: "3"
   title: "Dictionaries in Python"
-  link: "./Activities/PythonDictionaries"
+  link: "Activities/liascript-pythondictionaries.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 10"
     rlink: false    
   - rtitle: "Runestone Ch. 10"
     rlink: false    
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythondictionaries-practice.md"
+    liapage: true
 - week: "11"
   date: "0"
   title: "Dictionaries in Python"
@@ -570,7 +621,12 @@ schedule:
 - week: "11"
   date: "2"
   title: "Graphics and Sound"      
-  link: "./Activities/GraphicsSound"
+  link: "Activities/liascript-graphicssound.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-graphicssound-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Lab: Unit Testing Due"
     dlink: "./Labs/UnitTesting"
@@ -600,12 +656,16 @@ schedule:
 - week: "12"
   date: "1"
   title: "File I/O in Python"
-  link: "./Activities/PythonFileIO" 
+  link: "Activities/liascript-pythonfileio.md"
+  liapage: true
   readings:
   - rtitle: "Think Python Ch. 13"
     rlink: false   
   - rtitle: "Runestone Ch. 8"
     rlink: false    
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-pythonfileio-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Programming Assignment: Respiratory Tracker Due"
     dlink: "./Assignments/RespiratoryTracker"
@@ -625,11 +685,21 @@ schedule:
 - week: "13"
   date: "2"
   title: "Protocols: Rock-Paper-Scissors with the micro:bit"
-  link: "./Activities/RockPaperScissors"  
+  link: "Activities/liascript-rockpaperscissors.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-rockpaperscissors-practice.md"
+    liapage: true
 - week: "14"
   date: "0"
   title: "Trust and Privacy: Zero Knowledge Coin Flip"
-  link: "./Activities/ZeroKnowledgeCoinFlip"
+  link: "Activities/liascript-zeroknowledge.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-zeroknowledge-practice.md"
+    liapage: true
   deliverables:
   - dtitle: "Service Learning Project: Final Draft Due"
     dlink: "./Projects/ServiceLearning"
@@ -644,7 +714,12 @@ schedule:
 - week: "14"
   date: "1"
   title: "Data Encodings: Telling Time with WWVB"  
-  link: "./Activities/WWVB"    
+  link: "Activities/liascript-wwvb.md"
+  liapage: true
+  readings:
+  - rtitle: "Practice and Going Further (after class)"
+    rlink: "Activities/liascript-wwvb-practice.md"
+    liapage: true
 - week: "14"
   date: "2"
   title: "Data Encodings: Telling Time with WWVB"
