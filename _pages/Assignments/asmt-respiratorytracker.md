@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Respiratory Tracker"
 
 info:
   coursenum: CS170
+  purpose: "Hospital monitors and smart watches estimate breathing rate from noisy sensor signals. In this assignment you write a small piece of that signal processing: you smooth the signal, find each breath and report breaths per minute."
   points: 100
   goals:
     - To design computing solutions to math and scientific through numeric processing
@@ -153,39 +154,40 @@ tags:
   - scientific
   - functions
   - iteration
-  
+
 ---
 
-Take a deep breath - inhale, and exhale!  It's nice when a homework assignment starts out that way.  Could you feel your shoulders rise and fall like a wave?  Indeed, our respiratory patterns are sinusoidal.  In, and out; up, and down; over and over again.  Count how many breaths you take in a minute.  How did you do it?  Chances are, you counted once for every inhale, or once for every exhale, over 60 seconds.  Your breathing might have sped up and slowed down during that time, but in general, you have an idea of how many "breaths per minute" you took.
-
-In this assignment we'll write a computer program to track one's respiratory rate by analyzing a graph of their chest wall movement.  We will model this movement as a sine wave, such as the one below:
+In this assignment you write a program that finds a person's breathing rate from a graph of their chest movement. We model that movement as a sine wave:
 
 <p align="center">
 <img src="../files/asmt-respiratorytracker/respiratorytracker.png" alt="Respiratory Model as a Sinusoidal Graph" style="max-width:100%;">
 </p>
 
-This is a real problem!  Hospital respiratory monitors, smart watches, and even smart fabric shirts estimate breathing rate from exactly this kind of wavy, noisy sensor signal  - and they all face the same challenge you will face here: real signals wiggle, and a program that is fooled by every wiggle will count far too many breaths.  By the end of this assignment you will have written a small but genuine piece of biomedical signal processing.
-
-## Getting Started with GitHub
-
-Accept the assignment invitation link and clone your repository to your computer (see the course modules on [Using Git and GitHub](../Modules/Github/Module) and [GitHub Classroom](../Modules/GithubClassroom/Module) if you'd like a refresher).  As you complete each step below, `git add`, `git commit`, and `git push`  - your latest pushed commit is what is graded, and committing after each working step gives you a safety checkpoint to return to.
+Hospital monitors, smart watches and smart shirts do the same job on wavy, noisy sensor data. They share one problem you will meet here: a program that is fooled by every wiggle counts far too many breaths.
 
 ## What to Do
-Download [this file](../files/asmt-respiratorytracker/respiratoryexample.csv) containing time and a sinusoidal model of chest wall rise.  Add it to your project.  This is a "comma separated file," meaning that each line contains the time and the value, in this format:
+
+1. Clone your GitHub Classroom repository (see [Using Git and GitHub](../Modules/Github/Module) and [GitHub Classroom](../Modules/GithubClassroom/Module)). Commit after each working step. Your latest pushed commit is graded.
+2. Read the data file into two lists.
+3. Smooth the signal with a moving average.
+4. Find the peaks.
+5. Turn peak gaps into breaths per minute.
+6. Print an alert when the rate is low.
+7. Write your README, then commit and push.
+
+### Read the File
+
+Download [this file](../files/asmt-respiratorytracker/respiratoryexample.csv) and put it in your project. It is a "comma separated" file: each line holds a time in seconds, a comma, and a value.
 
 ```
-T,Y
-0.1,-0.9
-0.2,-0.8
-0.3,-0.7
+T,SIN
+0,0
+0.1,0.207911691
 ```
 
-Each line contains the time (in seconds), followed by a comma, followed by the value at that time.  The first line is called the "header" line and it contains the titles (T for time and Y for the value).  We'll skip that line when we process, since it's not numeric data (it's just there as a convenience for the human, to remember what order the data is in!).
+The first line is a header that names the columns, so skip it. The data is breathing at 20 breaths per minute (BPM) for 20 seconds, then 12 BPM for 20 seconds, then 15 BPM for 20 seconds. You already know the right answers, which makes them a good test.
 
-This particular file represents breathing at a rate of 20 breaths per minute (BPM) for 20 seconds, followed by a respiratory rate of 12 BPM for 20 seconds, followed by a respiratory rate of 15 BPM for 20 seconds.  That means you already know the answers your program should produce  - a luxury that real programmers create for themselves all the time by testing on data with a known answer first!
-
-### Reading the File
-You could open this file and process it in pure Python:
+You can read the file in plain Python:
 
 ```python
 f = open("respiratoryexample.csv")
@@ -195,7 +197,7 @@ for line in f: # read each line
     y = data[1] # the sinusoidal value is second
 ```
 
-However, there is a convenience library called `csv` for "comma separated values" that does some of the work for you.  Begin by importing the `csv` library, and you can do this instead:
+Or you can `import csv` and let the library split each line for you. Either is fine.
 
 ```python
 f = open('respiratoryexample.csv')
@@ -205,54 +207,31 @@ for row in csvfile:
     y = row[1]
 ```
 
-This doesn't look like much of a savings at first, but sometimes CSV files contain commas in the data, or have other formatting considerations, that the library takes care of automatically.  You may choose either approach.
+Then:
 
-#### Skipping the Header Row
-Next, add a variable to track how many rows you have read.  Increment it each time through the loop.  Only extract the `time` and `y` values if this is not the header row.
+1. Count the rows as you read them, and skip the header row.
+2. Convert each value with `float`, for example `time = float(time)`.
+3. Append each time and each y value to two lists. The lists have the same length, and position `i` in one matches position `i` in the other. These are parallel arrays.
 
-#### Converting the Values to Numeric Variables
-You can convert your `time` and `y` values to numeric variables using the `float` function, for example:
+**Commit checkpoint:** once you can print the first few times and y values, commit and push.
 
-```python
-time = float(time)
-```
+### Why the Obvious Peak Finder Fails
 
-#### Reading the Data into a List
-Create two `list` variables to hold the times and the y values; within your loop as you read the file row-by-row, append the time and the y value to your lists.  They will have the same length, and each item in one list corresponds to the item at the same position in the other.  This is called a set of "parallel arrays."
-
-**Commit checkpoint:** once you can print the first few times and y values, `git commit` and `git push`!
-
-### Detecting Breaths: Why the Obvious Approach Fails
-
-A breath shows up in our data as a *peak*: the chest rises, tops out, and falls.  If we can find the position of every peak, then the time between neighboring peaks is the length of one breath, and we can turn that into breaths per minute.
-
-The obvious way to find a peak is to look for any point that is bigger than both of its neighbors.  Let's see why that isn't good enough.  Real breathing signals are *noisy*  - the sensor jitters, the person shifts in their chair  - so the graph wiggles a little on its way up and down.  Consider this small series of y values, sampled 10 times per second, where a person takes **one** breath:
+A breath is a peak: the chest rises, tops out and falls. The obvious test is "bigger than both neighbors." Real signals are noisy, so let's try it on one breath sampled 10 times a second:
 
 | index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |-------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------|
 | y     | 0.0 | 0.4 | 0.3 | 0.8 | 1.0 | 0.7 | 0.9 | 0.5 | 0.1 | -0.2 |
 
-Scan along and apply the "bigger than both neighbors" rule:
+Index 1 (0.4) beats both neighbors. So does index 4 (1.0), and so does index 6 (0.9). That is three "breaths" in one second, or 180 BPM, for one real breath.
 
-- Index 1 (0.4) is bigger than 0.0 and 0.3  - counted as a peak!
-- Index 4 (1.0) is bigger than 0.8 and 0.7  - counted as a peak!
-- Index 6 (0.9) is bigger than 0.7 and 0.5  - counted as a peak!
+**In your README, explain in your own words why comparing neighbors over-counts breaths on noisy data.**
 
-Three "breaths" in one second of data  - that's 180 BPM, when the true answer is one breath.  The little wiggles at indices 1 and 6 are just noise on the way up and down the *real* peak at index 4.  A hospital monitor that triple-counted breaths would be worse than useless.
+The fix has three steps: smooth the signal, find local maxima, then keep only the tall, well-spaced ones.
 
-**In your README: explain in your own words why the naive neighbor-comparison approach over-counts breaths on noisy data.**
+### Step 1: Smooth With a Moving Average
 
-We'll defeat the noise with a three-step algorithm used (in fancier forms) by real signal-processing software:
-
-1. **Smooth** the signal with a moving average, so tiny wiggles average away.
-2. **Find local maxima** in the smoothed signal.
-3. **Filter** the candidate peaks, keeping only those that are tall enough (a height threshold) and far enough apart (a minimum spacing).
-
-### Step 1: Smooth the Signal with a Moving Average
-
-A *moving average* replaces each value with the average of a small window of values around it.  Averaging cancels out small random wiggles (some are a little high, some a little low) while preserving the big slow shape of the breath.
-
-With a window size of 3, the smoothed value at index `i` is the average of the values at `i-1`, `i`, and `i+1`.  Let's compute it for the noisy series above (rounding to two decimals):
+A moving average replaces each value with the average of a small window around it. Small wiggles cancel out, and the slow shape of the breath stays. With a window of 3, the smoothed value at index `i` is the average of `i-1`, `i` and `i+1`. For our series:
 
 | index | window values | smoothed value |
 |-------|----------------------|------|
@@ -265,52 +244,54 @@ With a window size of 3, the smoothed value at index `i` is the average of the v
 | 7 | (0.9 + 0.5 + 0.1) / 3 | 0.50 |
 | 8 | (0.5 + 0.1 + (-0.2)) / 3 | 0.13 |
 
-Look at the smoothed column: it rises steadily to a *single* hump at index 5 and falls away.  The fake peaks at indices 1 and 6 are gone!  (The exact top shifted from index 4 to index 5  - a small price to pay, and one reason the timestamps we compute are estimates.)
+Predict: how many peaks does the smoothed column have? It rises to one hump at index 5. The fake peaks are gone. The top moved from index 4 to 5, so the times we compute are estimates.
 
-Two details to decide in your implementation:
+Two choices are yours:
 
-- **The ends of the list.**  Index 0 has no left neighbor and the last index has no right neighbor, so a full window doesn't fit there.  The simplest correct choice is to only compute smoothed values where the whole window fits (so your smoothed list is a bit shorter, starting at index `window // 2`).  Just remember the offset when you convert a smoothed index back to a time!  Averaging "whatever part of the window fits" is also acceptable  - describe your choice in your README.
-- **The window size.**  Our file has 10 samples per second.  A window of 5 samples averages over half a second  - long enough to erase jitter, short enough not to blur two breaths together.  Make it a named constant like `WINDOW_SIZE` and experiment.
+- **The ends.** Index 0 and the last index have no full window. The simplest choice is to smooth only where the whole window fits. Your smoothed list is then shorter and starts at index `window // 2`, so add that offset back when you turn an index into a time. Averaging whatever part of the window fits is also fine. Say which you chose in your README.
+- **The window size.** The file has 10 samples per second, so a window of 5 spans half a second. Store it in a named constant such as `WINDOW_SIZE`, and try other sizes.
 
-**In your README: what happens if the window is too big  - say, 100 samples (10 seconds)?  Try it and describe what your program reports.**
+**In your README: what happens if the window is 100 samples (10 seconds)? Try it and describe what your program reports.**
 
-### Step 2: Find Local Maxima in the Smoothed Signal
+### Step 2: Find Local Maxima
 
-Now the neighbor rule works: loop over the smoothed list, and record index `i` as a *candidate peak* whenever
+Loop over the smoothed list. Record index `i` as a candidate peak when:
 
 ```python
 smooth[i] > smooth[i - 1] and smooth[i] >= smooth[i + 1]
 ```
 
-(The `>=` on one side handles small flat tops, where two equal values sit at the summit.)  Collect the candidate indices in a list.
+The `>=` on one side handles a flat top where two values tie.
 
-### Step 3: Filter the Candidates by Height and Spacing
+### Step 3: Filter the Candidates
 
-Smoothing removes most noise, but two safety filters make the detector robust  - this is what separates a toy from an instrument:
+Two filters remove what smoothing missed:
 
-- **Height threshold**: a genuine inhale rises well above the middle of the signal.  Compute the midpoint `threshold = (max(smooth) + min(smooth)) / 2` and reject any candidate whose smoothed value is below it.  This discards leftover ripples near the bottom of the wave.  (This is a simple form of what signal-processing folks call *prominence*  - demanding that a peak stand tall over its surroundings.)
-- **Minimum spacing**: even a fast breather rarely exceeds one breath per second, so two true peaks can't be 3 samples apart.  Walk through your candidates in order and accept a candidate only if it is at least `MIN_SPACING` samples after the *last accepted* peak (with 10 samples per second, `MIN_SPACING = 10`  - one second  - is a sensible floor).  In medicine and electronics this waiting time is called a *refractory period*.
+- **Height.** Compute `threshold = (max(smooth) + min(smooth)) / 2` and reject any candidate below it. This drops small ripples near the bottom of the wave.
+- **Spacing.** Accept a candidate only if it is at least `MIN_SPACING` samples after the last accepted peak (not the last candidate). At 10 samples per second, `MIN_SPACING = 10` means one second, since people rarely breathe faster than that.
 
-**In your README: give one situation where the height threshold rejects a false peak that the spacing filter would miss, and one where the spacing filter rejects a false peak that the height threshold would miss.**
+**In your README: give one case where the height threshold rejects a false peak that the spacing filter would miss, and one where spacing rejects a false peak that the height threshold would miss.**
 
-### Step 4: Compute the Respiratory Rate
+### Step 4: Compute the Rate
 
-Now your accepted peaks mark one inhale each, so the gap between neighboring accepted peaks is one full breath  - no doubling needed.  For each pair of neighboring accepted peak indices, the difference `delta` is measured in samples.  Our file samples 10 rows per second (`SAMPLE_RATE = 10`), so:
+The gap between neighboring accepted peaks is one full breath. Call the gap `delta`, in samples. The file has `SAMPLE_RATE = 10` samples per second, so:
 
 ```
 seconds per breath = delta / SAMPLE_RATE
-breaths per minute = 60 / (delta / SAMPLE_RATE) = 60 * SAMPLE_RATE / delta
+breaths per minute = 60 * SAMPLE_RATE / delta
 ```
 
-For example, a 20 BPM breather breathes every 3 seconds, which is 30 samples: `60 * 10 / 30 = 20` BPM.  Check!  Print the estimated BPM at each breath (you may also print the time at which it occurred, using your parallel `times` list).  You can compute the deltas with a loop that remembers the previous accepted peak, or by handing your list of accepted peak indices to numpy's `np.diff()`, which returns the differences between neighboring values as a new list.
+Check with a 20 BPM breather: one breath every 3 seconds is 30 samples, and `60 * 10 / 30 = 20`. Print the BPM at each breath, and the time if you like (use your `times` list, and remember the smoothing offset). A loop that remembers the previous peak works, or use numpy's `np.diff()`.
 
-**In your README: at the boundaries where the respiratory rate changes (20 seconds and 40 seconds in), your estimate will be briefly "in between" the two rates.  Why?**
+**In your README: at 20 seconds and 40 seconds in, the rate changes, and your estimate is briefly "in between" the two rates. Why?**
 
-#### Alerting
-Respiratory monitors should alert if the respiratory rate goes too low or too high.  If the respiratory rate drops below 15 (an arbitrary non-medical limit, just for experimentation!), print a warning to the screen.  With the sample file, you should see alerts during the middle (12 BPM) section only.
+### Alert
 
-## Program Structure
-Your final program might look something like this  - you are welcome to use this scaffold directly:
+If the rate drops below 15 (an arbitrary limit for practice, not medical advice), print a warning. On the sample file you should see alerts only in the middle (12 BPM) section.
+
+### Program Structure
+
+You may use this scaffold:
 
 ```python
 """Respiratory rate tracker: estimates breaths per minute from chest wall data."""
@@ -372,37 +353,35 @@ def find_peaks(values, threshold, min_spacing):
 # TODO: if bpm < LOW_RATE_ALERT, print an alert
 ```
 
-Test each function as you write it!  For example, before touching the real file, try:
+Test each function as you write it. Before you touch the real file, try:
 
 ```python
 print(moving_average([0.0, 0.4, 0.3, 0.8, 1.0, 0.7, 0.9, 0.5, 0.1, -0.2], 3))
 ```
 
-and check the output against the worked table above.  Then try `find_peaks` on that smoothed list and confirm it finds exactly one peak.  This is exactly how the graders will reason about your code, and exactly how professionals build confidence in theirs.
+Compare the output with the table above. Then call `find_peaks` on that smoothed list. Does it find exactly one peak?
 
-## Code Quality
-
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to install it, run it (`pylint yourprogram.py`), and read its output.  Named constants like `SAMPLE_RATE`, snake_case variable names, and docstrings on your two functions will get you most of the way there.
+Pylint informs your Code Quality score: see the [Code Quality and Linting module](../Modules/Pylint/Module). Named constants, snake_case names and docstrings on both functions get you most of the way.
 
 ## What to Turn In
 
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: your program, `respiratoryexample.csv`, and `README.md` (stating the window size, threshold and minimum spacing you chose).
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- This is an individual assignment: you submit your own repository.
+- Push your work to the GitHub Classroom repository for this assignment. There is no ZIP file. If Canvas posts a link, you may also paste your repository URL there.
+- Files: your program, `respiratoryexample.csv` and `README.md`.
+- Names: use the names this page gives (`moving_average`, `find_peaks` and the constants). Where it gives none, name files clearly and keep one convention throughout.
+- Leave out build output, `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys. A `.gitignore` file keeps them out.
+- This is an individual assignment.
 
-When you're done, write a `README.md` for your project in your repository, and commit and push all of your files to GitHub; your latest pushed commit is your submission.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program  - including the window size, threshold, and minimum spacing you settled on, and why.  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+Your README answers every bolded question above and states the window size, threshold and minimum spacing you chose, and why. It also says how to run the program and what each function does and needs.
 
-## Before You Submit: Self-Check
+## Self-Check
 
-- [ ] My program runs top-to-bottom without errors with `respiratoryexample.csv` in the same folder.
-- [ ] `moving_average` returns the values in the worked example table above when given the example list and window 3.
-- [ ] `find_peaks` finds exactly one peak in the worked example's smoothed data.
-- [ ] On the sample file, my program reports approximately 20, then 12, then 15 BPM  - with no hard-coded answers.
+- [ ] My program runs from top to bottom with `respiratoryexample.csv` in the same folder.
+- [ ] `moving_average` matches the worked table on the example list with window 3.
+- [ ] `find_peaks` finds exactly one peak in the smoothed example.
+- [ ] On the sample file, my program reports about 20, then 12, then 15 BPM, with no hard-coded answers.
 - [ ] The low-rate alert prints during the 12 BPM section, and only there.
-- [ ] `SAMPLE_RATE`, `WINDOW_SIZE`, `MIN_SPACING`, and the alert limit are named constants, not magic numbers.
-- [ ] I ran `pylint` and fixed the warnings I understand (and asked about the ones I don't).
-- [ ] Both functions have docstrings stating purpose, inputs, and return value.
-- [ ] My `README.md` answers every bolded question on this page and explains how to run the program.
-- [ ] I committed AND pushed, and my final version (code, CSV, and README) is visible on github.com.
+- [ ] `SAMPLE_RATE`, `WINDOW_SIZE`, `MIN_SPACING` and the alert limit are named constants.
+- [ ] I ran pylint and fixed the warnings I understand.
+- [ ] Both functions have docstrings with purpose, inputs and return value.
+- [ ] My `README.md` answers every bolded question.
+- [ ] I committed AND pushed, and my final code, CSV and README are on github.com.
