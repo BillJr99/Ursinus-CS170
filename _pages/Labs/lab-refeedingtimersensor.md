@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Refeeding Timer Sensor"
 
 info:
   coursenum: CS170
+  purpose: "Sensors can tell us what we cannot see, such as how empty a feeder is. In this lab you use the micro:bit radio signal strength and a timer to sound an alarm when two micro:bits stay close together."
   points: 100
   goals:
     - To explore ubiquitous sensors and actuators via the Internet-of-Things
@@ -95,27 +96,43 @@ tags:
   - iot
   - agriculture
   - radio
-  
+
 ---
 
-In this lab, you will build upon the [Social Vicinity Tracker](../Activities/SocialVicinity) activity by timing how long two sensors are in proximity to one another on the micro:bit, and sounding an alarm after a certain period of time.
-
-Imagine a chicken feeder filled with food.  Your job is to ensure that this feeder is always filled with food.  But how can you know when it is nearly empty without taking it apart?  Suppose you had one micro:bit at the bottom of the feeder (encased in plastic to shield it from the food, of course!), and another at the top.  When their radios get closer together, you'd see the increase in signal strength, and know that the food supply was decreasing! 
+Imagine a chicken feeder full of food. You must keep it filled, but you cannot tell how empty it is without opening it. Put one micro:bit at the bottom of the feeder (in plastic, to shield it from the food) and another at the top. As the food level drops, the radios get closer together and the signal gets stronger.
 
 <!-- CC 2.0 License https://creativecommons.org/licenses/by/2.0/ -->
 <a data-flickr-embed="true" href="https://www.flickr.com/photos/11921146@N03/4436519654" title="homemade chicken feeder"><img src="https://live.staticflickr.com/4065/4436519654_ebbfa9767a_k.jpg" width="1365" height="2048" alt="homemade chicken feeder"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
 
 ## What to Do
-Using the micro:bit, modify the Social Vicinity program to check when the signal strength crosses a certain threshold for a certain period of time, and then sound an audible alarm.
 
-**How do you decide what threshold to use for the signal strength and the time?  Suppose you want to sound the alarm when the two radios are two inches apart (or some other distance); what could you measure to get the threshold right?  What measurement do you obtain when you do so?**
+Start from your [Social Vicinity Tracker](../Activities/SocialVicinity) program, and change it so it sounds an alarm when two micro:bits stay close for a while.
+
+1. Open your Social Vicinity program and keep its radio group and its signal strength reading.
+2. Store a signal strength threshold in a named variable (for example `threshold`), and compare the signal strength to it.
+3. Track how long the signal has stayed past the threshold, in a variable such as `seconds_near`. Reset it when the signal goes back across the threshold.
+4. When both conditions are true (past the threshold, for long enough), play a sound or tone. Stop it afterward.
+5. Test it with the two micro:bits. Is the alarm silent when they are far apart, and does it sound only after the time you set?
+6. Write your README, then export your project to a ZIP.
+
+**How do you decide what threshold to use for the signal strength and the time? Suppose you want to sound the alarm when the two radios are two inches apart (or some other distance): what could you measure to get the threshold right? What measurement do you obtain when you do so?**
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
+- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP; a ZIP of the wrong folder, several ZIPs or loose files costs points.
 - Files in the ZIP: the micro:bit program (the project file or a snapshot of your blocks) and the README.
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+- Names: use the names this page gives. Where it gives none, name files clearly and keep one convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+- Leave out `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old copies, and passwords or keys.
+- This is an individual lab. You may talk with your buddy, but your submission must be your own.
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+Your README answers the bolded question, including what you measured and what you got. It also describes what you did, how to use your program, and what each function you wrote does and needs.
+
+## Self-Check
+
+- [ ] My program starts from Social Vicinity and keeps its radio group and signal strength reading.
+- [ ] The threshold and the time are in named variables, not typed into the comparison.
+- [ ] The alarm waits until the signal has been past the threshold for the set time, and resets when it falls back.
+- [ ] The sound plays when both conditions hold, and stops afterward.
+- [ ] My blocks are grouped by event, with no stray or unused blocks.
+- [ ] My README answers the bolded question with what I measured.
+- [ ] My ZIP opens, and I submitted it once.
