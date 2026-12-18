@@ -421,7 +421,7 @@ We pick ID by button because, without asking everyone to edit their own program,
 
 ## The Finished Project
 
-My finished product is at [https://www.billmongan.com/rock-paper-scissors-protocol/](https://www.billmongan.com/rock-paper-scissors-protocol/). The MakeCode project link is no longer available. The Python code is in [this gist](https://gist.github.com/BillJr99/2e8019816a7b14746a600988fce855f1).
+My finished product is at [https://www.billmongan.com/rock-paper-scissors-protocol/](https://www.billmongan.com/rock-paper-scissors-protocol/). The MakeCode project link is no longer available. The Python code is in [this gist](https://gist.github.com/BillJr99/2e8019816a7b14746a600988fce855f1) (script embed address: https://gist.github.com/BillJr99/2e8019816a7b14746a600988fce855f1.js).
 
 **Discuss:** A **protocol** is an agreed set of rules for a conversation. A **state machine** is how each program remembers where it is. Which messages are in our protocol, and which state values (0 to 5) does each one change?
 
