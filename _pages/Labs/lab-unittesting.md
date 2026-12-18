@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Unit Testing"
 
 info:
   coursenum: CS170
+  purpose: "A unit test checks one function against an answer you already know. In this lab you write a function that follows a set of rules, then write the tests that prove it handles every rule and boundary."
   points: 100
   goals:
     - To implement an arithmetic expression into executable code
@@ -135,138 +136,136 @@ tags:
   
 ---
 
-## Warm-Up: Unit Testing Tutorial
-Create a project and a new text file called `gpa.py`.  Paste the following code into it:
-
-```python
-# These are not guaranteed to be official, just an example!
-def get_grade(gpa):
-    result = "F"
-
-    if gpa >= 4.0:
-        result = "A+"
-    elif gpa >= 3.67:
-        result = "A"
-    elif gpa >= 3.33:
-        result = "A-"
-    elif gpa >= 3:
-        result = "B+"
-    elif gpa >= 2.67:
-        result = "B"
-    elif gpa >= 2.33:
-        reuslt = "B-"
-    elif gpa > 2:
-        result = "C+"
-    elif gpa >= 1.67:
-        result = "C"
-    elif gpa >= 1.33:
-        result = "C-"
-    elif gpa >= 1:
-        result = "D+"
-    elif gpa >= 0.67:
-        result = "D"
-    else:
-        result = "F"
-
-    return result
-
-def main():
-    gpanum = input("Enter GPA:")
-    gpanum = float(gpanum)
-
-    grade = get_grade(gpanum)
-    print(grade)
-
-if __name__ == "__main__":
-    main()
-```
-
-We will test this file.  Create a second file called `test_gpa.py` and paste the following code:
-
-```python
-import unittest   
-import gpa
-
-class Test_GPA(unittest.TestCase):
-    def test_get_grade_BPlus(self):
-        testvalue = 3.25
-        result = gpa.get_grade(testvalue)
-        expected = "B+"
-        self.assertEqual(result, expected)
-
-if __name__ == '__main__':
-    unittest.main()
-```
-
-This test imports our original `gpa` file so that it can call the `get_grade` function.  Then, it defines a function `test_get_grade_BPlus` that provides a GPA (3.25), calls the function to get the result, and compares that result to the expected answer (a B+).  `assertEqual` causes the program to fail the test if the two parameters are not equal to each other (that is, the result we got and the answer we expect).
-
-### Running the Test File
-These tests are called **unit tests** because they are testing individual units of the program (that is, functions).  To use these, click on the Testing button in the left menu pane, and click `Configure Python Tests`.  In the menu at the top, choose the `unittest` library, then the root directory, and tell the unit tester that you will name your test files with `test_*` file names (as we have done with `test_gpa.py` above!).
-
-To test this file, you can either click the `Run` button with this test file open, or click the run button next to the name of the test in the margin, or click the play button next to the test in the testing pane.  You should see that your test passed!  Try changing the gpa input from 3.25 to 2.0 and test that; you'll see that it presents a red failure icon instead!
-
-**What other test cases would you need to write to fully test this program?  In other words, what inputs do you need to try?  Write one more test case and run it.**
-
 ## What to Do
-In this lab \[[^1]\], you will practice with `if` statements and `if`/`else` statements, as well as with unit tests with JUnit. It will also serve as practice writing and calling functions (also known as "methods").
 
-A non-governmental organization got a large donation to help families in need, but they have so many families to help that they need a program to help automate calculating the amount of financial assistance for each family. The amount of aid depends both on the annual household income and the number of children in the family. The rules are as follows:
+A unit test runs one function with a known input and checks that the answer is the one you expect. In this lab we first see how a test works in a short warm-up. Then you write a function and the tests that prove it works. \[[^1]\]
 
-- If the annual household income is greater than $40,000, then no aid is provided.
-- If the annual household income is between $30,000 (inclusive) and $40,000 (inclusive), then apply the following rules:
-    - If the household has three or more children, provide $1,000 per child.
-    - If the household has two or fewer children, provide $500 per child.
-- If the annual household income is from $20,000 (inclusive) to $30,000 (not inclusive), then apply the following rules:
-    - If the household has at least two children, then provide $1,500 per child.
-    - If the household has only one child (don't forget to use `==` for this!), then provide $2,000 total.
-    - If the household has no children, then no aid is provided.
-- If the annual household income is less than $20,000, then provide $2,100 per child.
+### Warm-Up: A First Unit Test
 
-**Hint**: remember that numeric values in Python do not include the commas; these are only there for your reading convenience!  Also, make sure you don't return a negative value for aid if someone mistakenly reports a negative number of children (how can you check for this, and what should you calculate as the aid amount instead?)!
+1. Create a project and a new file called `gpa.py`. Paste this code into it:
 
-### Part 1: Soliciting User Input (15% of the Implementation Grade)
+   ```python
+   # These are not guaranteed to be official, just an example!
+   def get_grade(gpa):
+       result = "F"
 
-Create a new project as usual.  Call your initial python file `FinancialAid.py`.  
+       if gpa >= 4.0:
+           result = "A+"
+       elif gpa >= 3.67:
+           result = "A"
+       elif gpa >= 3.33:
+           result = "A-"
+       elif gpa >= 3:
+           result = "B+"
+       elif gpa >= 2.67:
+           result = "B"
+       elif gpa >= 2.33:
+           reuslt = "B-"
+       elif gpa > 2:
+           result = "C+"
+       elif gpa >= 1.67:
+           result = "C"
+       elif gpa >= 1.33:
+           result = "C-"
+       elif gpa >= 1:
+           result = "D+"
+       elif gpa >= 0.67:
+           result = "D"
+       else:
+           result = "F"
 
-In `main()`, complete an input prompt asking the user to input an integer representing the number of kids who need assistance (this is by far the quicker part) using the `input` function.  
+       return result
 
-You can create a `main` function as follows:
+   def main():
+       gpanum = input("Enter GPA:")
+       gpanum = float(gpanum)
 
-```python
-def main():
-   # your code here
-   
-# call main when you click run or load this file
-if __name__ == "__main__":
-    main()
-```
+       grade = get_grade(gpanum)
+       print(grade)
 
-You will pass these values to a `computeAssitance` function that you will create, and then print the resulting financial assistance returned by `computeAssistance` in `main`.  
+   if __name__ == "__main__":
+       main()
+   ```
 
-### Part 2: Financial Assistance Calculator (85% of the Implementation Grade)
+2. Create a second file called `test_gpa.py` and paste this code into it:
 
-Create a method `computeAssistance(income, numKids)`.  Fill in the method that computes the proper amount of assistance, following the rules above, and return the variable that contains the amount of financial aid assistance.
+   ```python
+   import unittest   
+   import gpa
 
-Do not print anything in this function!  I suggest calculating the value of `assistanceAmount` in each `if` statement, and then you can use one single `return` statement at the bottom of the function to return that value.  See this example for the general layout.  You can print the result in your `main` function instead, and that way, you only have to write one print statement for the whole program.
+   class Test_GPA(unittest.TestCase):
+       def test_get_grade_BPlus(self):
+           testvalue = 3.25
+           result = gpa.get_grade(testvalue)
+           expected = "B+"
+           self.assertEqual(result, expected)
 
-```python
-# Compute the amount of financial assistance given to a family, 
-# given their income and number of children.
-# income: The annual family income
-# numKids: The number of children in the family
-# return: The amount of financial assistance in dollars and cents (a double)
-def computeAssistance(income, numKids):
-    assistanceAmount = 0.0 # We'll start with $0 assistance as a placeholder value
-    
-    # Your code goes here; update assistanceAmount to the correct value according to the rules above
-    # You can just update assistanceAmount inside the if statements, since we declared it at the top of this function.
-    
-    return assistanceAmount
-```
+   if __name__ == '__main__':
+       unittest.main()
+   ```
 
-#### Hints
+   This test imports our `gpa` file so it can call `get_grade`. The test function `test_get_grade_BPlus` gives it a GPA (3.25), calls the function, and compares the result with the expected answer (a B+). `assertEqual` fails the test if its two parameters are not equal.
+3. Turn on the testing tools. These are called unit tests because each tests one small unit of a program (a function). Click the Testing button in the left menu pane, then `Configure Python Tests`. Choose the `unittest` library, then the root directory, and say that your test files are named `test_*` (like `test_gpa.py`).
+4. Run the test. You can click `Run` with the test file open, click the run button next to the test's name in the margin, or click the play button next to the test in the testing pane. You should see that it passed.
+5. Change the GPA from 3.25 to 2.0 and run again. Predict first: will it pass or fail? You should see a red failure icon instead.
 
-It is possible to do this assignment with a single stream of `if`/`else` blocks that use boolean expressions, but you may instead want to do it with nested if statements in some of them (it's your choice). Recall that a nested if statement is a statement such as the following:
+**What other test cases would you need to write to fully test this program? In other words, what inputs do you need to try? Write one more test case and run it.**
+
+### Part 1: Ask for the Input (15% of the Implementation Grade)
+
+Now the real lab. A non-governmental organization got a large donation to help families in need. There are so many families that they need a program to calculate each family's financial assistance. The amount depends on the annual household income and the number of children. The rules are:
+
+- If the annual household income is greater than $40,000, no aid is provided.
+- If the annual household income is between $30,000 (inclusive) and $40,000 (inclusive):
+    - With three or more children, provide $1,000 per child.
+    - With two or fewer children, provide $500 per child.
+- If the annual household income is from $20,000 (inclusive) to $30,000 (not inclusive):
+    - With at least two children, provide $1,500 per child.
+    - With only one child (don't forget to use `==` for this!), provide $2,000 total.
+    - With no children, no aid is provided.
+- If the annual household income is less than $20,000, provide $2,100 per child.
+
+**Hint:** Python numbers do not have commas. Also, make sure you never return a negative amount of aid if someone mistakenly reports a negative number of children. How can you check for this, and what should the aid be instead?
+
+Before you code, work through the Design Questions below this page on paper, and answer them in your README.
+
+1. Create a new project. Call your first Python file `FinancialAid.py`.
+2. Write a `main` function that uses `input` to ask the user for the household income and for the number of children who need assistance. Convert what they type to numbers.
+3. Pass both values to a `computeAssistance` function (you write it in Part 2), and print the amount it returns.
+4. Use this layout, so the unit tests can load your file without asking for input:
+
+   ```python
+   def main():
+      # your code here
+      
+   # call main when you click run or load this file
+   if __name__ == "__main__":
+       main()
+   ```
+
+### Part 2: The Assistance Calculator (85% of the Implementation Grade)
+
+Write a function `computeAssistance(income, numKids)` that follows the rules above and returns the amount of aid.
+
+- Do not print anything inside this function. Print the result in `main` instead, so you only need one print statement.
+- Work out `assistanceAmount` inside each `if` branch, then use one single `return` at the bottom. Here is the layout:
+
+  ```python
+  # Compute the amount of financial assistance given to a family, 
+  # given their income and number of children.
+  # income: The annual family income
+  # numKids: The number of children in the family
+  # return: The amount of financial assistance in dollars and cents (a double)
+  def computeAssistance(income, numKids):
+      assistanceAmount = 0.0 # We'll start with $0 assistance as a placeholder value
+      
+      # Your code goes here; update assistanceAmount to the correct value according to the rules above
+      # You can just update assistanceAmount inside the if statements, since we declared it at the top of this function.
+      
+      return assistanceAmount
+  ```
+
+It is your choice whether to write one stream of `if`/`else` blocks with boolean expressions, or to nest some `if` statements. A nested `if` looks like this:
 
 ```python
 if a > b:
@@ -279,7 +278,7 @@ else:
     # Inner block 3
 ```
 
-In this example, we don't even check `c > d` unless `a > b` passes. Just for contrast, the way to get to inner block 1 without nested if statements is with a boolean expression:
+We do not even check `c > d` unless `a > b` passes. For contrast, here is the same logic without nesting, using a boolean expression:
 
 ```python
 if a > b and c > d:
@@ -290,55 +289,60 @@ else:
    # Inner block 3
 ```
 
-### Part 3: Unit Tests
+### Part 3: Write the Unit Tests
 
-Coming up with proper test cases is an important part of software engineering that, when done properly, saves everyone a huge headache. Good software testing frameworks allow the programmer to write a whole battery of tests that get applied every time the code is changed so that they don't have to manually input all of the tests every time.  
+Good test cases save everyone a headache. A testing framework lets you write a whole battery of tests that run every time the code changes, so you never retype them.
 
-**Before you begin, list the tests you'll need to write, and incldue this list in your README.  Specifically, which unit tests are needed to test all rules, including boundary cases and potential error values like a negative number of children or income?**
+**Before you begin, list the tests you need to write and include the list in your README. Which unit tests are needed to test all the rules, including boundary cases and error values like a negative number of children or income?**
 
-#### Creating Unit Tests
+1. Create a file called `test_aid.py`. You can start with this code:
 
-Create a unit test class with functions to test your program.  Name this file `test_aid.py`, and you can populate it initially with this code:
+   ```python
+   import unittest
+   import FinancialAid
 
-```python
-import unittest
-import FinancialAid
+   class Test_Aid(unittest.TestCase):
+     def test_aid_1(self):
+       testincome = 40000
+       testkids = 1
+       expected = 0 # the expected answer goes here
+       
+       result = FinancialAid.computeAssistance(testincome, testkids)
+       
+       self.assertEqual(result, expected)
+       
+   if __name__ == "__main__":
+     unittest.main()
+   ```
 
-class Test_Aid(unittest.TestCase):
-  def test_aid_1(self):
-    testincome = 40000
-    testkids = 1
-    expected = 0 # the expected answer goes here
-    
-    result = FinancialAid.computeAssistance(testincome, testkids)
-    
-    self.assertEqual(result, expected)
-    
-if __name__ == "__main__":
-  unittest.main()
-```
+2. Add more tests. Copy `test_aid_1`, give the copy a new name (like `test_aid_2`), and set `testincome`, `testkids` and `expected` to values you know. Write one test for each bulleted rule above.
+3. Test only `computeAssistance`. The `main` function just asks for input and calls it, so no test for `main` is needed. This is why we wrote `if __name__ == "__main__"`: the test framework loads your file without asking for income and children.
+4. Set up the framework like the warm-up: click the `Testing` icon on the left, choose `Configure Tests`, then the `unittest`, `root directory (.)` and `test_*` options.
+5. Click the run button near the top of the testing pane. If a test fails, you can see the value your function actually returned. Fix your code and run again until everything passes.
 
-To create additional tests, copy the `test_aid_1` function, give it a new name (like `test_aid_2`), and set the `testincome`, `testkids`, and `expected` variables to known values.  You should have one test for each of the bulleted rules above!
-
-#### Running Unit Tests
-
-To run these tests, click the `Testing` toolbar menu icon on the left side of your screen.  Click `Configure Tests`.  Choose the `unittest` option, the `root directory (.)` option, and the `test_*` option: this tells Visual Studio to use the correct unit testing framework library, and what file(s) contain your test cases.
-
-On the left side of your screen, you should see your unit test file.  There is a little run button near the top of this pane: click this and it will run your tests and report any differences in the result.  If your tests fail, you'll be able to see what values your function actually returned for those tests, and adjust your code accordingly.  Re-run your tests until they pass!
-
-To get full credit for this part of the assignment, **you must create enough unit tests so that every block of code you write is covered by at least one test**. In other words, every `if` and `else` statement should be tested by at least one of your test cases, so create a test function with sample values that exercise every part of your code.  
-
-If there is a `testMain` test, you can remove that.  It is only necessary to test the `computeAssistance` function, since `main` just obtains user input and then passes them to the `computeAssistance` function.  So these tests automatically run your function for you without asking for input!  That is why we added the `if __name__ == "__main__"` and `def main()` function code snippets to your code earlier: this makes sure that the unit test framework doesn't run this code and ask you to input income and children values manually!
+**To get full credit, create enough unit tests that every block of code you write is covered by at least one test.** In other words, every `if` and `else` must be run by at least one test, so write a test with sample values for every part of your code.
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: `FinancialAid.py`, `test_aid.py` and the README.
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+1. Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file. A ZIP of the wrong folder, several ZIPs or loose files costs points.
+2. Put these files in the ZIP: `FinancialAid.py`, `test_aid.py` and the README.
+3. Use those file names. Name anything else clearly, with the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+4. Leave out `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old copies of your files, and passwords or keys.
+5. Write the README before you export. Answer the bolded questions and the Design Questions, include your list of tests, say in a few paragraphs what you did and how, and say how to run the program and the tests, including what it asks the user to type. Describe each function you wrote: what would you have wished to know if another student had given it to you?
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+This is an individual lab. You may talk with your buddy, but your submission must be your own.
+
+## Self-Check
+
+- [ ] `main` asks for income and number of children, and prints what `computeAssistance` returns.
+- [ ] `computeAssistance` prints nothing, has one `return`, and gives the right amount for each of the four income ranges.
+- [ ] It never returns a negative amount, even for a negative number of children.
+- [ ] `test_aid.py` has one test per rule, plus the boundary values, and all tests pass.
+- [ ] Every `if` and `else` I wrote is run by at least one test.
+- [ ] My README has the list of tests, my answers to the bolded questions and the Design Questions, and how to run everything.
+- [ ] Every file and function has a comment or docstring, and the code is indented with four spaces.
+- [ ] My ZIP opens, holds only the files above, and I submitted it once.
 
 ## References
+
 [^1]: Developed by [Prof. Chris Tralie](https://web.archive.org/web/20231208200024/https://www.ursinus.edu/live/profiles/4502-christopher-j-tralie) and [Prof. Ann Marie Schilling](https://web.archive.org/web/20220815213157/https://www.ursinus.edu/live/profiles/133-ann-marie-v-schilling)
