@@ -155,3 +155,28 @@ print("Report written to report.txt")
 Forgetting `report.close()` can leave the file empty. Python may not flush your writes to disk until the file is closed.
 
 </details>
+
+## Sample Runs From the Earlier Activity
+
+Check your programs against these runs. They use the snack bar file from class.
+
+The average-price program prints:
+
+```
+Average price: 1.9
+```
+
+The finished report program prints:
+
+```
+SNACK BAR SALES REPORT
+======================
+Snacks on the menu: 5
+Average price: $1.9
+Most expensive: Trail Mix
+
+By category:
+  salty: 2
+  fruit: 2
+  candy: 1
+```
