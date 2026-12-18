@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Computer Art Generator"
 
 info:
   coursenum: CS170
+  purpose: "Every photo, game and movie effect is built from tiny colored dots called pixels. In this assignment you use loops and a random number generator to paint pixels and shapes, and see how a few lines of code can make art that would be impractical to draw by hand. Along the way you practice iteration: doing something thousands of times with a few lines of code."
   points: 100
   goals:
     - To use iteration to generate pixel colors
@@ -133,7 +134,7 @@ info:
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'Every name the assignment specifies is used exactly, and any other names follow a convention you choose and apply consistently (for example variables like `width` and `red`, and functions like `draw_house`); commit messages describe each change'
     - weight: 10
-      description: Use of first-draft feedback
+      description: Use of first draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
       beginning: The feedback is mentioned, but the revision changes little.
       progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
@@ -141,14 +142,10 @@ info:
 tags:
   - python
   - graphics
-  
+
 ---
 
-## Purpose
-
-Every image you see on a screen - every photo, video game, and movie effect - is built from tiny colored dots called pixels.  In this assignment, you will become a digital artist: you'll use loops and a random number generator to paint pixels and shapes on the screen, and discover how a few lines of code can produce artwork (and even animation) that would be impractical to draw by hand.  Along the way, you'll practice the core programming skill of iteration - doing something thousands of times with just a few lines of code.
-
-Computer graphics are drawn by creating pixels of various colors and displaying them on a screen.  A pixel (short for "picture element") is the smallest unit of drawing size on the screen - one of the many "dots" that make up the screen.  You can use one of several libraries in Python to draw on the screen, and here is an example that uses one of them:
+Every image on a screen is made of pixels. A pixel (short for "picture element") is the smallest dot you can draw. Let's use the EzGraphics library to draw a few of them. Read this example, then predict what window it opens before you run it.
 
 <!-- run: id=cs170-asmt-computerart-1 viz=plain -->
 ```python
@@ -173,14 +170,23 @@ win.wait()
 ``` 
 [Visualize this example](https://billjr99.github.io/Ursinus-CS170/viz/#cs170-asmt-computerart-1) <!-- code-viz link -->
 
-### Installing the EZGraphics Library
-You can install the EzGraphics library in your shell by typing this command:
+## What to Do
+
+1. Accept the GitHub Classroom link and clone your repository. Commit often with clear messages, and push before the deadline. Your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
+2. Install EzGraphics (below), paste in the example above, and run it.
+3. Draw random pixels (next section).
+4. Make your own artwork (section after that).
+5. Write your README, then commit and push.
+
+### Installing EzGraphics
+
+Type this in your shell:
 
 ```
 python3 -m pip install http://www.ezgraphics.org/uploads/Software/Download/ezgraphics-2.2.tar.gz
 ```
 
-On Mac, you can run these commands if the above command does not work:
+On a Mac, if that fails, run these commands:
 
 ```
 brew install python-tk
@@ -190,28 +196,24 @@ source .venv/bin/activate
 ./.venv/bin/python -m pip install http://www.ezgraphics.org/uploads/Software/Download/ezgraphics-2.2.tar.gz
 ```
 
-On Chromebook or other machines, the last command might look slightly different, like one of the following:
+On a Chromebook or other machine, the last command may look like one of these:
 
 ```
 activate/Scripts/python -m pip install http://www.ezgraphics.org/uploads/Software/Download/ezgraphics-2.2.tar.gz
 .venv/bin/python -m pip install http://www.ezgraphics.org/uploads/Software/Download/ezgraphics-2.2.tar.gz
 ```
 
-## What to Do
-
-### Getting Started with GitHub
-
-Accept the assignment invitation using the GitHub Classroom link, and clone your repository to your computer to get started.  As you work, commit your changes early and often with meaningful messages, and push them before the deadline: your latest pushed commit is what is graded.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
-
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
-
 ### Drawing Random Pixels
 
-Begin by defining a window width and height.  a 4:3 ratio is common, so a width of 640 and a height of 480, or a width of 800 and a height of 600, are typical window sizes.  You can choose anything you like!
+Start with a comment that says this is the pixel section. Then:
 
-Create a window of that size, and write a loop that iterates from 0 to the width, and from 0 to the height.  This allows us to draw each pixel on the window, one by one.
+1. Choose a width and height and store them in variables. A 4:3 shape such as 640 by 480 or 800 by 600 is common, but the size is yours.
+2. Create the window.
+3. Write a loop from 0 to the width, with a loop inside it from 0 to the height. Together they visit every pixel, one at a time.
+4. Pick a random color for each pixel. A color is a mix of red, green and blue light, each from 0 to 255. **How many possible color combinations are there?** Draw three separate random numbers, one per channel. If you reuse one number for all three, every pixel comes out gray.
+5. Draw the pixel as a rectangle that is 1 wide and 1 tall.
 
-Each pixel is defined by its color.  In the RGB color standard, colors are defined by a mixture of red, green, and blue (R, G, and B) light, each with a level of 0 through 255. ***How many possibly color combinations are there?***  Use a random number generator to pick three numbers between 0 and 255 (an example on how to do this is given below), and use those to create a colored pixel on the screen.  You can use a rectangle whose width and height are 1 to do this.
+Here is how to get a random whole number:
 
 ```python
 import random
@@ -219,37 +221,39 @@ import random
 x = random.randint(1, 10)
 ```
 
-### Computer Art
+Before you run it, predict: what will the window look like when every pixel has a random color? Then run it and compare.
 
-Now, explore the [EzGraphics library](http://www.ezgraphics.org/UserGuide/UserGuide).  It provides other operations besides `drawRectangle` that you can use.  Try drawing lines and other shapes.  You can create functions to create complex images (for example, a house, or a person).  Consider [complementary colors](https://en.wikipedia.org/wiki/Complementary_colors) to help inform your choices, and draw some shapes on the screen.  You can use randomness to do this.  See if you can guess the RGB values for your favorite colors, or use [this tool](https://www.rapidtables.com/web/color/RGB_Color.html) to look some up.
+### Making Computer Art
 
-#### Extra Credit (10%): Animations
+Start with a comment that says this is the artwork section. Then explore the [EzGraphics library](http://www.ezgraphics.org/UserGuide/UserGuide). It can draw more than rectangles, so try lines and other shapes.
 
-You can even use the `win.pause(1000)` function to insert a delay in between drawing your shapes, and create an animation effect.  Unlike `time.sleep()`, which uses seconds, `win.pause()` uses milliseconds, so 1000 equals one second here.  That's because when animating, your pauses are very short, in the millisecond scale.
+- Use at least two kinds of shape, and choose your colors on purpose. [Complementary colors](https://en.wikipedia.org/wiki/Complementary_colors) are a good place to start, and [this tool](https://www.rapidtables.com/web/color/RGB_Color.html) looks up RGB values.
+- Use loops or your own functions, not a long list of copied drawing calls. For example, write a function that draws a house, then call it more than once.
+- Define each function before you use it.
+- You may use randomness.
 
-This [Starfield Simulation](https://www.youtube.com/watch?v=hIFu3Lzsvvk) can work by drawing a black rectangle on the whole window, then drawing white pixels on the screen, pausing, replacing those with black rectangles again, and drawing white rectangles a few pixels away, all using a loop.  **How do you think the [Mystify](https://www.youtube.com/watch?v=yE3BTTtPKB4) screen saver worked?**
+### Extra Credit (10%): Animation
 
-You get to be totally creative here - use a loop to come up with the most interesting computer generated artwork or animation that you can!  
+Call `win.pause(1000)` to wait between drawings. It counts milliseconds, so 1000 is one second. (`time.sleep()` counts seconds.) A [starfield simulation](https://www.youtube.com/watch?v=hIFu3Lzsvvk) draws a black rectangle over the window, draws white pixels, pauses, covers them with black, and draws white pixels a few pixels away, all in a loop. **How do you think the [Mystify](https://www.youtube.com/watch?v=yE3BTTtPKB4) screen saver worked?** Then make the most interesting art or animation you can.
 
 ## What to Turn In
 
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: your Python program(s) and `README.md` (and any images or notes your README refers to). `ezgraphics` is installed on your computer, not copied into the repository.
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- This is an individual assignment: you submit your own repository.
+- Push your work to the GitHub Classroom repository for this assignment. There is no ZIP file. If Canvas posts a link, you may also paste your repository URL there.
+- Files: your Python program(s) and `README.md`, plus any images or notes the README mentions. Install `ezgraphics` on your computer; do not copy it into the repository.
+- Names: use the names this page gives. Where it gives none, name files clearly and keep one convention throughout.
+- Leave out build output, `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys. A `.gitignore` file keeps them out.
+- This is an individual assignment.
 
-When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (your Python files and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+Your README answers the bolded questions on this page, describes your artwork, and tells another student how to run your program. It also says what each function you wrote does and what a caller needs to know to use it.
 
-## Before You Submit: Self-Check
+The extra credit is optional.
 
-Before you submit, walk through this checklist - if you can check every box, you're in great shape!
+## Self-Check
 
-- [ ] My program runs from top to bottom without errors when I run it fresh (after installing `ezgraphics`).
-- [ ] My nested loops fill the entire window - every row and column from 0 to the width and height - with randomly colored pixels.
-- [ ] Each pixel's color uses three random values between 0 and 255 for red, green, and blue.
-- [ ] My artwork section draws an original composition using loops and/or functions rather than one long copy-pasted list of drawing calls.
-- [ ] I ran my code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)).
-- [ ] Every function I wrote has a comment or docstring explaining its purpose, inputs, and output.
-- [ ] My `README.md` answers both bolded questions (the number of possible color combinations, and how Mystify worked) and describes my artwork.
-- [ ] I committed AND pushed my work to GitHub, and I can see my final version on github.com in my browser.
+- [ ] My program runs from top to bottom on a fresh run, after installing `ezgraphics`.
+- [ ] Nested loops fill the whole window with random pixels, using three separate random values from 0 to 255.
+- [ ] My artwork uses loops and/or functions, and at least two kinds of shape.
+- [ ] I ran pylint and fixed the warnings.
+- [ ] Every function has a comment or docstring with its purpose, inputs and output.
+- [ ] My `README.md` answers both bolded questions and describes my artwork.
+- [ ] I committed AND pushed, and I can see my final version on github.com.
