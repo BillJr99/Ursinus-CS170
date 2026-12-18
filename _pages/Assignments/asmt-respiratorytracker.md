@@ -187,6 +187,17 @@ T,SIN
 
 The first line is a header that names the columns, so skip it. The data is breathing at 20 breaths per minute (BPM) for 20 seconds, then 12 BPM for 20 seconds, then 15 BPM for 20 seconds. You already know the right answers, which makes them a good test.
 
+A file with a header like `T,Y` (T for time, Y for the value) looks like this:
+
+```
+T,Y
+0.1,-0.9
+0.2,-0.8
+0.3,-0.7
+```
+
+The header is only there to remind a human reader what order the columns are in. It is not numeric, so skip it when you process the data.
+
 You can read the file in plain Python:
 
 ```python
@@ -278,7 +289,7 @@ The gap between neighboring accepted peaks is one full breath. Call the gap `del
 
 ```
 seconds per breath = delta / SAMPLE_RATE
-breaths per minute = 60 * SAMPLE_RATE / delta
+breaths per minute = 60 / (delta / SAMPLE_RATE) = 60 * SAMPLE_RATE / delta
 ```
 
 Check with a 20 BPM breather: one breath every 3 seconds is 30 samples, and `60 * 10 / 30 = 20`. Print the BPM at each breath, and the time if you like (use your `times` list, and remember the smoothing offset). A loop that remembers the previous peak works, or use numpy's `np.diff()`.
