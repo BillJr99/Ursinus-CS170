@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Final Project Proposal"
 info:
   coursenum: CS170
   points: 100
+  purpose: "To build a program with a small team that reads data from a file, is tested, and is shared and presented, applying what we learned all semester."
   goals:
     - To demonstrate the fundamental concepts of programming in a unified project
     - To work effectively as a member of a small group using collaborative tools for software development
@@ -140,52 +141,58 @@ tags:
   
 ---
 
-In this project, you will propose a topic of your choosing and a group of at least 2 and up to 3 total members.  The project must be approved by the instructor before it may commence, but the topic is entirely up to you.  Multidisciplinary projects with a broader impact are encouraged, and you are welcome to collaborate with a stakeholder outside the department for inspiration on potential projects (this person is not to contribute code, only disciplinary context).
+## What to Do
 
-Your project will take input from a text file to initialize at least some of your variables into a list or dictionary structure (or a class).
+You and a team of 2 or 3 students will propose and build a program on a topic you choose. Your instructor must approve the project before you start. Projects that cross disciplines and reach beyond the classroom are encouraged. You may talk with someone outside the department for ideas about their field, but they may not contribute code.
 
-### Getting Started with GitHub
+1. Form your team and write the proposal (see below). Send it by the proposal deadline and wait for approval.
+2. Accept the project invitation from the GitHub Classroom link (or create a shared repository for your team). Each member clones it. If git is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+3. Build the program. It must:
+    - read a text file to fill a list, dictionary or class
+    - use a loop and a conditional
+    - use functions, so that your main function stays small
+4. Write unit tests with several cases per function, including boundary inputs.
+5. Run pylint and fix its warnings. The [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
+6. Commit early and often with messages that say what changed, and push so your teammates see your work. **Each student must contribute by committing meaningful work.** If you do not use version control, comment each code section with the initials or recognized pseudonym of its author.
+7. Write the `README.md` and prepare a live presentation. **Each student must have a speaking role.**
 
-We will use GitHub to coordinate and submit this project.  Accept the project invitation using the GitHub Classroom link (or create a shared repository for your team), and each member should clone the repository to their own computer.  Commit early and often with meaningful messages, and push your changes so your teammates can see them: your team's latest pushed commit before the deadline is what is graded, and your commit history is how each member demonstrates their contributions.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
+### Group Formation and Proposal (20 Points)
 
-**Each student shall contribute by committing meaningful contributions to the project repository.  If a version control system is not used, code sections should be commented with the initials or recognized pseudonym of the student.**
+1. Write one text document with the names of everyone in the group, a summary of the project and a breakdown of each student's responsibilities.
+2. **Each student** emails this identical document to me for approval.
+3. I reply by email to the **entire** group to say the project is approved and who is on the team. If I add or remove members, I will tell the entire group. This reply is the whole group's agreement to the responsibilities.
 
-Your code quality contract items are informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
+If you do not submit the proposal by the deadline, even if another group's proposal names you, I will assign you to a group and tell you by email, and you will not receive credit for the proposal.
 
-Finally, prepare as a team a project presentation that you will present live to the class for final presentations.  **Each student must have a speaking role** at the presentation.
+If a teammate does not do their part of the proposal, one or more members should email that student the specific tasks they agreed to, with a deadline to reply to the group (copy me). If the student does not respond within 2 days, the group emails me. I will investigate, and I may move members to other groups or remove the student from the group, and I will notify them by email.
 
-## Group Formation and Proposal (20 Points)
+### Version Control (15% Extra Credit)
 
-To form a group, students should draft a text document including the names of all students in the group, a summary of the proposed project, and a breakdown of each student's responsibilities on the team.  **Each student** should send this identical document to me for approval via e-mail.  I will respond via e-mail to the **entire** group notifying them that the project has been approved, and which members are on the team.  If I add or remove members from the team, I will notify the entire group via e-mail.  This shall constitute agreement of the project responsibilities by all members of the team.
-
-Students who do not submit the proposal document described above (even if they are named in another group's proposal) by the proposal deadline will be assigned to a group and notified via e-mail.  Students will not receive credit for the proposal in this situation.
-
-Should a member of the team fail to participate to the standards set in the proposal document described above, one or more members of the group shall notify that student via e-mail of specific tasks from the proposal document that have been agreed to, along with a deadline to communicate with the group (copy me on the e-mail message).  If the student does not respond within 2 days of that message, the group should notify me via e-mail, and I will investigate and, if appropriate, I may re-organize the team by moving one or more members to other groups (whom I will notify via e-mail), or by removing the student from the group (whom I will notify via e-mail).  
-
-## Version Control (15% Extra Credit)
-
-See [this video](../Modules/Github/Module) for more information on using Git as a version control system to synchronize your project with your partners, and [this video](https://www.youtube.com/watch?v=5rgp8HkRTzc) for a tutorial on using Git with NetBeans.
+See [this video](../Modules/Github/Module) on using Git to share your project with your partners, and [this video](https://www.youtube.com/watch?v=5rgp8HkRTzc) on using Git with NetBeans.
 
 ## What to Turn In
 
-- Proposal stage: one text document with the names of all team members (2 or 3), a summary of the project, and each member's responsibilities. Every member emails this identical document to the instructor for approval, by the proposal deadline.
-- Final stage: submit by pushing to the one repository your team created from the GitHub Classroom link. Your team's latest pushed commit before the deadline is graded. Only one repository per team: no duplicates or forks.
-- Files in the repository: your Python source, the input text file your program reads, your unit tests (files named with a `test_` prefix), `README.md` (list every team member and explain how to run the program), and your presentation materials if you post them (put them in the repository).
-- Naming: meaningful names in consistent case; each member's commits describe what changed. If the page gives no name, use short descriptive lowercase names.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- Teams: every member must have commits in the repository. Each member also presents live to the class.
+- Proposal: the one text document above, emailed by every member by the proposal deadline.
+- Final project: push to the one repository your team created from the GitHub Classroom link. Your latest pushed commit before the deadline is graded. Use only one repository per team: no duplicates or forks.
+- In the repository: your Python source, the input text file your program reads, your unit tests (files named with a `test_` prefix), `README.md` (list every team member and explain how to run the program) and your presentation materials if you post them.
+- Naming: use meaningful names in consistent case. Where this page gives no name, use short descriptive lowercase names.
+- Add a `.gitignore` file so build output, `__pycache__` and `.venv` folders, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys stay out.
+- Every member must have commits in the repository, and every member presents live to the class.
 
-## Before You Submit: Self-Check
+## How It Is Graded
 
-Before your team submits, walk through this checklist together - if you can check every box, you're in great shape!
+The rubric below lists every item. Match the Proficient column in every row to earn full credit.
 
-- [ ] Our project proposal was emailed by each member and approved by the professor, and our submitted project substantially matches it.
-- [ ] The program runs from top to bottom without errors on a fresh clone of our repository, and it reads a text file to initialize a list, dictionary, or class.
-- [ ] The project includes a loop and a conditional, and functions break up the work so that the main function is small.
-- [ ] Unit tests exist for each function, including tests with boundary case inputs, and they all pass.
-- [ ] We ran the code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)); names are meaningful and consistently cased, and indentation is consistent.
-- [ ] Every function is documented with a comment or docstring stating its purpose, inputs, and output.
-- [ ] A `README.md` describing the project and how to run it is committed to the repository.
-- [ ] Every member's contributions are visible as commits pushed to GitHub, and the final version is visible on github.com.
-- [ ] Our presentation is prepared, and every member has a speaking role.
+## Self-Check
 
+Before your team submits, walk through this checklist together:
+
+- [ ] Each member emailed the proposal, the professor approved it, and our project substantially matches it.
+- [ ] The program runs from top to bottom without errors on a fresh clone, and reads a text file to fill a list, dictionary or class.
+- [ ] It has a loop and a conditional, and functions keep the main function small.
+- [ ] Every function has unit tests, including boundary inputs, and they all pass.
+- [ ] We ran pylint and addressed its warnings. Names are meaningful and consistently cased, and indentation is consistent.
+- [ ] Every function has a comment or docstring giving its purpose, inputs and output.
+- [ ] `README.md` describes the project and how to run it.
+- [ ] Every member's work shows as commits on github.com.
+- [ ] Our presentation is ready, and every member has a speaking role.
