@@ -92,6 +92,8 @@ $$
 
 ![PRNG formula](https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/files/activity-microbitprng/PRNG.png)
 
+<img width="512" alt="Linear congruential generator visualisation" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Linear_congruential_generator_visualisation.svg">
+
 [Linear Congruential Generator](https://en.wikipedia.org/wiki/Linear_congruential_generator) | [Visualization by Cmglee, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Linear_congruential_generator_visualisation.svg)
 
 **Discuss:** What would happen if two people used the same starting value (the seed)? How might video games generate a seed?
