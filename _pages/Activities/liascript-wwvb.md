@@ -121,7 +121,7 @@ We want fewer kinds of values so they are easy to tell apart. Three is a good nu
 
 ## The WWVB Station
 
-WWVB is run by the National Institute of Standards and Technology (NIST) in Fort Collins, Colorado. It broadcasts the current time and date on a **60 kHz** channel that reaches most of the continental United States, so clocks and watches set themselves.
+WWVB is run by the National Institute of Standards and Technology (NIST) in Fort Collins, Colorado. It broadcasts the current time and date on a **60 kHz** channel that reaches most of the continental United States, so clocks and watches set themselves. Read more in the [WWVB article](https://en.wikipedia.org/wiki/WWVB) and see its [time code image](https://en.wikipedia.org/wiki/WWVB#/media/File:WWVB_time_code_format.svg).
 
 The low frequency travels along the ground. Reception is best overnight, but it works well on the east coast most days. A quarter-wavelength antenna at this frequency would be about three quarters of a mile long. Because WWVB uses a slow, simple modulation, a tiny inefficient antenna in a wristwatch can still hear it.
 
@@ -189,6 +189,8 @@ Bits 1 to 8 are minutes, like the digits of a number where each place needs only
 ## Listen to It
 
 !?[WWVB audio sample](https://www.youtube.com/watch?v=0m5AT67Apvs)
+
+Video embed: <https://www.youtube.com/embed/0m5AT67Apvs>
 
 (Warning: beeping sounds!) The tone is modulated onto the 60 kHz signal at 1000 Hz, and you can hear it get weaker and stronger each second. In theory, a careful listener could work out the time, or at least the time exactly one minute ago. I believe this sample was broadcast at 2:47 AM Universal Coordinated Time (UTC) on February 1, 2009.
 
@@ -375,3 +377,7 @@ That was a big journey, from flashlights to Fourier Transforms. These three idea
 ## After Class
 
 - [Practice deck](liascript-wwvb-practice.md): four exercises with solutions
+
+## Script Gists
+
+The three programs from class are also on GitHub as gists (script embed addresses): [wwvbhelper.py](https://gist.github.com/BillJr99/c77f6575040d49c85c9f89781cf27058.js), [wwvb-generator.py](https://gist.github.com/BillJr99/0d210c2fe94d7bb1bede53ff6c6f9e6b.js) and [wwvb-wav-decoder.py](https://gist.github.com/BillJr99/c321edfca090198eacf0e188c7984043.js).
