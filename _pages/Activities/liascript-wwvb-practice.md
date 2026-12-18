@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Telling Time with WWVB: Practice
 
-This deck goes with the in-class [Telling Time with WWVB](liascript-wwvb.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
+This deck goes with the in-class [Telling Time with WWVB](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-wwvb.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
 
 These exercises need no radio and no hardware, only pencil and paper or any Python environment (such as the class replit or IDLE).
 

@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Hands-On Data Analysis: Practice
 
-This deck goes with the in-class [Hands-On Data Analysis with Python](liascript-datapython.md) slides. Work through it after class, in order, since each exercise builds on the last. **Choose your own dataset if you like.** Anything with one text column, one category column and one numeric column works with exactly the same code.
+This deck goes with the in-class [Hands-On Data Analysis with Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython.md) slides. Work through it after class, in order, since each exercise builds on the last. **Choose your own dataset if you like.** Anything with one text column, one category column and one numeric column works with exactly the same code.
 
 ## Exercise 1 (Warm-Up): Count and Total
 

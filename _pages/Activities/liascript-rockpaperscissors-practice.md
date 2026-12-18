@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Rock-Paper-Scissors and Protocols: Practice
 
-This deck goes with the in-class [Rock-Paper-Scissors and Protocols](liascript-rockpaperscissors.md) slides. Exercises 1 to 3 work in the [MakeCode simulator](https://makecode.microbit.org/), which shows a second micro:bit whenever your program uses the radio. Exercise 4 is most fun in a room full of classmates with real devices. Try each one before you reveal the solution.
+This deck goes with the in-class [Rock-Paper-Scissors and Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-rockpaperscissors.md) slides. Exercises 1 to 3 work in the [MakeCode simulator](https://makecode.microbit.org/), which shows a second micro:bit whenever your program uses the radio. Exercise 4 is most fun in a room full of classmates with real devices. Try each one before you reveal the solution.
 
 ## Exercise 1 (Warm-Up)
 

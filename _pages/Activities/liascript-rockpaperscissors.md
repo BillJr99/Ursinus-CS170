@@ -452,5 +452,5 @@ If nothing happens at all, check the group first. If pairing is stuck in state 1
 
 ## After Class
 
-- [Rock-Paper-Scissors: Practice](liascript-rockpaperscissors-practice.md) has four exercises with solutions
+- [Rock-Paper-Scissors: Practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-rockpaperscissors-practice.md) has four exercises with solutions
 - [MakeCode simulator](https://makecode.microbit.org/)

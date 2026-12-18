@@ -192,7 +192,7 @@ An array holds many values in one variable. An index picks one. Indices start at
 
 **Discuss:** What else could you count this way?
 
-**Do:** Try the [practice deck](liascript-socialvicinity-practice.md): four exercises with solutions.
+**Do:** Try the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-socialvicinity-practice.md): four exercises with solutions.
 
 <details><summary>Speaker notes</summary>
 
@@ -202,4 +202,4 @@ We use arrays again on bigger data soon.
 
 ## After Class
 
-- [Practice deck](liascript-socialvicinity-practice.md)
+- [Practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-socialvicinity-practice.md)

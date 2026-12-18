@@ -286,7 +286,7 @@ Compare structure, not code. Where does each version commit? Where does it revea
 
 **Discuss:** Where else would you want a commit-then-reveal protocol?
 
-**Do:** Try the [practice deck](liascript-zeroknowledge-practice.md): four exercises with solutions.
+**Do:** Try the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-zeroknowledge-practice.md): four exercises with solutions.
 
 <details><summary>Speaker notes</summary>
 
@@ -296,4 +296,4 @@ If you remember two words from today, remember commitment and one-way function.
 
 ## After Class
 
-- [Practice deck](liascript-zeroknowledge-practice.md)
+- [Practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-zeroknowledge-practice.md)

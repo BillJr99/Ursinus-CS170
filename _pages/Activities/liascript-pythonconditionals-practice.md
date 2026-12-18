@@ -161,7 +161,7 @@ Two key ideas: the invalid check goes first so that `104` doesn't slip into the 
 
 </details>
 
-## Sample Runs From the Earlier Activity
+## Sample Runs
 
 Use these runs to check your own programs. The first three examples are the age and ride checks from class.
 
@@ -223,5 +223,3 @@ How old are you? 15
 Did you pass the swim test (yes/no)? no
 Shallow end only - take the swim test!
 ```
-
-The earlier version used a long dash in the swim test message; it is a plain hyphen here.

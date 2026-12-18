@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Dictionaries in Python: Practice
 
-This deck goes with the in-class [Dictionaries in Python](liascript-pythondictionaries.md) slides. Work through it after class, at your own pace. Try each exercise before you reveal the solution. Tracing on paper counts as trying.
+This deck goes with the in-class [Dictionaries in Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md) slides. Work through it after class, at your own pace. Try each exercise before you reveal the solution. Tracing on paper counts as trying.
 
 ## Exercise 1 (Warm-Up)
 

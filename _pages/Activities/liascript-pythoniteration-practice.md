@@ -13,7 +13,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 -->
 # Iteration: Practice and Going Further
 
-This deck goes with the in-class [Iteration with Python](liascript-pythoniteration.md) slides. Work through it after class, at your own pace. Write your answer, or at least trace it on paper, before you open the solution.
+This deck goes with the in-class [Iteration with Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md) slides. Work through it after class, at your own pace. Write your answer, or at least trace it on paper, before you open the solution.
 
 ## Exercise 1 (Warm-Up)
 

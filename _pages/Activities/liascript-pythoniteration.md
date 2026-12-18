@@ -379,5 +379,5 @@ Wrap up with the nested loop fix. Then point to the practice deck: four graded-b
 
 ## After Class
 
-- [Iteration: Practice and Going Further](liascript-pythoniteration-practice.md): four exercises with solutions
+- [Iteration: Practice and Going Further](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration-practice.md): four exercises with solutions
 - Reading: [Iteration](https://runestone.academy/ns/books/published/py4e-int/iterations/toctree.html)

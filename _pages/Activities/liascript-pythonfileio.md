@@ -245,5 +245,5 @@ Many of these show up again in the Respiratory Tracker and the Retirement Simula
 
 ## After Class
 
-- [File I/O: Practice](liascript-pythonfileio-practice.md) has five exercises with solutions
+- [File I/O: Practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio-practice.md) has five exercises with solutions
 - [Runestone: Files](https://runestone.academy/ns/books/published/py4e-int/files/toctree.html)

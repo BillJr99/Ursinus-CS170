@@ -518,7 +518,7 @@ Every one of these has a specific symptom. When something looks wrong, we match 
 
 **Discuss:** Where else do you see frames, pixels, or samples in everyday life?
 
-**Do:** Finish the exercises in the [practice deck](liascript-graphicssound-practice.md) on your own time.
+**Do:** Finish the exercises in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound-practice.md) on your own time.
 
 <details><summary>Speaker notes</summary>
 
@@ -528,4 +528,4 @@ The practice deck has a traffic light, a row of squares with a loop, a bouncing 
 
 ## After Class
 
-- [Practice deck](liascript-graphicssound-practice.md): five exercises with solutions
+- [Practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound-practice.md): five exercises with solutions

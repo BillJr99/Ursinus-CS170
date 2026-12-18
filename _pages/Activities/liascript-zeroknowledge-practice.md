@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Zero Knowledge Coin Flip: Practice
 
-This deck goes with the in-class [Zero Knowledge Coin Flip](liascript-zeroknowledge.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
+This deck goes with the in-class [Zero Knowledge Coin Flip](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-zeroknowledge.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
 
 Exercises 1 and 2 need only pencil and paper (or any Python environment). Exercise 3 uses the MakeCode simulator, which shows two micro:bits so you can play both roles. Exercise 4 is a discussion and partner challenge.
 

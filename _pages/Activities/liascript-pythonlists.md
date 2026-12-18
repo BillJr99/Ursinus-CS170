@@ -313,5 +313,5 @@ Wrap up by pointing at the practice deck: four exercises with solutions you open
 
 ## After Class
 
-- [Lists: Practice and Going Further](liascript-pythonlists-practice.md): four exercises with solutions
+- [Lists: Practice and Going Further](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists-practice.md): four exercises with solutions
 - Reading: [Lists](https://runestone.academy/ns/books/published/py4e-int/lists/toctree.html) and [Strings](https://runestone.academy/ns/books/published/py4e-int/strings/toctree.html)

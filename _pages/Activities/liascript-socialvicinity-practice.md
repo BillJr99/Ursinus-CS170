@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Social Vicinity Tracking: Practice
 
-This deck goes with the in-class [Social Vicinity Tracking](liascript-socialvicinity.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
+This deck goes with the in-class [Social Vicinity Tracking](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-socialvicinity.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
 
 All of these run in the [MakeCode simulator](https://makecode.microbit.org/). A second micro:bit appears automatically when your program uses the radio. Exercise 4 is best with a partner and real devices.
 

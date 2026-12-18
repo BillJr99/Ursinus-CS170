@@ -291,5 +291,5 @@ Wrap up by pointing at the practice deck: four exercises with solutions you open
 
 ## After Class
 
-- [Functions: Practice and Going Further](liascript-pythonfunctions-practice.md): four exercises with solutions
+- [Functions: Practice and Going Further](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions-practice.md): four exercises with solutions
 - Reading: [Functions](https://runestone.academy/ns/books/published/py4e-int/functions/toctree.html)

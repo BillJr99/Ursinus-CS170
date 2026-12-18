@@ -366,7 +366,7 @@ Every mistake here shifts the answer in a pattern. Learn to recognize each patte
 
 **Discuss:** Where else do you see a protocol with start and stop signals?
 
-**Do:** Work the exercises in the [practice deck](liascript-wwvb-practice.md).
+**Do:** Work the exercises in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-wwvb-practice.md).
 
 <details><summary>Speaker notes</summary>
 
@@ -376,7 +376,7 @@ That was a big journey, from flashlights to Fourier Transforms. These three idea
 
 ## After Class
 
-- [Practice deck](liascript-wwvb-practice.md): four exercises with solutions
+- [Practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-wwvb-practice.md): four exercises with solutions
 
 ## Script Gists
 

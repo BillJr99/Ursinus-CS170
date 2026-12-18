@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # File I/O in Python: Practice
 
-This deck goes with the in-class [File I/O in Python](liascript-pythonfileio.md) slides. Work through it after class, in order, since each exercise builds on the one before. Try each one before you reveal the solution.
+This deck goes with the in-class [File I/O in Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio.md) slides. Work through it after class, in order, since each exercise builds on the one before. Try each one before you reveal the solution.
 
 ## Exercise 1 (Warm-Up): Print a File with Line Numbers
 

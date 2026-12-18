@@ -13,7 +13,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 -->
 # Tin Foil Piano: Practice and Going Further
 
-This deck goes with the in-class [Tin Foil Piano with the micro:bit](liascript-tinfoilpiano.md) slides. Exercises 1 to 3 work in the [MakeCode simulator](https://makecode.microbit.org/): click the P1 pin (while holding GND) with your mouse, and the simulator plays sound through your computer speakers. Exercise 4 is more fun with real foil and alligator clips. The code is MakeCode Python for the micro:bit, so it does not run in this viewer.
+This deck goes with the in-class [Tin Foil Piano with the micro:bit](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-tinfoilpiano.md) slides. Exercises 1 to 3 work in the [MakeCode simulator](https://makecode.microbit.org/): click the P1 pin (while holding GND) with your mouse, and the simulator plays sound through your computer speakers. Exercise 4 is more fun with real foil and alligator clips. The code is MakeCode Python for the micro:bit, so it does not run in this viewer.
 
 ## Exercise 1 (Warm-Up)
 

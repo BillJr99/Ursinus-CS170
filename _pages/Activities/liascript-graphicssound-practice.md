@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Graphics and Sound: Practice
 
-This deck goes with the in-class [Graphics and Sound](liascript-graphicssound.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
+This deck goes with the in-class [Graphics and Sound](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound.md) slides. Work through it after class. Try each exercise on your own before you open its solution.
 
 The graphics exercises need `ezgraphics` (installed on the install slide in class). The sound exercises need the `sounds.py` file from the class deck.
 

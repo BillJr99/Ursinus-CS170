@@ -13,7 +13,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 -->
 # Functions: Practice and Going Further
 
-This deck goes with the in-class [Functions with Python](liascript-pythonfunctions.md) slides. Work through it after class. Try each exercise before you open the solution, and when you get stuck, trace the call by hand like the tables in class.
+This deck goes with the in-class [Functions with Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md) slides. Work through it after class. Try each exercise before you open the solution, and when you get stuck, trace the call by hand like the tables in class.
 
 ## Exercise 1 (Warm-Up)
 

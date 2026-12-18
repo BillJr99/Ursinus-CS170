@@ -13,7 +13,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 -->
 # Lists: Practice and Going Further
 
-This deck goes with the in-class [Lists with Python](liascript-pythonlists.md) slides. Work through the exercises in order after class. Try each one on your own before you open the solution.
+This deck goes with the in-class [Lists with Python](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md) slides. Work through the exercises in order after class. Try each one on your own before you open the solution.
 
 ## Exercise 1 (Warm-Up)
 

@@ -269,7 +269,7 @@ Anything with one text column, one category column and one number works with exa
 
 ## After Class
 
-- [Data Analysis: Practice](liascript-datapython-practice.md) has five exercises with solutions
+- [Data Analysis: Practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython-practice.md) has five exercises with solutions
 - [Respiratory Tracker](https://billjr99.github.io/Ursinus-CS170/Assignments/RespiratoryTracker) uses this same shape
 - [Runestone: Files](https://runestone.academy/ns/books/published/py4e-int/files/toctree.html)
 - [Runestone: Dictionaries](https://runestone.academy/ns/books/published/py4e-int/dictionaries/toctree.html)
