@@ -128,7 +128,7 @@ You will build a choose-your-own-adventure story. Each place in the story is a r
 
     ```python
     story = {}
-    story['start'] = {}
+    story['start'] = {} # the starting room is also a dictionary! it will contain the story narrative and your reader's choices.  do this for all the places you can go
     ```
 
 2. Give each room a `narrative` (what the reader sees on entering) and a `next` list (the rooms the reader can go to):
