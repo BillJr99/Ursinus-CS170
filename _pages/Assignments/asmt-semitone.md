@@ -219,7 +219,7 @@ Now let's write the program.
 ### Part 3: Play a Song
 
 1. Create a new Python file in your project.
-2. Use `sounds.sine_tone` to play a song. You can make up your own, or look up notes in the frequency table. Here is the "alphabet song" (the tune of [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
+2. Use `sounds.sine_tone` to play a song. You can make up your own, or look up notes in the [frequency table](https://web.archive.org/web/20170815053408/https://pages.mtu.edu/~suits/notefreqs.html). Here is the "alphabet song" (the tune of [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
 
    ```
    C4 C4 G4 G4 A4 A4 G4(1/2 note)
