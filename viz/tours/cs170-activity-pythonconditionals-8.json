@@ -1,5 +1,5 @@
 {
- "code": "age = 38\n\nif age >= 18:\n    print(\"You are old enough to vote!\")\n\n    if age >= 35:\n        print(\"... and you are old enough to run for President!\")\n    else:\n        print(\"... but not old enough to run for President!\")\nelse:\n    print(\"You're too young to run for President, and too young to vote.\")",
+ "code": "age = 38\n\nif age >= 18:\n    print(\"You are old enough to vote!\")\n    \n    if age >= 35:\n        print(\"... and you are old enough to run for President!\")\n    else:\n        print(\"... but not old enough to run for President!\")\nelse:\n    print(\"You're too young to run for President, and too young to vote.\")",
  "description": "You follow the recorded path through an outer comparison and its inner comparison.",
  "example": "cs170-activity-pythonconditionals-8",
  "lang": "python",

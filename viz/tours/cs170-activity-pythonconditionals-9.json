@@ -1,5 +1,5 @@
 {
- "code": "age = 21\n\nif age >= 35:\n    print(\"You are old enough to run for President of the United States!\")\nelif age >= 18:\n    print(\"You can’t run for President, but you are old enough to vote!\")\nelse:\n    print(\"You’re too young to run for President, and too young to vote.\")",
+ "code": "age = 21\n    \nif age >= 35:\n    print(\"You are old enough to run for President of the United States!\")\nelif age >= 18:\n    print(\"You can’t run for President, but you are old enough to vote!\")\nelse:\n    print(\"You’re too young to run for President, and too young to vote.\")",
  "description": "You inspect a chain of alternatives using one stored age.",
  "example": "cs170-activity-pythonconditionals-9",
  "lang": "python",
