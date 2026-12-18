@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Interactive Story Telling"
 info:
   coursenum: CS170
   points: 100
+  purpose: "To use a dictionary to tell a choose-your-own-adventure story that branches and ends."
   goals:
     - To use a dictionary data structure to tell a choose-your-own adventure style story
   rubric:
@@ -120,58 +121,34 @@ tags:
 ---
 
 ## What to Do
-In this lab, you will use `HashMap`s to tell a dynamic story.  
 
-### The Story
-Create a `dict` called `story` that define the different places you can go in your story. 
+You will build a choose-your-own-adventure story. Each place in the story is a room, and a dictionary holds all the rooms. Plan on one or two sittings.
 
-Each key in the `story` dictionary should be a place, like a room in your story.  The value should be another dictionary, for example:
+1. Make a dictionary called `story`. Each key is a room name, and each value is another dictionary for that room:
 
-```python
-story = {}
-story['start'] = {} # the starting room is also a dictionary! it will contain the story narrative and your reader's choices.  do this for all the places you can go
-```
+    ```python
+    story = {}
+    story['start'] = {}
+    ```
 
-Within this dictionary, have a key called `story` whose value is a narration of your story upon entering that location:
+2. Give each room a `narrative` (what the reader sees on entering) and a `next` list (the rooms the reader can go to):
 
-```python
-story['start']['narrative'] = "It was a dark and stormy night..."
-``` 
+    ```python
+    story['start']['narrative'] = "It was a dark and stormy night..."
+    story['start']['next'] = ['forest1', 'diner']
+    ```
 
-Now, add another key to `story['start']` called `next` that is a list.  In this list, add the names of the rooms you can go to next.
+3. Build at least 5 rooms. At least 3 of them need 2 or more rooms in `next`. Here is a small example of how rooms connect:
 
-### Telling the Story
-Set the starting room to `start`.  Print `story[room]['narrative']` to the screen, as well as `story[room]['next']` so that the user knows where they can go next.  Input the next room until it is equal to one of the choices in `story[room]['next']`, and repeat until the story is done!  You can check if the choice the user entered is in the dictionary using this `if` statement: `if nextroom in story[room]['next']`, where `nextroom` is what the user inputs as part of the loop to ask for the next destination.
+    | room | narrative | next |
+    |:---:|:---:|:---:|
+    | start | This is the starting room! | "classroom", "courtyard" |
+    | classroom | I am in a classroom! | "start", "courtyard", "end" |
+    | courtyard | Welcome to the courtyard! | "start", "classroom", "end" |
+    | end | The end! | (none) |
 
-Here is an example dictionary value:
-
-|    room   |        narrative           |            moves               |
-|:---------:|:--------------------------:|:------------------------------:|
-| start     | This is the starting room! | "classroom", "courtyard"       |
-| classroom | I am in a classroom!       | "start", "courtyard", "end"    |
-| courtyard | Welcome to the courtyard!  | "start", "classroom", "end"    |
-| end       | The end!                   |                                |
-
-**You should have at least 5 possible rooms, and at least 3 of those rooms should have a choice of at least 2 possible next locations.**
-
-### Ending the Story
-
-You can decide how to end the story.  One idea is to add another key to the `story` dictionary called `end` which is `True` if this ends the story and `False` otherwise.  Another way is to have `moves` be an empty list for ending rooms, and check if the length of the list is 0 to end the loop.  You get to decide!
-
-**What happens if you call `story[room]` with a room that doesn't exist in your program?  How can you ensure that the user keeps entering a room until they enter a valid one?  Hint: you can check if a string is in a list by asking if `newroom in story[room]['moves'] - and loop while this is false!**
-
-**In your README, include a graph (either a drawing or in text is fine!) that shows the progression of your rooms from one to the next.**
-
-#### Multiple Endings
-
-You'll want each room in your story to have a unique key (i.e., don't have two places called `forest` - call them `forest1` and `forest2` instead).  But, you might have multiple endings by having places called `end1`, `end2`, and `end3`.  You could have your `while` loop terminate when the room begins with the word `end`.  To do this, your while loop might look like this:
-
-```python
-while not room.startswith("end"):
-```
-
-### Getting Started Template
-Here is a template to help you begin:
+4. Give every room a unique key, so use `forest1` and `forest2`, not two rooms called `forest`.
+5. Tell the story. Set `room = 'start'`, then repeat these steps in a loop: print the room's narrative, print where the reader can go, and ask which room to visit next. This template covers the first pass:
 
 <!-- run: id=cs170-lab-storytelling-1 viz=env -->
 ```python
@@ -187,20 +164,46 @@ print("Where to next? {}".format(story[room]['next']))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS170/viz/#cs170-lab-storytelling-1) <!-- code-viz link -->
 
-Once you put this into a loop, you'll notice that your last room doesn't print out.  That's because the loop terminates when your room equals the ending room (without printing the story for that room in the loop!).  Copy your print statement to just below the loop so that it executes one last time on the last room of your story.
+6. Keep asking until the reader types a room that is in `story[room]['next']`. You can test that with `if nextroom in story[room]['next']`, where `nextroom` is what the reader typed. What happens if you call `story[room]` with a room that does not exist? How does your loop keep that from happening?
+7. End the story. You choose how:
+    - Give ending rooms an empty `next` list and stop when its length is 0.
+    - Add an `end` key that is `True` in ending rooms.
+    - Name endings `end1`, `end2` and so on, and loop with `while not room.startswith("end"):`.
+8. Check your last room. If the loop stops before it prints, copy your print statement to just below the loop. Why does the loop skip the last room?
+9. Write your README (see below).
 
-### Extra Credit (Up to 15%): Best Story Competition
-Creativity is encouraged, but not required for a grade!  Let me know in your documentation if you'd like to demo your story to the class - I hope you do!  You will receive 7.5% extra credit for entering your submission, and the class will vote on their favorite story (the winner will receive an additional 7.5% extra credit).
+### Optional Extras
 
-### Extra Credit (10%): Conditional Rooms
-Modify your program to have conditionals, in which your rooms print certain things depending on whether other conditions have been met.  For example, if you reach one room after visiting another, print something different in your story.
+- Best Story Competition (up to 15% extra credit): tell me in your README that you want to share your story with the class. You earn 7.5% for entering, and the class votes on a winner who earns another 7.5%.
+- Conditional Rooms (10% extra credit): make a room print something different depending on which rooms the reader visited before it.
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: the Python program (for example `story.py`) and the README, which includes your room graph.
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+Submit one ZIP file on Canvas, exactly once. It holds your project folder with:
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+- your Python program (for example `story.py`)
+- your `README`, with your room graph
+
+Use the file names this page gives. Where it gives none, name files clearly and use one convention throughout, including the folder the ZIP is named after. Leave out `__pycache__` and `.venv` folders, editor or system files (`.DS_Store`, `.vscode`), old ZIPs, duplicate copies, and any passwords or keys. This is an individual lab: you may talk with your buddy, but your submission must be your own.
+
+In your README:
+
+- **Answer the question in step 6: what happens if `story[room]` is called with a room that does not exist, and how does your loop prevent it?**
+- **Include a graph of how your rooms connect, as a drawing or in text.**
+- Describe in a few paragraphs what you did, how you did it and how to use the program, including what the reader types.
+- Explain each function you wrote. What would you want to know if another student gave you those functions?
+
+## How It Is Graded
+
+The rubric below lists every item. Match the Proficient column in every row to earn full credit.
+
+## Self-Check
+
+Before you submit, check that:
+
+- `story` has at least 5 rooms with unique keys, and at least 3 rooms offer 2 or more next rooms.
+- Every room has `narrative` and `next`, with the same key names throughout.
+- A typo in the room name asks again instead of crashing.
+- The ending room's narrative prints.
+- Your README answers the bolded question and shows the room graph, and the graph matches your program.
+- Your ZIP has only your program and README, and opens on another computer.
