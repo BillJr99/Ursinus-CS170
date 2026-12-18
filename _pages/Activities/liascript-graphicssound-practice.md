@@ -201,3 +201,21 @@ for digit in number:
 Looping over the string visits one character at a time, and each character is used as a key to look up its pair of frequencies in the table.  The `if digit in DTMF_TABLE` check politely skips anything that isn't a phone key, like spaces or dashes the user might type.
 
 </details>
+
+## Sample Program: Three Notes With Volume
+
+This short program plays three notes. The `volume` argument keeps the tone quiet enough for a classroom.
+
+```python
+import sounds
+
+C = 261.63
+D = 293.66
+E = 329.63
+
+sounds.sine_tone(C, 0.5, volume=0.25)
+sounds.sine_tone(D, 0.5, volume=0.25)
+sounds.sine_tone(E, 0.5, volume=0.25)
+```
+
+Each call plays one frequency, in hertz, for half a second.
