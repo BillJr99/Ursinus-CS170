@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Turtle Maze"
 info:
   coursenum: CS170
   points: 100
+  purpose: "This icebreaker shows how a program is a list of exact steps. You write Python that drives a turtle through four mazes, so you practice planning the steps, testing them, and fixing what you find."
   goals:
     - To issue instructions using the Python language to move an object on screen to the goal
   first_draft:
@@ -44,107 +45,114 @@ info:
     - weight: 8
       description: Planning question answered in the README
       preemerging: The planning question is not answered in the README
-      beginning: The README names the idea of a plan but does not list the steps
-      progressing: The README lists the steps for maze 1, but they are incomplete or lack distances and angles, or the partner comparison is not mentioned
-      proficient: The README writes down the steps the turtle needs (forward, left, right with distances and angles) to get from the top arrow to the bottom arrow of maze 1, and says how the plan was compared with a partner and revised
+      beginning: The README mentions a plan but does not list the steps
+      progressing: The README lists steps for maze 1, but some lack distances or angles, or it does not say you compared with a partner
+      proficient: The README lists the steps (forward, left and right, with distances and angles) from the top arrow to the bottom arrow of maze 1, and says how you compared them with a partner and revised them
     - weight: 10
       description: Maze 1 solution
       preemerging: The maze 1 program does not run, or the turtle makes no real progress
-      beginning: The turtle moves into maze 1 but leaves the path (a wrong angle or distance) and does not reach the exit
-      progressing: The turtle reaches the exit of maze 1 but clips a wall corner, or the start position needed a small fix
-      proficient: The turtle travels from the entry arrow to the exit arrow of maze 1 without crossing any wall, using forward, left and right
+      beginning: The turtle enters maze 1 but leaves the path and does not reach the exit
+      progressing: The turtle reaches the exit but clips a wall corner, or the start position needed a small fix
+      proficient: The turtle travels from the entry arrow to the exit arrow of maze 1 without crossing a wall, using `forward`, `left` and `right`
     - weight: 9
       description: Maze 2 solution
       preemerging: There is no maze 2 program, or it does not run
-      beginning: The maze 2 program runs but the turtle does not reach the exit
-      progressing: 'The turtle reaches the exit of maze 2 with a small flaw: it clips a wall corner, or the file still loads the wrong image'
-      proficient: The turtle travels from the entry arrow to the exit arrow of maze 2 without crossing any wall, in its own Python file that loads `maze2.png`
+      beginning: The program runs, but the turtle does not reach the exit
+      progressing: 'The turtle reaches the exit with a small flaw: it clips a wall corner, or the file still loads the wrong image'
+      proficient: The turtle travels from the entry arrow to the exit arrow of maze 2 without crossing a wall, in its own Python file that loads `maze2.png`
     - weight: 9
       description: Maze 3 solution
       preemerging: There is no maze 3 program, or it does not run
-      beginning: The maze 3 program runs but the turtle does not reach the exit
-      progressing: 'The turtle reaches the exit of maze 3 with a small flaw: it clips a wall corner, or the file still loads the wrong image'
-      proficient: The turtle travels from the entry arrow to the exit arrow of maze 3 without crossing any wall, in its own Python file that loads `maze3.png`
+      beginning: The program runs, but the turtle does not reach the exit
+      progressing: 'The turtle reaches the exit with a small flaw: it clips a wall corner, or the file still loads the wrong image'
+      proficient: The turtle travels from the entry arrow to the exit arrow of maze 3 without crossing a wall, in its own Python file that loads `maze3.png`
     - weight: 9
       description: Maze 4 solution
       preemerging: There is no maze 4 program, or it does not run
-      beginning: The maze 4 program runs but the turtle does not reach the exit
-      progressing: 'The turtle reaches the exit of maze 4 with a small flaw: it clips a wall corner, or the file still loads the wrong image'
-      proficient: The turtle travels from the entry arrow to the exit arrow of maze 4 without crossing any wall, in its own Python file that loads `maze4.png`
+      beginning: The program runs, but the turtle does not reach the exit
+      progressing: 'The turtle reaches the exit with a small flaw: it clips a wall corner, or the file still loads the wrong image'
+      proficient: The turtle travels from the entry arrow to the exit arrow of maze 4 without crossing a wall, in its own Python file that loads `maze4.png`
     - weight: 9
       description: Starting position and image loading
-      preemerging: The programs do not load a maze image, so no maze appears
+      preemerging: No program loads a maze image, so no maze appears
       beginning: Several programs load the wrong image or begin outside the entrance
       progressing: Images load correctly, but one maze's `turtle.goto` start was not adjusted, so the turtle begins outside the entrance
-      proficient: Each program loads its matching maze image with `turtle.bgpic`, and `turtle.goto` is adjusted on every maze where the turtle did not begin at the entrance
+      proficient: Each program loads its matching image with `turtle.bgpic`, and `turtle.goto` is adjusted on every maze where the turtle did not begin at the entrance
     - weight: 8
       description: Code quality, indentation and spacing
-      preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
-      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
-      progressing: A few pylint warnings remain (for example an unused variable or a long line), or one place has inconsistent indentation or spacing
-      proficient: Pylint reports no significant warnings (or any left are explained in a comment); code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables, unused imports or dead code
+      preemerging: Pylint was not run, and the code is hard to read or full of unused and dead code
+      beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places
+      progressing: A few pylint warnings remain (such as an unused variable or a long line), or one place has inconsistent indentation or spacing
+      proficient: Pylint reports no significant warnings (any left are explained in a comment); four-space indentation throughout; spaces around operators; no unused variables, unused imports or dead code
     - weight: 5
       description: Submitted on time
-      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
-      beginning: Final work arrives 2 to 4 days late
-      progressing: Final work arrives 1 day late (10% late penalty tier)
-      proficient: Final work is submitted on or before the due date and time
+      preemerging: Not submitted before the assignment locks (10 days after the due date)
+      beginning: Submitted two or more days late, before the lock
+      progressing: Submitted up to one day late
+      proficient: Submitted by the due date and time
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
-      progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
-      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+      beginning: 'The work is on GitHub but not as directed: the repository was not made from the Classroom link, work is split across repositories, or the final version exists only on your computer'
+      progressing: The final work is pushed and visible, with one slip, such as a last change committed but not pushed until after the check
+      proficient: The repository was made from the GitHub Classroom link, the final work is pushed and visible on github.com, and there is exactly one repository (no duplicates or forks)
     - weight: 5
       description: Documentation
-      preemerging: There is no README (or it is blank or only a template) and the code has no comments
-      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
-      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
-      proficient: A `README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each of the four maze programs, and names the image file each program needs; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+      preemerging: There is no README, and the code has no comments
+      beginning: The README or comments are thin, restate the code line by line, or leave out how to run the programs
+      progressing: The README and comments are mostly complete, with one gap, such as one missing README item
+      proficient: '`README.md` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to install what is needed and run each of the four maze programs, and names the image each program needs; each file has a comment saying its purpose, and comments explain non-obvious steps instead of repeating the code'
     - weight: 4
       description: All required files included
-      preemerging: Most required files are missing, or the submission is empty
-      beginning: Several required files are missing, so the work cannot run or be read without repairs
-      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
+      preemerging: Most required files are missing, or the repository is empty
+      beginning: Several required files are missing
+      progressing: One required file is missing or will not open, such as one image or the README
       proficient: 'Every required file is present and opens: Python files for mazes 1 to 4, the four maze images (`maze1.png` to `maze4.png`), and `README.md` (a self-made maze and its solution only if you did the extra credit)'
     - weight: 3
       description: Nothing extraneous
-      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
-      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
-      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
-      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or large downloaded data, no duplicate or old copies of files, no passwords or keys'
+      preemerging: The repository is mostly clutter, or includes a password or key
+      beginning: Several stray items, such as editor settings, a virtual environment, or old versions of a program
+      progressing: One or two stray items, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no build output, `__pycache__` or `.venv` folders, no editor or operating-system files (`.DS_Store`, `.vscode`), no old or duplicate copies, no passwords or keys'
     - weight: 3
       description: Organization
-      preemerging: There is no discernible structure; everything is in one place with no order
-      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
-      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
-      proficient: Each maze has its own Python file next to its image in the repository root, and the README comes first in the listing of what to run; the layout is easy to follow, files are grouped logically and formatting is consistent
+      preemerging: There is no order to the files
+      beginning: Files are scattered, or formatting changes from file to file
+      progressing: The layout is mostly clear, with one file in an odd place
+      proficient: Each maze has its own Python file next to its image in the repository root, and the README is easy to find
     - weight: 4
       description: Naming
-      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
-      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
-      proficient: 'The images are `maze1.png` through `maze4.png`, no file is named `turtle.py` (that would shadow the library), and any other names follow a convention you choose and apply consistently (including the program file names); commit messages describe each change'
+      preemerging: Names are defaults such as `untitled.py`, or a file is named `turtle.py`
+      beginning: Several names break the page's names or have no consistent convention (such as `x`, `a1`, `final2`)
+      progressing: One required name is wrong, or one name breaks your own convention
+      proficient: The images are `maze1.png` through `maze4.png`, no file is named `turtle.py` (it would shadow the library), program file names follow a convention you choose and apply consistently, and commit messages describe each change
     - weight: 10
-      description: Use of first-draft feedback
-      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
-      beginning: The feedback is mentioned, but the revision changes little.
-      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
-      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
+      description: Revision from the first draft
+      preemerging: The revision does not mention the first-draft feedback, and nothing changed in response to it
+      beginning: The feedback is mentioned, but the revision changes little
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why
+      proficient: The revision responds to the feedback throughout, and a short reflection in the README says what changed, what did not, and why
+
 tags:
   - python
   
 ---
 
-In this icebreaker assignment, you will use the Python [turtle](https://docs.python.org/3/library/turtle.html) software package to control an object on the screen.  This object is called a "sprite," which is a 2D graphic that you can move around on a screen as in a video game.  In this case, the sprite is a picture of a turtle, and you will write instructions in Python to navigate that turtle through a maze.
+## What to Do
 
-The turtle has a number of operations that it can perform, and we will use a few of them in this assignment:
+Plan on a few hours. Work in order: each part builds on the one before.
 
-- `turtle.forward(100)` - move the turtle forward by a certain number of dots (called "pixels") on the screen.  In this case, it will move 100 pixels straight ahead in the direction the turtle is facing.
-- `turtle.right(90)` - turn the turtle to the right by a certain number of degrees.  In this case, the turtle will rotate 90 degrees and face right from where it was facing before.
-- `turtle.left(90)` - the opposite of `turtle.right`
+### Part 1: Meet the Turtle
 
-For example, to turn my turtle in a square with right-hand turns, I would write the following code:
+We use the Python [turtle](https://docs.python.org/3/library/turtle.html) package to control an object on the screen. This object is a "sprite," a 2D picture you can move around, as in a video game. Our sprite is a turtle, and you will write Python instructions to steer it through a maze.
+
+We need three turtle commands:
+
+- `turtle.forward(100)` moves the turtle 100 pixels (dots on the screen) straight ahead, in the direction it faces.
+- `turtle.right(90)` turns the turtle 90 degrees to the right.
+- `turtle.left(90)` turns the turtle to the left. It is the opposite of `turtle.right`.
+
+Here is a worked example. It walks the turtle in a square with right-hand turns:
 
 ```python
 # Let's walk in a square!
@@ -157,27 +165,30 @@ turtle.right(90)    # turn right to face up
 turtle.forward(100) # move forward up the screen, to the original spot
 ```
 
-Notice the `#` character on each line: this is called a **comment**, and we can annotate our code to tell the reader what's going on.  This won't be seen as code by the computer, so we can write anything we want on a line following the `#` character.
+Everything after a `#` is a **comment**. The computer skips it, so we can use it to tell the reader what is going on.
 
-## What to Do
+Before you run it, predict where the turtle ends up. To test your prediction, paste these lines under `# write your code below` in the template in Part 4.
 
-### Getting Started with GitHub
+### Part 2: Set Up Your Repository
 
-We will use GitHub to manage and submit our work in this course.  Accept the assignment invitation using the GitHub Classroom link, and clone your repository to your computer to get started.  As you work, commit your changes early and often with meaningful messages, and push them before the deadline: your latest pushed commit is what is graded.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
+1. Accept the assignment invitation with the GitHub Classroom link, and clone your repository to your computer.
+2. Create a new Python file named `turtlemaze.py`. **Do not name it `turtle.py`**, because we are using a library called turtle and your file would hide it.
+3. Commit early and often, with meaningful messages. Push before the deadline: your latest pushed commit is what is graded.
 
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
+New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it. Your Code Quality score comes from pylint, and the [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
 
-### Create a New Project
-First, create a new project.  Create a new Python text file, and name it `turtlemaze.py`.  **Do NOT name it `turtle.py` since we are using a library called turtle!**
+### Part 3: Plan Maze 1
 
-### Download the Maze Image
-On the [https://www.pythonclassroom.com/turtle-graphics/turtle-maze](https://www.pythonclassroom.com/turtle-graphics/turtle-maze) website, download the **Problem 1** maze and save it into your new project folder.  The maze can be downloaded from [here](../images/asmt-turtlemaze/maze1.png).  
+1. Download the **Problem 1** maze from [https://www.pythonclassroom.com/turtle-graphics/turtle-maze](https://www.pythonclassroom.com/turtle-graphics/turtle-maze), or get it [here](../images/asmt-turtlemaze/maze1.png), and save it as `maze1.png` in your project folder.
+2. **Write down and describe the steps your turtle needs to move from the arrow at the top of the maze to the arrow at the bottom, without going through any walls.** Use `forward`, `right` and `left`. Write one step per line, like this:
+   - Step 1: forward ___ pixels.
+   - Step 2: turn ___ by ___ degrees.
+3. Don't worry if your first plan is wrong. We will test it and revise it.
+4. Compare your steps with a partner, and talk until you agree.
 
-### Planning Your Solution
-**Write down and describe the steps you think your turtle would need to make to move from the arrow at the top of the maze to the arrow at the bottom of the maze, without going through any walls.** You can use the `forward`, `right`, and `left` steps to do this.  Don't worry if you don't get it right - we'll write a program to try out our steps and revise them later!  Compare your steps with a partner, and discuss until you agree.
+### Part 4: Write the Code
 
-### Implement the Solution in Code!
-Individually, write the code representing each step as a Python program.  The template code to load the maze is given on the [https://www.pythonclassroom.com/turtle-graphics/turtle-maze](https://www.pythonclassroom.com/turtle-graphics/turtle-maze) website.  This code loads the maze image onto the screen and puts the turtle in the right place for you to start moving around.  You will paste this code into your program, and add your steps in under the line that says `# write your code below`.  For reference, here is a copy of that code:
+On your own, turn each step into a line of Python. The template below loads the maze and puts the turtle at the start. It comes from the [turtle maze website](https://www.pythonclassroom.com/turtle-graphics/turtle-maze). Paste it into `turtlemaze.py` and add your steps under the line `# write your code below`.
 
 ```python
 # From https://www.pythonclassroom.com/turtle-graphics/turtle-maze
@@ -197,40 +208,56 @@ turtle.pencolor("red")
 
 # press enter in the Terminal to exit the program
 input()
-```  
+```
 
-### Testing Your Program
-Run your program.  Did it work?  Compare your result with your partner, and decide on any changes you need to make as a pair.  Then, implement those changes together on one of your projects until you get it right.  Once you do, go ahead and make the revisions on the other partner's program.
+### Part 5: Test and Revise
 
-### Complete the Remaining Mazes
-Create a new Python file in the same project, and repeat the process with the mazes in problems 2, 3, and 4.  Save the maze image as `maze2.png`, `maze3.png`, and `maze4.png`, and update your code to open this file instead of `maze1.png`.  Here are links to [maze2](../images/asmt-turtlemaze/maze2.png), [maze3](../images/asmt-turtlemaze/maze3.png), and [maze4](../images/asmt-turtlemaze/maze4.png).  **If your turtle is not at the beginning of the maze when you first run the program, you can update the line that says `turtle.goto(-70, 210)` to move it to the proper place!**
+1. Run your program. Did the turtle reach the exit?
+2. Compare with your partner, and decide together what to change.
+3. Fix one of your programs together until it works. Then make the same fixes in the other partner's program.
 
-### Extra Credit (10%): Generating Your Own Maze
+### Part 6: Mazes 2, 3 and 4
 
-In a paint program on your computer, generate your own maze.  Exchange it with a partner, and try to solve it in a separate Python file.  Submit your maze and the solution!
+For each maze, make a new Python file in the same project and repeat Parts 3 to 5. Plan the steps first, then write them in code.
+
+1. Save the images as `maze2.png`, `maze3.png` and `maze4.png`: [maze2](../images/asmt-turtlemaze/maze2.png), [maze3](../images/asmt-turtlemaze/maze3.png), [maze4](../images/asmt-turtlemaze/maze4.png).
+2. In each new file, change `turtle.bgpic('maze1.png')` to open that maze's image.
+3. **If the turtle does not start at the entrance, change the line `turtle.goto(-70, 210)` to move it to the right place.**
+
+### Extra Credit (10%): Make Your Own Maze
+
+Draw a maze in a paint program. Swap with a partner and solve each other's maze in a separate Python file. Submit your maze and its solution.
 
 ## What to Turn In
 
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: the Python files for mazes 1 to 4, the four maze images (`maze1.png` to `maze4.png`), and `README.md` (add your own maze and its solution only if you did the extra credit). Never name a file `turtle.py`.
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
+- Push your work to the repository GitHub Classroom made for this assignment. Your latest pushed commit before the deadline is graded. There is no ZIP. If Canvas posts a link, you may paste your repository address there as a second confirmation.
+- Files in the repository: the Python files for mazes 1 to 4, `maze1.png` to `maze4.png`, and `README.md` (plus your own maze and its solution, only if you did the extra credit). Never name a file `turtle.py`.
+- Use the names this page gives. For other names, pick a clear convention and use it everywhere.
+- Add a `.gitignore` file so build output, `__pycache__` and `.venv` folders, editor and operating-system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys stay out.
 - This is an individual assignment: you submit your own repository.
 
-When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (your Python files, your maze images, and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+In `README.md`:
 
-## Before You Submit: Self-Check
+1. **Answer the bolded planning question from Part 3**, and say how you compared your plan with a partner and revised it.
+2. Write a few paragraphs about what you did and how you did it.
+3. Explain how to install what is needed and run each of the four programs, and name the image file each one needs. If a program asks the user to type something, say so.
+4. If you wrote functions, say what each one does. Imagine handing your program to another student: what would they need to know?
+5. If you did the extra credit, say so.
 
-Before you submit, walk through this checklist - if you can check every box, you're in great shape!
+## How It Is Graded
 
-- [ ] Each maze program runs from top to bottom without errors when I run it fresh.
-- [ ] The turtle travels from the entry arrow to the exit arrow of maze 1, 2, 3, and 4 without crossing any walls.
-- [ ] I adjusted the `turtle.goto` starting position on any maze where the turtle did not begin at the entrance.
-- [ ] Each maze's image file (`maze1.png` through `maze4.png`) is saved in my repository and loaded by the matching program.
-- [ ] I ran my code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)).
-- [ ] My code has comments explaining what each group of moves does (for example, "turn the corner at the top of the maze").
-- [ ] My `README.md` answers the bolded planning question and explains how to run each program.
-- [ ] I committed AND pushed my work to GitHub, and I can see my final version on github.com in my browser.
+The rubric below lists every item, and the first-draft rubric covers the draft you turn in early. Proficient is full credit.
+
+## Self-Check
+
+- [ ] Each maze program runs from top to bottom without errors.
+- [ ] The turtle travels from the entry arrow to the exit arrow of mazes 1, 2, 3 and 4 without crossing a wall.
+- [ ] I adjusted `turtle.goto` on any maze where the turtle did not begin at the entrance.
+- [ ] Each image (`maze1.png` to `maze4.png`) is in my repository and loaded by the matching program.
+- [ ] I ran pylint and fixed its warnings.
+- [ ] My code has comments that say what each group of moves does, such as "turn the corner at the top of the maze".
+- [ ] My `README.md` answers the planning question and explains how to run each program.
+- [ ] I committed AND pushed, and I can see my final version on github.com.
 
 ## References
 
