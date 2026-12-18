@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Credit Card Validator"
 
 info:
   coursenum: CS170
+  purpose: "Credit card numbers carry a built-in check so a mistyped digit is caught. In this lab you loop over the digits of a string and use a little arithmetic to check a number yourself."
   points: 100
   goals:
     - To iterate over a list of data in Python
@@ -108,61 +109,52 @@ tags:
 ---
 
 ## What to Do
-Write a program to input a credit card number into a variable as a string of text.  Loop over every character in the credit card number variable **except** for the very last one, and if the index is odd, double the value at that location (otherwise, just keep the number as-is).  Add all the numbers together.
 
-The ones digit of this sum should be equal to the last digit in the credit card number.  Use the modulus operator to get the ones digit, and check if it equals the last digit in the credit card number.  Print out whether or not they match.
+We will check a credit card number the way real systems do: by doing a little arithmetic on its digits. A valid number passes the check. If one digit is mistyped, the check fails.
 
-### Example
+### How the Check Works
 
-For example, suppose our credit card number is `5555555555554446`.  We can loop over each character in this string.  If it is in an odd position (like the second `5`, which is in index position `1`), we can double it.  Convert each digit to an `int` so you can double the values!  From this, we get the following numbers:
+Here are the rules. We will walk through them on an example before you write any code.
 
-Add these values together.  For two digit values (like 16), we can convert the value back to a string, loop over its characters, convert them to `int`, and add them up.  From these, we get the following values:
+1. Look at every digit except the last one. Number them from index 0.
+2. If a digit's index is odd, double it. Otherwise, keep it as it is.
+3. Add all of those numbers together.
+4. Take the ones digit of the sum (the sum mod 10). It must equal the last digit of the card number.
+
+Let's try `5555555555554446`. The second `5` sits at index `1`, which is odd, so we double it to `10`. The first `5` sits at index `0`, so it stays `5`. Doing this for the 15 digits before the last one gives:
 
 ```
-5
-10
-5 
-10
-5
-10
-5 
-10
-5
-10
-5 
-10
-4
-8
-4
-(skip the last digit)
+5, 10, 5, 10, 5, 10, 5, 10, 5, 10, 5, 10, 4, 8, 4   (we skip the last digit)
 ```
 
-Adding these values together, we get 106.  Take this number and mod it by 10, which obtains 6.  This should match the last digit of the string, which it does!  You can compare your calculated check digit and the last digit of the credit card string using an `if` statement.  Just be sure to convert the last character of the credit card number to an `int` before you compare, so that you can compare it to your calculated integer value.
+These add up to 106. Then 106 mod 10 is 6, and the last digit of the number is 6. They match!
 
-### Helpful Functions
+Before you code: what would the check give for `5555555555554447`? Predict, then test it when your program works.
 
-#### Looping over a string with its index
+### Part 1: Write the Program
 
-You can loop over each character of a string called `mystr` like this:
+1. Read the credit card number with `input`, and keep it as a string of text. Do not convert it to an `int`: you need to index into it.
+2. Start a running total at 0.
+3. Loop over every character except the last, using its index. This is how you loop over a string with its index:
 
-```python
-for i in range(len(mystr)):
-    ch = mystr[i]
-    # i is the position number of the character (the index)
-    # ch is the character itself
-```
+   ```python
+   for i in range(len(mystr)):
+       ch = mystr[i]
+       # i is the position number of the character (the index)
+       # ch is the character itself
+   ```
 
-#### Converting a character to an integer
+4. Inside the loop, convert the character to an integer so you can do arithmetic on it:
 
-You can convert a character to an integer using the `int` function:
+   ```python
+   x = int(x)
+   ```
 
-```python
-x = int(x)
-```
+5. If `i` is odd (`i % 2` is 1), double the digit. Add the result to your total.
+6. After the loop, mod the total by 10. This is your checksum.
+7. Convert the last digit of the number to an `int`, compare it with the checksum in an `if` statement, and print whether they match.
 
-### Program Structure
-
-Here is an outline of your program:
+Here is an outline you can start from. Fill in each comment with code:
 
 ```python
 # Input the user's credit card number
@@ -186,32 +178,47 @@ lastdigit = int(ccnumber[-1])
 # Check that this lastdigit matches the checksum you calculated by computing the mod earlier!  Print out whether it matches or not.
 ```
 
-### Extra Credit (10%): Adding the Individual Digits
-Some credit cards add the individual digits together.  So, after multiplying by 2, if you get 12, you add 1 + 2 instead of 12.  To do this, convert the value back to a string using:
+Test your program on `5555555555554446` (it should match) and on a number with one digit changed (it should not).
+
+### Extra Credit (10%): Add the Individual Digits
+
+Some credit cards add the individual digits of a doubled value together, so a 12 counts as 1 + 2 instead of 12. For a two-digit value (like 16), convert it back to a string with `str`, loop over its characters, convert each to an `int`, and add them to the sum:
 
 ```python
 ch = str(ch)
 ```
 
-And loop over those characters (like before), adding them to the sum instead.
+### Extra Credit (10%): Use `sys.argv`
 
-### Extra Credit (10%): argv
-Modify your program to get the credit card number from `sys.argv`.  `sys.argv` is an array of command line arguments.  `sys.argv[0]` is the name of the program itself, and subsequent arguments are those you type in at the console when you run the program.  Normally, when you click the run button, the shell runs:
+`sys.argv` is a list of the command line arguments. `sys.argv[0]` is the name of the program itself, and the later entries are what you type after it. Normally, when you click the run button, the shell runs:
 
 `python yourprogram.py`
 
-But you can do this manually by typing
+But you can run it yourself and add the number:
 
 `python creditcard.py 1234567890123456`
 
-which will place `1234567890123456` into `sys.argv[1]`.  Be sure to import the `sys` library and if the length of this array is at least 2, use `sys.argv[1]`.  Otherwise, use the `input` function to get the credit card number like before.  Run the program from the command line.  This is a convenient way to bypass having to pause your program to wait for user input!
+That places `1234567890123456` in `sys.argv[1]`. Change your program to do this:
+
+1. Import the `sys` library.
+2. If `sys.argv` has at least 2 entries, use `sys.argv[1]` as the number. Otherwise, use `input` like before.
+3. Run your program from the command line. This is a handy way to skip waiting for typed input.
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: the Python program (for example `creditcard.py`) and the README (the `sys.argv` version only if you did that extra credit).
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+1. Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file. A ZIP of the wrong folder, several ZIPs or loose files costs points.
+2. Put these files in the ZIP: the Python program (for example `creditcard.py`) and the README. Add the `sys.argv` version only if you did that extra credit.
+3. Choose clear file names and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+4. Leave out `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old copies of your files, and passwords or keys.
+5. Write the README before you export. Say in a few paragraphs what you did and how, and say how to run the program, including what it asks the user to type.
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+This is an individual lab. You may talk with your buddy, but your submission must be your own.
+
+## Self-Check
+
+- [ ] My program reads the number as a string and loops over every digit except the last.
+- [ ] It doubles the digits at odd index positions, and only those.
+- [ ] `5555555555554446` reports a match, and the same number with one digit changed does not.
+- [ ] Every file has a comment or docstring, and the code is indented with four spaces.
+- [ ] My README explains how to run the program.
+- [ ] My ZIP opens, holds only the files above, and I submitted it once.
