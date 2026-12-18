@@ -65,7 +65,7 @@ A [zero-knowledge proof](https://en.wikipedia.org/wiki/Zero-knowledge_proof) let
 
 The key is to share information that fits the answer but cannot be reverse-engineered into it. The other person knows we know, and learns nothing else.
 
-- **Where's Waldo:** cut a circle out of a sheet and hold it over the page so the other person sees Waldo through the hole and nothing else. See [this write-up](https://medium.com/swlh/a-zero-knowledge-proof-for-wheres-wally-930c21e55399).
+- **Where's Waldo** (also called [Where's Wally](https://en.wikipedia.org/wiki/Where%27s_Wally)): cut a circle out of a sheet and hold it over the page so the other person sees Waldo through the hole and nothing else. See [this write-up](https://medium.com/swlh/a-zero-knowledge-proof-for-wheres-wally-930c21e55399).
 - **The Zero Knowledge Cave:** two paths through a cave both lead back to the entrance, but the way is blocked in the middle. To prove you can get through the obstacle, you enter on one path and return on the other. The watcher does not follow, so they do not learn how you got through, yet they can be pretty sure you did.
 
 <img style="max-width:100%;" alt="Zero Knowledge Cave" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Zero_knowledge_cave_1.svg">
@@ -209,7 +209,7 @@ hashed = hashlib.sha256(unhashed.encode("utf-8")).hexdigest()
 
 The flipper shares the hash, the other player guesses, and then the flipper sends the original string. The other player hashes it too. If the two hashes match, the result is valid.
 
-You can run the program twice, once as sender and once as receiver, from [this gist](https://gist.github.com/BillJr99/fa3d29475bf15bc92eb5f6c707685cd9).
+You can run the program twice, once as sender and once as receiver, from [this gist](https://gist.github.com/BillJr99/fa3d29475bf15bc92eb5f6c707685cd9) (script embed address: https://gist.github.com/BillJr99/fa3d29475bf15bc92eb5f6c707685cd9.js).
 
 **Discuss:** What secrets besides a coin flip could you exchange this way?
 
