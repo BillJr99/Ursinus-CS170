@@ -313,6 +313,8 @@ The message takes one minute and starts at the top of each minute. If you join l
 
 <img style="max-width:100%;" alt="WWVB time code format" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/WWVB_time_code_format.svg">
 
+Image: [WWVB time code format](https://commons.wikimedia.org/wiki/File:WWVB_time_code_format.svg) by Denelson83, CC BY-SA 3.0, via Wikimedia Commons.
+
 **Discuss:** How can you tell the marker that starts a message from the others? As a hint, look at what plays right before the starting marker, at the end of the previous message.
 
 **Do:** Find the two markers next to each other in the frame table.

@@ -61,6 +61,8 @@ Pairs matter today because each pair needs its own two devices. Keep the same pa
 
 ![Apple AirTag](https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Apple_AirTag.svg)
 
+Image: [Apple AirTag](https://commons.wikimedia.org/wiki/File:Apple_AirTag.svg) by Berrely, public domain, via Wikimedia Commons.
+
 <details><summary>Speaker notes</summary>
 
 Let teams guess before I say anything. The AirTag picture is only there to start the conversation. The U2 line is a hint for later: our seeker also never learns where the hider is, only whether it is getting closer.

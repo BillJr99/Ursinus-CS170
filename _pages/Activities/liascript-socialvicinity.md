@@ -74,6 +74,8 @@ seen = [0, 0, 0, 0, 0]
 
 <img width="256" alt="An array drawn as a row of numbered boxes" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Array1.svg">
 
+Image: [Array1.svg](https://commons.wikimedia.org/wiki/File:Array1.svg), author not machine-readable (Jarkko Piiroinen assumed), public domain, via Wikimedia Commons.
+
 Each slot has an **index**, its position. Indices start at **0**, so `seen[0]` is the first slot and `seen[4]` is the last. There is no `seen[5]`. The index can be a variable: `seen[radio_number]` is the counter for whichever device just messaged me.
 
 **Discuss:** Where do you see tables like this in your own life?
