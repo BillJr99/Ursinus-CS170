@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Accessible Hide-and-Seek wi
 info:
   coursenum: CS170
   points: 100
+  purpose: "A program that only shows its output on a screen leaves out people who cannot see it. In this lab you add sound to hide-and-seek, so that a player can hear whether they are getting hotter or colder."
   goals:
     - To use an alternative modality to enhance program accessibility
   rubric:
@@ -51,7 +52,7 @@ info:
       preemerging: The difference is not computed
       beginning: The difference is computed incorrectly
       progressing: The difference is computed but not shown
-      proficient: A variable holds the difference between the current and prior RSSI and shows it on the screen
+      proficient: A variable holds the difference between the current and prior RSSI, and the program shows it on the screen
     - weight: 7
       description: Threshold applied
       preemerging: There is no threshold
@@ -69,83 +70,113 @@ info:
       preemerging: The program is a tangle of disconnected blocks or default names, and cannot be followed
       beginning: Several stray blocks or poorly named variables make the program hard to read
       progressing: One stray block or one unclear or unused variable remains
-      proficient: Blocks are grouped by event (on start, on button, forever), each group does one job, there are no stray or disconnected blocks, variables have clear names, and no variable is unused
+      proficient: Blocks are grouped by event (on start, on radio received, forever), each group does one job, there are no stray or disconnected blocks, variables have clear names, and none is unused
     - weight: 5
       description: Submitted on time
-      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
-      beginning: Final work arrives 2 to 4 days late
-      progressing: Final work arrives 1 day late (10% late penalty tier)
-      proficient: Final work is submitted on or before the due date and time
+      preemerging: Not submitted before the lab locks (10 days after the due date)
+      beginning: Submitted two or more days late, before the lock
+      progressing: Submitted up to one day late
+      proficient: Submitted by the due date and time
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is submitted, or the file cannot be opened
-      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
-      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
-      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+      beginning: 'Not in the form the page asks for: loose files, several ZIPs, or a ZIP that only partly opens'
+      progressing: 'One ZIP that opens, with one slip: for example the project is nested in an extra folder'
+      proficient: One ZIP export of the project folder is submitted once, and it opens and unzips without errors
     - weight: 5
       description: Documentation
-      preemerging: There is no README (or it is blank or only a template) and the code has no comments
-      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
-      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
-      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote (including the threshold and delay you chose and the measurements behind them); every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+      preemerging: There is no README, and the program has no comments
+      beginning: The README or comments are thin, or leave out how to use the program
+      progressing: The README and comments are mostly complete, with one gap, such as one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to use the program, and gives the threshold and delay you chose with the measurements behind them; comments explain non-obvious steps
     - weight: 4
       description: All required files included
       preemerging: Most required files are missing, or the submission is empty
-      beginning: Several required files are missing, so the work cannot run or be read without repairs
-      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
-      proficient: 'Every required file is present and opens: The micro:bit program (project file or snapshot of the blocks) and the README'
+      beginning: Several required files are missing
+      progressing: One required file is missing or will not open
+      proficient: 'Every required file is present and opens: the micro:bit program (project file or snapshot of the blocks) and the README'
     - weight: 3
       description: Nothing extraneous
-      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
-      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
-      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
-      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+      preemerging: The submission is mostly clutter, or includes a password or key
+      beginning: Several stray items, such as old versions of the program
+      progressing: One stray item, such as one old copy of the program
+      proficient: 'No extra files: no editor or operating-system files (`.DS_Store`), no earlier ZIP exports inside the ZIP, no old copies, no passwords or keys'
     - weight: 3
       description: Organization
-      preemerging: There is no discernible structure; everything is in one place with no order
-      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
-      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
-      proficient: Blocks are grouped by event, with the receive, send and threshold logic each in its own group; the layout is easy to follow, files are grouped logically and formatting is consistent
+      preemerging: There is no order to the blocks or files
+      beginning: Blocks are scattered, or files are hard to find
+      progressing: The layout is mostly clear, with one group out of place
+      proficient: Blocks are grouped by event, with the receive, send and threshold logic each in its own group, and the files are grouped logically
     - weight: 4
       description: Naming
-      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
-      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
-      proficient: 'Every name the assignment specifies is used exactly, and any other names follow a convention you choose and apply consistently (including the file name and variables such as `frequency` and `difference`)'
-    
+      preemerging: Names are defaults, or single letters
+      beginning: Several names have no consistent convention
+      progressing: One name breaks your own convention
+      proficient: The variables are named `frequency` and the change in RSSI (for example `difference`) as this page suggests, and every other name, including the project file, says what it holds and follows one convention you apply consistently
+
 tags:
   - microbit
   - accessibility
-  
+
 ---
 
-Building upon the [Hide and Seek Activity](../Activities/HideAndSeek), we will add an audible feedback loop to help determine if one is getting "hotter or colder" relative to the item being searched for.  Additionally, you will make a few improvements to the program we developed in class.
+Building on the [Hide and Seek Activity](../Activities/HideAndSeek), we add sound feedback that tells a player whether they are getting "hotter or colder" as they search. We also make a few improvements to the program we built in class.
 
 ## What to Do
 
-### Step 1: Sound Modality
-Modify the Hide and Seek program to play a sound when the radio receives a value.  If the current RSSI has become stronger, play a higher pitched sound, and if it has become weaker, play a lower pitched sound.  You can control the pitch using a variable that you increase or decrease (by any amount you like!  You could add or multiply it for warmer, or subtract or divide it for cooler, as you prefer.), and play the sound as a tone in the loop.
+Plan on about two hours. Work in order, and test after each step. You need a partner with a second micro:bit.
 
-I suggest creating a variable called `frequency`, and using the `Math`:`Map` feature to convert the current RSSI to a sound frequency.  You can map the RSSI value from a low of -70 to a high of -30, and map that to a frequency low of 200 and a high of 1000.
+### Step 1: Add Sound
 
-**What other modalities could you imagine incorporating into this for visually or hearing impaired users?**
+1. When the radio receives a value, compare the current RSSI with the prior one.
+2. If the RSSI got stronger, play a higher-pitched tone. If it got weaker, play a lower one.
+3. Make a variable called `frequency`. Use `Math` then `Map` to turn the current RSSI into a sound frequency: map RSSI from a low of -70 and a high of -30 onto a frequency from 200 to 1000.
+4. Play `frequency` as a tone.
 
-### Step 2: Conserving Energy
-Set your radio group to the same value as your partner's (and to something different from everyone else's!), and add a `Forever` loop that sends a radio signal (the value doesn't matter).  Add a pause block to cause a delay in the program so that you don't send signals so quickly that you drain the battery too quickly.  
+You may also change the pitch by adding to or multiplying a variable (warmer) or subtracting from or dividing it (cooler), as you prefer.
 
-**What delay time is appropriate and why?**
+**What other modalities could you imagine adding for visually or hearing impaired users?**
 
-### Step 3: Building a Threshold for Detecting Changes in RSSI
-Create a new variable to represent the change in RSSI between the prior signal strength and the current signal strength.  When you receive a message, set this new variable to the difference between the current RSSI level and the prior RSSI level, and display that difference value on the screen.  Use this to determine how much the RSSI fluctuates while the micro:bit devices are sitting still, and modify your `if` statement to only display an output or play a sound when the difference is greater than some threshold that you can choose (for example, 2 dB).  For example, if the RSSI fluctuates by 7 dB while the micro:bit devices are sitting still, a threshold of 7 or 8 dB might be appropriate.  Use the values you observe to decide on a reasonable threshold, and implement it in your program.
+### Step 2: Save Energy
+
+1. Set your radio group to the same value as your partner's, and to something different from everyone else's.
+2. Add a `Forever` loop that sends a radio signal. The value you send does not matter.
+3. Add a pause block to the loop, so you do not send so fast that the battery drains.
+
+**What delay time is appropriate, and why?**
+
+### Step 3: Ignore Small Changes
+
+The RSSI jumps around even when nothing moves. A threshold keeps the program from reacting to that noise.
+
+1. Make a new variable for the change in RSSI. When you receive a message, set it to the current RSSI minus the prior RSSI, and show that value on the screen.
+2. With both micro:bits sitting still, watch how much the value changes. Write down what you see.
+3. Change your `if` statement so the program shows output or plays a sound only when the difference is greater than a threshold. Choose the threshold from your measurements. For example, if the value swings by 7 when nothing moves, a threshold of 7 or 8 might fit.
 
 **Why do you think the RSSI fluctuates so much even when the micro:bit is stationary?**
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: the micro:bit program (the project file or a snapshot of your blocks) and the README.
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+- Submit one ZIP file in Canvas, once, made by exporting your project folder.
+- Files in the ZIP: your micro:bit program (the project file or a snapshot of your blocks) and the README.
+- This page names no files. Name yours clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+- Leave out earlier ZIP exports, old copies of your files, and passwords or keys.
+- This is an individual lab. You may talk with your buddy, but your submission must be your own.
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+In your README:
+
+1. **Answer the three bolded questions** from Steps 1 to 3.
+2. Write a few paragraphs about what you did and how you did it.
+3. Say how to use your program, and give the delay and threshold you chose, with the measurements behind them.
+
+## How It Is Graded
+
+The rubric below lists every item. Proficient is full credit.
+
+## Self-Check
+
+- [ ] A tone plays when the radio receives a value, higher when the RSSI got stronger and lower when it got weaker.
+- [ ] `frequency` maps RSSI -70 to -30 onto 200 to 1000.
+- [ ] My radio group matches my partner's, and the `Forever` loop has a pause.
+- [ ] I show the change in RSSI, and my threshold comes from what I measured.
+- [ ] My README answers all three bolded questions, and my ZIP holds the program and the README.
