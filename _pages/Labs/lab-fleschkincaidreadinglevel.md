@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Flesch-Kincaid Reading Leve
 info:
   coursenum: CS170
   points: 100
+  purpose: "Programmers often get a formula from a textbook and have to turn it into a program. In this lab you turn the Flesch-Kincaid formula into code, and then test it by hand and on real text."
   goals:
     - To implement a mathematical formula in Python or on the micro:bit
   rubric:
@@ -31,7 +32,7 @@ info:
     - weight: 6
       description: Tested against inputs
       preemerging: It was not run
-      beginning: It was run once with no check against a hand calculation
+      beginning: It was run once, with no check against a hand calculation
       progressing: It works for one input only
       proficient: The program gives the grade level you calculated by hand for at least one input
     - weight: 10
@@ -48,87 +49,103 @@ info:
       proficient: The README names the article, shows the sentence and syllable counts used, gives the resulting level, and says what level newspapers target
     - weight: 8
       description: Code quality, indentation and spacing
-      preemerging: The code is not consistently indented, is hard to read, or is mostly unused and leftover code
-      beginning: Indentation and spacing are inconsistent in several places, or unused and leftover code hurts readability
-      progressing: One place has inconsistent indentation or spacing, or one unused variable or leftover test line remains
-      proficient: Code is indented with four spaces throughout, with spacing around operators and blank lines between functions; no unused variables or imports and no dead code; the logic is organized so each part has one job
+      preemerging: The code is hard to read, or is mostly unused and leftover code
+      beginning: Indentation and spacing are inconsistent in several places, or leftover code hurts readability
+      progressing: One place has inconsistent indentation or spacing, or one unused variable or test line remains
+      proficient: Four-space indentation throughout; spaces around operators; no unused variables or imports and no dead code; each part has one job
     - weight: 5
       description: Submitted on time
-      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
-      beginning: Final work arrives 2 to 4 days late
-      progressing: Final work arrives 1 day late (10% late penalty tier)
-      proficient: Final work is submitted on or before the due date and time
+      preemerging: Not submitted before the lab locks (10 days after the due date)
+      beginning: Submitted two or more days late, before the lock
+      progressing: Submitted up to one day late
+      proficient: Submitted by the due date and time
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is submitted, or the file cannot be opened
-      beginning: 'The submission is not in the form the page asks for: loose files instead of one ZIP, several ZIPs or copies, or a ZIP that is damaged or only partly opens'
-      progressing: 'The ZIP is submitted once and opens, with one minor slip: for example the project is nested in an extra folder, or one link or path in the README is wrong'
-      proficient: One ZIP export of the project folder is submitted once, it opens and unzips without errors, and the unzipped folder runs or opens on another computer
+      beginning: 'Not in the form the page asks for: loose files, several ZIPs, or a ZIP that only partly opens'
+      progressing: 'One ZIP that opens, with one slip: for example the project is nested in an extra folder'
+      proficient: One ZIP export of the project folder is submitted once, and it opens and unzips without errors
     - weight: 5
       description: Documentation
-      preemerging: There is no README (or it is blank or only a template) and the code has no comments
-      beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
-      progressing: The README and comments are present and mostly complete, with one gap such as one undocumented function or one missing README item
-      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did, how and how to use the program (including any input it asks for), and explains each function you wrote; every file and function has a comment or docstring giving its purpose, inputs and output, and comments explain non-obvious steps instead of repeating the code
+      preemerging: There is no README, and the code has no comments
+      beginning: The README or comments are thin, restate the code line by line, or leave out how to run the program
+      progressing: The README and comments are mostly complete, with one gap, such as one missing README item
+      proficient: A `README` answers every bolded question on the page, describes in a few paragraphs what you did and how, says how to use the program (including the input it asks for), and explains each function you wrote; each file and function has a comment saying its purpose, and comments explain non-obvious steps instead of repeating the code
     - weight: 4
       description: All required files included
       preemerging: Most required files are missing, or the submission is empty
-      beginning: Several required files are missing, so the work cannot run or be read without repairs
-      progressing: One required file is missing or will not open (for example a missing image, data file or README) while the rest still works
-      proficient: 'Every required file is present and opens: The Python program and the README (and the micro:bit snapshot only if you did that extra credit)'
+      beginning: Several required files are missing
+      progressing: One required file is missing or will not open
+      proficient: 'Every required file is present and opens: the Python program and the README (and the micro:bit snapshot only if you did that extra credit)'
     - weight: 3
       description: Nothing extraneous
-      preemerging: The submission is mostly clutter, or includes a virtual environment, large unrelated downloads, or a password or key
-      beginning: Several stray items clutter the submission, such as editor settings, a virtual environment, or multiple old versions of the same program
-      progressing: One or two stray items are included, such as a `__pycache__` folder or one old copy of a file
-      proficient: 'No extra files: no build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), or earlier ZIP exports nested inside the ZIP, no duplicate or old copies of files, no passwords or keys'
+      preemerging: The submission is mostly clutter, or includes a password or key
+      beginning: Several stray items, such as editor settings, a virtual environment, or old versions of the program
+      progressing: One or two stray items, such as a `__pycache__` folder or one old copy of a file
+      proficient: 'No extra files: no `__pycache__` or `.venv` folders, no editor or operating-system files (`.DS_Store`, `.vscode`), no earlier ZIP exports inside the ZIP, no old copies, no passwords or keys'
     - weight: 3
       description: Organization
-      preemerging: There is no discernible structure; everything is in one place with no order
-      beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
-      progressing: The layout is mostly clear, with one file in an odd place or one section out of order
-      proficient: Input, calculation and output follow in that order, with a comment for each; the layout is easy to follow, files are grouped logically and formatting is consistent
+      preemerging: There is no order to the code or files
+      beginning: The code is out of order, or files are scattered
+      progressing: The layout is mostly clear, with one part out of place
+      proficient: Input, calculation and output follow in that order, with a comment for each, and the files are grouped logically
     - weight: 4
       description: Naming
-      preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
-      beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
-      progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
-      proficient: 'The variables `wps`, `spw` and `gradeLevel` are used as the page names them, and any other names follow a convention you choose and apply consistently (including the file name)'
-    
+      preemerging: Names are defaults such as `untitled.py`, or single letters
+      beginning: Several names break the page's names or have no consistent convention
+      progressing: One required name is wrong, or one name breaks your own convention
+      proficient: 'The variables `wps`, `spw` and `gradeLevel` are named as this page names them, and any other names, including the file name, follow a convention you choose and apply consistently'
+
 tags:
   - math
-  
+
 ---
 
-The Flesch-Kincaid Reading Level is a measurement of the writing level of text.  It calculates the recommended grade level for the reader of the text using the following formula:
+The Flesch-Kincaid Reading Level measures how hard a text is to read. It gives the grade level a reader needs, using this formula:
 
 <span>\\(gradeLevel = 0.39 \times wps + 11.8 \times spw - 15.59\\)</span>
 
-Where `wps` is the number of words per sentence, and `spw` is the number of syllables per word in the text.  In this lab, you will write a program either in Python or using the micro:bit to implement this formula.
+`wps` is the number of words per sentence, and `spw` is the number of syllables per word. In this lab you write a program, in Python or on the micro:bit, that computes this formula.
 
 ## What to Do
-Write a program to input the `wps` and `spw` variables and implement the formula using Python.  
 
-### If you are Using Python
-In python, you can input a floating point value (a decimal value like `4.5`) like this:
+Plan on about an hour. The steps below are for Python. The micro:bit version is an extra credit option at the end.
 
-```python
-wps = input("Enter the number of words per sentence:") 
-wps = float(wps) # convert from text to a floating point number
-```
+### Part 1: Read the Two Inputs
 
-Calculate the Flesch-Kincaid reading level and display it as output.  To do this, you can first calculate a variable `gradeLevel` (just like the `wps` variable above), and set it equal to the formula given above.  The `+` and `-` operators exist in Python, and multiplication is performed using the `*` character.  Otherwise, you can enter this formula just as you see it on this page!
+1. Create a new Python file and give it a clear name, such as `fleschkincaid.py`.
+2. Ask for `wps` with `input`, and turn the text into a decimal number with `float`, so that a value like `4.5` works:
 
-You can print the variable and some descriptive text by typing `print("The answer is: ", gradeLevel)`.  Feel free to revise this to something that makes sense to you! 
+   ```python
+   wps = input("Enter the number of words per sentence:")
+   wps = float(wps) # convert from text to a floating point number
+   ```
 
-#### Questions to Answer in your README
+3. Do the same for `spw`, with its own prompt.
 
-1. **What inputs would give you a grade level between 4 and 5?**
+### Part 2: Compute the Grade Level
 
-2. **What grade level do you think a typical newspaper targets?  Count a few sentences of a news article and try it out!  Write down which article you used and what results you obtained.**
+1. Make a variable `gradeLevel` and set it equal to the formula, the same way you set `wps`.
+2. Python writes `+` and `-` as you see them, and multiplication as `*`. Otherwise, type the formula as it appears on this page.
+3. Print the result with some text, for example `print("The answer is: ", gradeLevel)`. Change the wording to whatever makes sense to you.
 
-### Extra Credit (10%): Calling the Program with Real Text
-These functions will count the number of words per sentence and syllables per word of a text variable.  Paste these into your python program and modify your program to input a few sentences of text from the keyboard to compute the reading level.  Specifically, you can compute the `wps` and `spw` values by setting them equal to `numWordsPerSentence(text)` and `numSyllablesPerWord(text)`, respectively (instead of setting them to `input` commands which obtain the values from the keyboard!).  You can create and set a new variable `text` equal to an input that allows you to type some text of your own to measure.
+### Part 3: Test It by Hand
+
+1. Pick a pair of values for `wps` and `spw`, and calculate `gradeLevel` on paper.
+2. Run your program with the same values. Do the two answers match?
+3. Try one more pair. For example, `wps` = 10 and `spw` = 1.5 should give about 6.01.
+
+### Part 4: Answer Two Questions in Your README
+
+1. **What inputs would give you a grade level between 4 and 5?** Show the output.
+2. **What grade level do you think a typical newspaper targets? Count a few sentences of a news article and try it out! Write down which article you used and what results you obtained.** Show your sentence and syllable counts.
+
+### Extra Credit (10%): Use Real Text
+
+These functions count the words per sentence and syllables per word of a text variable. Paste them into your program. Then change your program to read a few sentences of text from the keyboard and compute the reading level from it.
+
+1. Make a new variable `text` that is set with `input`, so you can type text to measure.
+2. Set `wps` equal to `numWordsPerSentence(text)` and `spw` equal to `numSyllablesPerWord(text)`, instead of reading them with `input`.
 
 ```python
 def numSyllables(s):
@@ -157,15 +174,33 @@ def numSyllablesPerWord(s):
   return syllables / numWords(s)
 ```
 
-### Extra Credit (10%): Re-Write this Program Using micro:bit
-For extra credit, implement your program using the micro:bit language!  With the micro:bit, you can enter the values as variables in the `on start` block.  Be sure to submit both versions.
+### Extra Credit (10%): Rewrite It on the micro:bit
+
+Implement the same program in the micro:bit language. Enter the values as variables in the `on start` block. Submit both versions.
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: the Python program (for example `fleschkincaid.py`) and the README (the micro:bit snapshot only if you did that extra credit).
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+- Submit one ZIP file in Canvas, once, made by exporting your project folder.
+- Files in the ZIP: your Python program and the README. Add the micro:bit snapshot only if you did that extra credit. In the micro:bit editor, right-click in your code space and choose **Snapshot** to save a picture of your code.
+- This page names no files. Name yours clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+- Leave out `__pycache__` and `.venv` folders, editor files (`.DS_Store`, `.vscode`), earlier ZIP exports, old copies of your files, and passwords or keys.
+- This is an individual lab. You may talk with your buddy, but your submission must be your own.
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  Using micro:bit, you can right-click in your code space, and choose the **Snapshot** menu to save a screenshot of your code to ZIP and submit.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+In your README:
+
+1. Answer the two bolded questions from Part 4.
+2. Write a few paragraphs about what you did and how you did it.
+3. Say how to use your program, including what it asks the user to type.
+4. If you wrote functions, say what each one does. Imagine handing your program to another student: what would they need to know?
+
+## How It Is Graded
+
+The rubric below lists every item. Proficient is full credit.
+
+## Self-Check
+
+- [ ] My program reads `wps` and `spw` as decimal numbers and prints `gradeLevel` with text.
+- [ ] My hand calculation matches my program's output for at least one input.
+- [ ] My README answers both bolded questions and shows my counts.
+- [ ] My code has comments and uses four-space indentation.
+- [ ] My ZIP holds the program and the README, and I submitted it once.
