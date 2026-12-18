@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Semitone Note Generator"
 
 info:
   coursenum: CS170
+  purpose: "Music is math. In this assignment we turn one formula into a program that finds the frequency of any note, then use it to play a song and to dial a phone number by sound."
   points: 100
   goals:
     - To write a Python program that implements a mathematical expression
@@ -134,7 +135,7 @@ info:
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: '`sounds.py` keeps that exact name, the result variable is called `frequency`, and any other names follow a convention you choose and apply consistently (including the other program file names); commit messages describe each change'
     - weight: 10
-      description: Use of first-draft feedback
+      description: Revision from the first draft
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
       beginning: The feedback is mentioned, but the revision changes little.
       progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
@@ -146,97 +147,104 @@ tags:
   
 ---
 
-In this assignment, you will write a program to execute a mathematical formula to calculate the frequency for a note.  Specifically, we will use this formula to compute a note's frequency some number of half-steps above or below a base frequency.  Often, we use the "Concert A" frequency of 440 Hz (known as the A4 note), which you can hear on the [Online Tone Generator](https://www.szynalski.com/tone-generator/) website.  If you know your base frequency (440), and the number of half-steps you wish to go above or below that frequency, you can calculate the new frequency using this formula:
+## What to Do
+
+Plan to work in five small parts. Each part ends with something you can run or hear, so you always know whether it works before you move on.
+
+### Part 0: Set Up GitHub
+
+1. Accept the assignment with the GitHub Classroom link and clone your repository.
+2. Commit early and often with a message that says what changed, and push before the deadline. Your latest pushed commit is what we grade.
+3. New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+4. We also run pylint on your code. The [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
+
+### Part 1: Calculate the Frequency
+
+We start with the formula. Concert A (known as A4) is 440 Hz, and you can hear it on the [Online Tone Generator](https://www.szynalski.com/tone-generator/). Given a base frequency and a number of half-steps above or below it, the new frequency is:
 
 <span>\\(pitch = base \times (2^{\frac{1}{12}})^{step}\\)</span>
 
-For example, one half step above A4 is A#4 ("A sharp 4"), and its frequency of 466.16 is obtained by calculating <span>\\(pitch = base \times (2^{\frac{1}{12}})^{step} = 440 \times (2^{\frac{1}{12}})^{1} = 466.16\\)</span>.  Two half-steps above A4 is B4, whose frequency of 493.88 can be obtained by computing <span>\\(pitch = base \times (2^{\frac{1}{12}})^{step} = 440 \times (2^{\frac{1}{12}})^{2} = 493.88\\)</span>.  One half-step below A4 is G#4, whose frequency of 392 is computed via <span>\\(pitch = base \times (2^{\frac{1}{12}})^{step} = 440 \times (2^{\frac{1}{12}})^{-1} = 415.3\\)</span>.  You can find a table of notes and frequencies [here](https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html).
+Here are three worked examples, with a base of 440:
 
-## What to Do
+- One half-step above A4 is A#4: <span>\\(440 \times (2^{\frac{1}{12}})^{1} = 466.16\\)</span>
+- Two half-steps above A4 is B4: <span>\\(440 \times (2^{\frac{1}{12}})^{2} = 493.88\\)</span>
+- One half-step below A4 is G#4: <span>\\(440 \times (2^{\frac{1}{12}})^{-1} = 415.3\\)</span>
 
-### Getting Started with GitHub
+You can check any answer against this [table of notes and frequencies](https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html).
 
-Accept the assignment invitation using the GitHub Classroom link, and clone your repository to your computer to get started.  As you work, commit your changes early and often with meaningful messages, and push them before the deadline: your latest pushed commit is what is graded.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
+Now let's write the program.
 
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
+1. Create a new Python file in your repository.
+2. Ask the user for the base frequency, and turn what they type into a number. The `input` function always gives you text, so convert it:
 
-### Calculate the Frequency
-Create a Python project and ask the user to input the base frequency and the number of half-steps you want to calculate.  To get user input from the keyboard on-screen, you can use this code:
+   ```python
+   # First, print a prompt to the screen to ask the user for a value, and store what they type into a variable called base
+   base = input("Please enter the base frequency as a whole number (example: 440):")
 
-```python
-# First, print a prompt to the screen to ask the user for a value, and store what they type into a variable called base
-base = input("Please enter the base frequency as a whole number (example: 440):")
+   # Since we know this should be a whole number, convert the variable's value to an integer
+   base = int(base)
+   ```
 
-# Since we know this should be a whole number, convert the variable's value to an integer
-base = int(base)
-```
+3. Do the same for the number of half-steps. A step can be negative, so type `-1` when you test it.
+4. Compute the new frequency in a variable called `frequency`, and print it. The Python operators you need are `*` to multiply, `/` to divide, `+` to add, `-` to subtract and `**` to raise to a power.
+5. Predict first: what should your program print for a base of 440 and a step of `-1`? Then run it and check the table.
 
-Calculate the new frequency and print that value to the screen.  Call your variable `frequency`.  Verify that it is correct on the [table of frequencies](https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html), and play the notes on the [Online Tone Generator](https://www.szynalski.com/tone-generator/) to hear what they would sound like when played on an instrument.
+### Part 2: Play the Note
 
-As a hint, the mathematical operators are: `*` to multiply, `/` to divide, `+` to add, `-` to subtract, and `**` to raise a number to an exponent power.
+1. In your terminal window (not in your code), install the sound libraries:
 
-### Installing Required Software
-In your terminal window (**not** in your code!), type this command and press enter, which will install some library software that we'll use:
+   ```
+   python3 -m pip install scipy pyaudio
+   ```
 
-```
-python3 -m pip install scipy pyaudio
-```
+   On a Mac, if that fails, see the note at the end of this page.
+2. Download [sounds.py](../files/asmt-semitone/sounds.py) and save it in your project folder. Check that you can see `sounds.py` beside your program.
+3. Add this line at the top of your program:
 
-**If you have a Mac computer, please see my note below about a few commands you can run to install some software required by this command.**
+   ```python
+   # import code into my program that I can use
+   import sounds
+   ```
 
-### Play the Note
+4. Add this line at the bottom:
 
-Download [this file](../files/asmt-semitone/sounds.py) which contains code to play a note on your computer given its frequency.  You can save it into your project folder to use it.  **Be sure that you see the `sounds.py` file in your project!**  At the top of your program, add this line:
+   ```python
+   sounds.sine_tone(frequency, 1, volume=0.25) # play the given frequency for 1 seconds and 25% volume
+   ```
 
-```python
-# import code into my program that I can use
-import sounds
-```
+5. Run it for a few notes, and compare what you hear with the Online Tone Generator.
 
-Now, you can use that code to play sounds!  To play a tone, write this line at the bottom of your program:
+**As the frequency increases, what happens to the pitch of the sound?** Answer this in your README.
 
-```python
-sounds.sine_tone(frequency, 1, volume=0.25) # play the given frequency for 1 seconds and 25% volume
-```
+### Part 3: Play a Song
 
-Re-run your program and try it for a few different notes.  Verify that they're correct using the [Online Tone Generator](https://www.szynalski.com/tone-generator/).
+1. Create a new Python file in your project.
+2. Use `sounds.sine_tone` to play a song. You can make up your own, or look up notes in the frequency table. Here is the "alphabet song" (the tune of [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
 
-**As the frequency increases, what happens to the pitch of the sound?**
+   ```
+   C4 C4 G4 G4 A4 A4 G4(1/2 note)
+   F4 F4 E4 E4 D4(1/8th note) D4(1/8th note) D4(1/8th note) D4(1/8th note) C4(1/2 note)
+   G4 G4 F4 (rest 1/16th note) E4 E4 D4(1/2 note)
+   G4(1/8th note) G4(1/8th note) G4(1/8th note) F4 (rest 1/16th note) E4 E4 D4(1/2 note)
+   C4 C4 G4 G4 A4 A4 G4(1/2 note)
+   F4 F4 E4 E4 D4 D4 C4(1/2 note)
+   ```
 
-### Play a Song
-Create a new Python file within your project.  Using the `sounds.sine_tone` function, play several frequency notes to put together a song.  You can make up your own song, or use the [table of frequencies](https://web.archive.org/web/20170815053408/https://pages.mtu.edu/~suits/notefreqs.html) to play a known song.  For example, here's the "alphabet song" (based on [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
+3. A 1/2 note is played for half as long as your other notes. All the other notes are 1/4 notes. Make a variable called `duration` and set it to `1/2`, `1/8` or `1/16` as the song needs.
+4. A rest is a pause. Add `import time` at the top, and call `time.sleep(1/16)` to pause for a sixteenth of a second.
 
-```
-C4 C4 G4 G4 A4 A4 G4(1/2 note)
-F4 F4 E4 E4 D4(1/8th note) D4(1/8th note) D4(1/8th note) D4(1/8th note) C4(1/2 note)
-G4 G4 F4 (rest 1/16th note) E4 E4 D4(1/2 note)
-G4(1/8th note) G4(1/8th note) G4(1/8th note) F4 (rest 1/16th note) E4 E4 D4(1/2 note)
-C4 C4 G4 G4 A4 A4 G4(1/2 note)
-F4 F4 E4 E4 D4 D4 C4(1/2 note)
-```
+### Part 4: Mix Sounds
 
-A **1/2 note** just means to play at half the duration of your other notes.  You can create a variable called duration and set it to `1/2`, `1/8`, or `1/16` as approrpiate.  All the other notes are **1/4 notes**.
+A chord mixes two sounds: the sound waves add together into one wave. Landline telephones use mixed tones (dual-tones) for each button.
 
-For fun, you might notice there is a "rest" in the song.  A rest means to pause.  We can actually pause our program by importing another software package into our program called `time` (at the top):
+1. Create a new Python file and call this function:
 
-```python
-import time
-```
+   ```python
+   sounds.dtmf_tone(350, 440, 2, volume=0.25)
+   ```
 
-and calling `time.sleep(1/16)` to pause for one sixteenth of a second.
-
-### Mixing Sounds
-A chord effectively mixes to sounds together - the sound waves are added together to create a mixed wave.  
-
-In a new Python file, call this function:
-
-```python
-sounds.dtmf_tone(350, 440, 2, volume=0.25)
-```
-
-Note that we put two numbers into the function for the frequency instead of just one.  This will cause them to mix together.  We use brackets in Python to store variables that are collections of things (for example, multiple frequencies instead of a single frequency value).  Run this program; does it sound familiar?  Landline telephones use mixed tones (called dual-tones) to represent each button you could push on the phone.
-
-Using these frequency combinations, try writing a program that plays the tones for your phone number.  Interestingly, if you held your computer speaker up to an old telephone and ran this program, it would actually dial that number!
+   We pass two frequencies, so the function mixes them. Does it sound familiar?
+2. Use the table below to write a program that plays the tones for your phone number. If you held your computer speaker up to an old telephone, it would dial that number!
 
 | **Digit** | **Frequency 1** | **Frequency 2** |
 |-----------|-----------------|-----------------|
@@ -251,7 +259,7 @@ Using these frequency combinations, try writing a program that plays the tones f
 | **9**     | 852             | 1477            |
 | **0**     | 941             | 1336            |
 
-**If you looked at an audio sound graph like you might find on a stereo system, and saw the following output, what digit would you guess is being dialed on the phone?**
+**If you looked at an audio sound graph like you might find on a stereo system, and saw the following output, what digit would you guess is being dialed on the phone?** Answer this in your README.
 
 <p align="center">
 <img src="https://sparse-plex.readthedocs.io/en/latest/_images/dtmf_4507_periodogram.png" style="max-width:100%;" alt="DTMF Spectrogram">
@@ -259,31 +267,32 @@ Using these frequency combinations, try writing a program that plays the tones f
 
 ## What to Turn In
 
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: the frequency program, the song program, the phone number program, `sounds.py` (keep this exact name), and `README.md`.
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- This is an individual assignment: you submit your own repository.
+1. Push your work to the repository GitHub Classroom created for you. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link, you may also paste your repository URL there to confirm.
+2. Put these files in the repository: the frequency program, the song program, the phone number program, `sounds.py` (keep this exact name) and `README.md`.
+3. Use the file and function names this page gives. Where it gives none, choose clear names and use the same convention throughout.
+4. Leave out build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old copies of your files, and passwords or keys. A `.gitignore` file keeps these out.
+5. Write the `README.md`. Answer both bolded questions, say in a few paragraphs what you did and how, and say how to install and run each program, including what it asks the user to type. Describe each function you wrote: what would you have wished to know if another student had given it to you?
+6. Submit a first draft by its due date too, by pushing what you have. You will get feedback to use in your final draft.
 
-When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (your Python files, `sounds.py`, and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+This is an individual assignment.
 
-## Before You Submit: Self-Check
+## Self-Check
 
-Before you submit, walk through this checklist - if you can check every box, you're in great shape!
+If you can check every box, you are in great shape.
 
-- [ ] Each program runs from top to bottom without errors when I run it fresh (including a fresh run after installing `scipy` and `pyaudio`).
-- [ ] My frequency program asks for a base frequency and a number of half-steps, and its answers match the note frequency table for both positive and negative steps.
-- [ ] My program plays the computed note out loud with `sounds.sine_tone`, and `sounds.py` is saved in my repository.
-- [ ] My song program plays a recognizable melody, using different durations (like 1/2 and 1/8 notes) where the song calls for them.
-- [ ] My phone-number program plays the correct `dtmf_tone` frequency pair for each digit.
-- [ ] I ran my code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)).
-- [ ] Every file and function has a comment or docstring explaining its purpose, inputs, and output.
-- [ ] My `README.md` answers every bolded question on this page and explains how to run each program.
-- [ ] I committed AND pushed my work to GitHub, and I can see my final version on github.com in my browser.
+- [ ] Each program runs from top to bottom without errors on a fresh run, after installing `scipy` and `pyaudio`.
+- [ ] My frequency program asks for a base frequency and a number of half-steps, and its answers match the table for positive and negative steps.
+- [ ] My program plays the computed note out loud, and `sounds.py` is in my repository.
+- [ ] My song plays a recognizable melody, with different durations (like 1/2 and 1/8 notes) where the song calls for them.
+- [ ] My phone number program plays the correct pair of frequencies for each digit.
+- [ ] I ran pylint and addressed the warnings.
+- [ ] Every file and function has a comment or docstring giving its purpose, inputs and output.
+- [ ] My `README.md` answers both bolded questions and explains how to run each program.
+- [ ] I committed and pushed my work, and I can see my final version on github.com.
 
-## Note: For Mac Users
+## Note for Mac Users
 
-If you get an error while trying to install pyaudio using the `pip` command above, you can execute the following commands in a Terminal window:
+If installing `pyaudio` with `pip` fails, run these commands in a Terminal window. The first may ask for your password. That is fine.
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -292,5 +301,3 @@ CFLAGS="-I/opt/homebrew/include -L/opt/homebrew/lib" python3 -m pip install scip
 python3 -m venv .venv
 source .venv/bin/activate
 ```
-
-You may be prompted to enter your password and press enter once or twice by the first command - this is OK!
