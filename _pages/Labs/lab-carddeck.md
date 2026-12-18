@@ -18,7 +18,7 @@ info:
       preemerging: No loops are used
       beginning: Only one loop is used, or both run the wrong number of times
       progressing: The loops are nested, but one range is off by one
-      proficient: A `for` loop over `i` runs 4 times and an inner loop over `j` runs from 1 to 14 inclusive, as the page says
+      proficient: A `for` loop over `i` runs 4 times and an inner loop over `j` runs from 2 to 14 inclusive, as the page says
     - weight: 8
       description: 'Part 1: suits'
       preemerging: No suit is set
@@ -128,12 +128,12 @@ The `range` function comes in two forms:
 - `range(N)` gives every value from `0` to `N-1`.
 - `range(start, end)` gives every value from `start` to `end-1`.
 
-Before you code: what does `range(4)` give? What about `range(1, 14)`? Try them in a loop that prints each value. Then think about which `end` you need to include `14`.
+Before you code: what does `range(4)` give? What about `range(2, 14)`? Try them in a loop that prints each value. Then think about which `end` you need to include `14`.
 
 Now build the deck.
 
 1. Write a `for` loop that runs 4 times over a variable called `i`.
-2. Inside it, write a second loop over a variable called `j`, for every value from `1` to `14` inclusive.
+2. Inside it, write a second loop over a variable called `j`, for every value from `2` to `14` inclusive.
 3. In the inner loop, check `i` and set a `suit` variable: `Clubs` for `0`, then `Hearts`, `Diamonds` and `Spades` for the other three values.
 4. Check `j` and set a variable `card`: `Jack` for `11`, `Queen` for `12`, `King` for `13` and `Ace` for `14`. For any other value, set `card` to that number.
 5. Print the card, with its suit.
