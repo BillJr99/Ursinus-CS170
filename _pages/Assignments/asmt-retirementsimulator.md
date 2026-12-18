@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Retirement Simulator"
 
 info:
   coursenum: CS170
+  purpose: "Some questions are too complicated for one formula, such as whether retirement savings will last 30 years in an unpredictable market. In this assignment you use a Monte Carlo simulation, which runs a random experiment thousands of times, first to estimate pi by throwing darts and then to model a retirement portfolio through decades of random market ups and downs."
   points: 100
   goals:
     - To use randomness to simulate natural phenomena
@@ -145,151 +146,84 @@ tags:
   - scientific
   - functions
   - iteration
-  
+
 ---
 
-## Purpose
+## What to Do
 
-How do scientists and financial planners answer questions that are too complicated to solve with a single formula - like "will my retirement savings last 30 years in an unpredictable market?"  One powerful answer is simulation: use a computer to run an experiment with random chance thousands of times, and study the pattern of outcomes.  In this assignment, you will use that technique (called a Monte Carlo simulation) first to estimate the value of pi by "throwing darts," and then to model a retirement portfolio through decades of random market ups and downs - the same kind of analysis real financial planning tools perform.
+First, accept the GitHub Classroom link and clone your repository. Commit often with clear messages, and push before the deadline. Your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
 
-## Getting Started with GitHub
+There are three parts: estimate pi (Part 1), simulate one retirement and then many (Part 2), and plot the results (Part 3).
 
-Accept the assignment invitation using the GitHub Classroom link, and clone your repository to your computer to get started.  As you work, commit your changes early and often with meaningful messages, and push them before the deadline: your latest pushed commit is what is graded.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
+### Part 1: Estimating Pi With Darts
 
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
-
-## Part 1: Simulating Pi with a Monte Carlo Simulation
-
-For this experiment, you will simulate "dart throwing" using a Monte Carlo simulation to approximate the value of <span>\\(\pi\\)</span>. Imagine a unit square with a circle inscribed.  The diameter of the circle is `1`, since the length of a side of the unit square (in which the circle is inscribed) is `1`. When throwing darts randomly at the board, the proportion of darts that land inside the circle compared to the total number of darts thrown can be used to approximate <span>\\(\pi\\)</span>!
+Imagine a unit square (each side is `1`) with a circle inscribed in it, so the circle's diameter is `1`. Throw darts at the board at random. The share of darts that land inside the circle, compared with all the darts thrown, lets us estimate <span>\\(\pi\\)</span>.
 
 **Question: what is the area of the square, and what is the area of the circle?**
 
-See [this article](https://academo.org/demos/estimating-pi-monte-carlo/) for an animation showing the estimation of the value of <span>\\(\pi\\)</span> as the ratio of the number of points that fall inside of the area of the circle to the number of points that fall inside the area of the square.  This will be approximately equal to the area of the circle you identified above!
+[This animation](https://academo.org/demos/estimating-pi-monte-carlo/) shows the idea: the ratio of points inside the circle to points in the square approaches the ratio of the two areas.
 
-## Task Instructions
+Write a program that does the following:
 
-1. **Generate Random Dart Throws**:
-   - For each dart (iteration), generate two random numbers `x` and `y` between 0 and 1. These represent the coordinates of the dart.
-   - Use the Python `random` module to generate these random values.
+1. Ask the user for the number of darts, `N`.
+2. For each dart, use the `random` module to make two random numbers `x` and `y` between 0 and 1. A dart is inside the circle if <span>\\(x^{2} + y^{2} \leq 1\\)</span>.
+3. Count the darts inside in a variable `count_inside`.
+4. Compute <span>\\(\text{ratio} = \frac{\text{count\_inside}}{N}\\)</span>. This ratio is about <span>\\(\frac{\pi}{4}\\)</span>, because the circle's area is <span>\\(\pi r^2 = \pi \left(\frac{1}{2}\right)^2 = \frac{\pi}{4}\\)</span> and the square's area is 1. Multiply the ratio by 4 to estimate <span>\\(\pi\\)</span>.
+5. Print the estimate, the absolute error <span>\\(\text{abs\_error} = \left| \text{approximation} - \pi \right|\\)</span> (use `import math` and `math.pi`, and `abs()` for the absolute value), and the percentage error <span>\\(\text{percent\_error} = \frac{\text{abs\_error}}{\pi} \times 100\\)</span>.
+6. Run it for `N` = 100, 1000, 10000, 100000 and 1000000, and record the results in a table with four columns: `N`, the estimate, the absolute error and the percentage error.
+7. In Excel or another graphing tool, plot `percent_error` (y-axis) against `N` (x-axis). Use a logarithmic scale for `N` if you can. Save the plot.
 
-2. **Simulate N Dart Throws**:
-   - Ask the user to input the number of darts to throw, `N`.
-   - Simulate `N` dart throws, and for each dart, calculate whether it lands inside the circle. A dart lands inside the circle if <span>\\(x^{2} + y^{2} \leq 1\\)</span>.
+Before you run step 6, predict: will the error shrink steadily as `N` grows? Compare your prediction to your table.
 
-3. **Calculate Approximation of Pi**:
-   - Count the number of darts that land inside the circle (a variable called `count_insde`).
-   - Compute the ratio of darts inside the circle to the total darts thrown: <span>\\(\text{ratio} = \frac{\text{count\_inside}}{N}\\)</span>
-   - This ratio corresponds to <span>\\(\frac{\pi}{4}\\)</span> because the area of the circle is <span>\\(\pi r^2 = \pi \left(\frac{1}{2}\right)^2 = \frac{\pi}{4}\\), and the area of the square is 1.
-   - Multiply the result by 4 to approximate <span>\\(\pi\\)</span>.
+**Question: how does the accuracy improve as `N` increases? Why does this happen, and how does the percentage error change with larger `N`?**
 
-4. **Calculate Error**:
-   - Print the approximate value of <span>\\(\pi\\)</span>, the absolute error (`abs_error`): <span>\\(\text{abs\_error} = \left| \text{approximation} - \pi \right|\\)</span>
-   - To get the value of <span>\\(\pi\\)</span>, you can `import math` and use `math.pi`
-   - To calculate the absolute value of `abs_error`, you can execute `abs_error = abs(abs_error)`
-   - Calculate and print the percentage error (`percent_error`): <span>\\(\text{percent\_error} = \frac{\text{abs\_error}}{\pi} \times 100\\)</span>
+### Part 2: Simulating a Retirement
 
-5. **Run the Experiment**:
-   - Perform the simulation for `N` = 100, 1000, 10000, 100000 and 1000000.
-   - Record the percentage error for each `N`.
+A single formula cannot say whether savings will last 30 years in an unpredictable market. A simulation can: run the experiment with random chance many times and study the pattern of outcomes.
 
-6. **Plot the Results**:
-   - Using Microsoft Excel or another graphing tool, manually create a plot of `percent_error` on the y-axis versus `N` on the x-axis). Use a logarithmic scale for `N` if available.
-   - Include your plot as part of your submission.
+#### Step 1: One Simulation
 
-## Submission Requirements
+1. Create these variables: the starting money `M`, the number of years `N`, the yearly spending `S`, the maximum daily gain `P_up` and the maximum daily loss `P_down` (for example, `0.01` is one percent).
+2. Simulate `N` years of 365 days each.
+3. At the start of each year, subtract `S`. If the money is negative, print that the person ran out of money and leave both loops.
+4. For each day, pick a random percentage between `-P_down` and `P_up` and apply it to the money. If the money goes negative, print that the person ran out and leave both loops.
+5. At the end of each year, print the money left. If the money ran out, print the day and year. If all `N` years finish, print the final amount.
 
-1. **Output Table**:
-   - Record the results for `N` = 100, 1000, 10000, 100000, and 1000000 in a table, including:
-     - The value of `N`
-     - The approximated value of <span>\\(\pi\\)</span>
-     - The absolute error
-     - The percentage error
+Run it with `M = 100,000`, `N = 30`, `S = 10,000`, `P_up = 0.5%` and `P_down = 0.5%`, and record the result.
 
-2. **Graph**:
-   - Include a plot of percentage error versus `N`.
+#### Step 2: Many Simulations
 
-**Question: How does the accuracy of the approximation improves as `N` increases? Discuss why this happens and how the percentage error changes with larger `N`.**
-   
-## Part 2: Simulating a Retirement Scenario
+1. Ask the user for `k`, the number of simulations. Put a loop around your double loop, and set the variables from step 1 again at the start of each trial so every trial starts fresh.
+2. Make an empty list `portfolio_history`. In each trial, make an empty list `daily_balances` and append the balance after each day. If the money goes negative, stop adding and go to the next trial. After each trial, append `daily_balances` to `portfolio_history`.
+3. Count the trials that end with positive money and the trials that run out.
+4. Print the number of successful trials and the percentage: <span>\\(\text{Percentage Positive} = \frac{\text{Positive Outcomes}}{k} \times 100\\)</span>.
 
-In this experiment, you will simulate the effect of daily market fluctuations on an individual’s finances over a number of years. This simulation will incorporate random market gains and losses, annual spending, and the possibility of running out of money. You will then expand this simulation to analyze the probability of financial success over many iterations, express the results as a percentage, and visualize the portfolio balance for all trials.
+Run `k = 100,000` trials with the same conditions as Step 1, and record the number and percentage of successes.
 
----
+### Part 3: Plot the Results
 
-### Step 1: Single Simulation
+Use this function to plot every trial, and pass it `portfolio_history` after your trials finish:
 
-1. **Initialize Starting Conditions**:
-   - Create and initialize the following variables:
-     - Starting amount of money (`M`).
-     - Number of years to simulate (`N`).
-     - Annual spending amount (`S`).
-     - Maximum daily percentage market gain (`P_up`), i.e. `0.01` for one percent.
-     - Maximum daily percentage market loss (`P_down`), i.e. `0.01` for one percent.
+```python
+import matplotlib.pyplot as plt
 
-2. **Simulate Over Years**:
-   - Simulate `N` years, with each year containing 365 days.
-   - At the beginning of each year:
-     - Subtract `S` (annual spending) from the total amount of money.
-     - If the amount becomes negative, print that the individual has run out of money and exit both loops.
+def plot_portfolio_balances(portfolio_history):
+    """
+    Plots portfolio balances for all trials.
 
-3. **Simulate Daily Market Fluctuations**:
-   - For each day of the year:
-     - Generate a random percentage between `-P_down` and `P_up`.
-     - Apply this percentage change to the current amount of money.
-     - If the total amount of money becomes negative on any day, print that the individual has run out of money and exit both loops.
+    Parameters:
+    - portfolio_history: List of lists, where each sublist contains daily balances for a single trial.
+    """
+    for trial in portfolio_history:
+        plt.plot(trial, alpha=0.5, linewidth=0.8)  # Plot each trial's daily balances
+    plt.xlabel('Day')
+    plt.ylabel('Portfolio Balance')
+    plt.title('Portfolio Balances Across All Trials')
+    plt.grid(True)
+    plt.show()
+```
 
-4. **Output Results**:
-   - At the end of each year, print the total amount of money remaining.
-   - If the simulation ends early due to running out of money, print the day and year when it occurred.
-   - If the simulation completes all `N` years, print the final total amount of money.
-
-### Step 2: Multiple Simulations
-
-1. **Extend the Program**:
-   - Modify your program to simulate this process `k` times, where `k` is another variable provided by the user.  Put a loop around your double loop code, and be sure to re-initialize your variables above in this outer loop, so that you start fresh for each trial.
-
-2. **Track Outcomes**:
-   - Track the portfolio balances for each trial using an array of arrays:
-     - Create an empty list called `portfolio_history`.
-     - During each trial, create an empty list `daily_balances` to store the portfolio balance for each day.
-     - Append `daily_balances` to `portfolio_history` after each trial.
-
-3. **Count Outcomes**:
-   - Track how many simulations result in a positive amount of money at the end of `N` years.
-   - Track how many simulations result in the individual running out of money.
-   - Calculate and print the percentage of successful trials: <span>\\(\text{Percentage Positive} = \frac{\text{Positive Outcomes}}{k} \times 100\\)</span>.
-
-4. **Output Statistics**:
-   - Print the number of successful trials (positive outcomes).
-   - Print the percentage of successful trials.
-
----
-
-### Part 3: Visualizing Results
-
-1. **Plot Portfolio Balances**:
-   - Use the provided function below to plot the portfolio balance for all trials:
-     ```python
-     import matplotlib.pyplot as plt
-
-     def plot_portfolio_balances(portfolio_history):
-         """
-         Plots portfolio balances for all trials.
-
-         Parameters:
-         - portfolio_history: List of lists, where each sublist contains daily balances for a single trial.
-         """
-         for trial in portfolio_history:
-             plt.plot(trial, alpha=0.5, linewidth=0.8)  # Plot each trial's daily balances
-         plt.xlabel('Day')
-         plt.ylabel('Portfolio Balance')
-         plt.title('Portfolio Balances Across All Trials')
-         plt.grid(True)
-         plt.show()
-     ```
-   - After building your `portfolio_history` list, pass it as an argument to this function to create the plot.
-
-To install `matplotlib`, you can execute:
+Install `matplotlib` like this:
 
 ```
 python3 -m venv .venv
@@ -297,60 +231,38 @@ source .venv/bin/activate
 .venv/bin/python3 -m pip install matplotlib
 ```
 
-On some computers, the last command will be:
+On some computers, the last command is:
 
 ```
 .venv/Scripts/python -m pip install matplotlib
 ```
 
-### Example Steps for Tracking Portfolio History
-
-1. **Inside the Loop for Each Trial**:
-   - Initialize `daily_balances = []`.
-   - For each day, calculate the new portfolio balance and append it to `daily_balances` using `daily_balances.append(balance)`.
-   - If the portfolio goes negative, stop adding to `daily_balances`, or stop looping the daily and yearly trials (i.e., move on to the next trial iteration).
-
-2. **At the End of Each Trial**:
-   - Append `daily_balances` to `portfolio_history` using `portfolio_history.append(daily_balances)`.
-
-3. **After All Trials**:
-   - Pass `portfolio_history` to the `plot_portfolio_balances` function to visualize the results.
-
----
-
-## Submission Requirements
-
-### Step 1: Single Simulation
-- Record the results of the simulation for `M = 100,000`, `N = 30`, `S = 10,000`, `P_up = 0.5%`, `P_down = 0.5%`.
-
-### Step 2: Multiple Simulations
-- Run `k = 100,000` simulations with the same conditions.
-- Print the total number of successful trials and express it as a percentage of the total trials.
-
-### Step 3: Visualization
-- Submit the portfolio balance plot for all trials.
-- Include a brief paragraph discussing the patterns you observe in the plot and how frequently portfolios dip into negative territory.
+Save the plot. Then write a short paragraph about the patterns you see and how often portfolios go negative.
 
 ## What to Turn In
 
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: the Python programs for Parts 1, 2 and 3, the saved plots, and `README.md` with your results table.
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- This is an individual assignment: you submit your own repository.
+- Push your work to the GitHub Classroom repository for this assignment. There is no ZIP file. If Canvas posts a link, you may also paste your repository URL there.
+- Files: the Python programs for Parts 1, 2 and 3, the saved plots (percentage error from Part 1, and portfolio balances from Part 3), and `README.md` with your results table.
+- Names: use the names this page gives (such as `portfolio_history`). Where it gives none, name files clearly and keep one convention throughout.
+- Leave out build output, `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys. A `.gitignore` file keeps them out.
+- This is an individual assignment.
 
-When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (your Python files, your plots, and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+Your README holds:
 
-## Before You Submit: Self-Check
+- the Part 1 results table and the percentage-error plot
+- your answers to the bolded questions
+- the Part 2 results from Steps 1 and 2
+- the portfolio plot and your paragraph about it
+- how to run each program, and what each function does and needs
 
-Before you submit, walk through this checklist - if you can check every box, you're in great shape!
+## Self-Check
 
-- [ ] Each program runs from top to bottom without errors when I run it fresh (after installing `matplotlib`).
-- [ ] My pi estimator asks the user for `N`, and I recorded results for N = 100, 1,000, 10,000, 100,000, and 1,000,000 in my output table (approximation, absolute error, and percentage error).
-- [ ] My single retirement simulation subtracts spending each year, applies a random daily change, and correctly reports the day and year if the money runs out.
-- [ ] My multi-trial version re-initializes the balance variables at the start of each trial and prints the number and percentage of successful trials.
-- [ ] My `portfolio_history` plot displays, and my README includes it plus the percentage-error plot for Part 1.
-- [ ] I ran my code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)).
-- [ ] Every function has a comment or docstring explaining its purpose, inputs, and output.
-- [ ] My `README.md` answers every bolded question and includes the discussion paragraph about the portfolio plot patterns.
-- [ ] I committed AND pushed my work to GitHub, and I can see my final version on github.com in my browser.
+- [ ] Each program runs from top to bottom on a fresh run, after installing `matplotlib`.
+- [ ] My pi estimator asks for `N`, and my table covers N = 100, 1,000, 10,000, 100,000 and 1,000,000 with the estimate, absolute error and percentage error.
+- [ ] My single simulation subtracts spending each year, applies a random daily change, and reports the day and year if the money runs out.
+- [ ] My many-trial version resets the variables each trial, and prints the number and percentage of successes.
+- [ ] The portfolio plot displays, and my README includes it and the percentage-error plot.
+- [ ] I ran pylint and fixed the warnings.
+- [ ] Every function has a comment or docstring with purpose, inputs and output.
+- [ ] My `README.md` answers every bolded question and includes the plot paragraph.
+- [ ] I committed AND pushed, and I can see my final version on github.com.
