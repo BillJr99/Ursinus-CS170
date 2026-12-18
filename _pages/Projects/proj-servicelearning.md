@@ -7,6 +7,7 @@ title: "CS170: Programming for the World Around Us - Service Learning Project"
 info:
   coursenum: CS170
   points: 100
+  purpose: "To apply computing to the benefit of others through a project you choose, in a proposal, first draft and final draft."
   goals:
     - To explore the breadth of applications of computing in an area of interest
     - To apply computing to the benefit of others through service learning
@@ -119,52 +120,65 @@ tags:
   
 ---
 
-In this project, you will propose a topic of your choosing and a group of at least 1 and up to 2 total members.  The project must be approved by the instructor before it may commence, but the topic is entirely up to you.  
+## What to Do
 
-This open-ended project aims to give you space to explore computing and its applications in a context that you're passionate about.  The full capability of computing to benefit others is realized when it is applied to domains of human need.  A theme of this project is to expand your view of computing and its capabilities in service to others.  There are perhaps endless ways of doing this.  Here are some examples:
+You (alone or with one partner) will choose a project, get it approved, and use computing to benefit others. The topic is up to you. This project asks you to look beyond what you have programmed so far. Computing helps most when it serves human needs. Here are some ideas:
 
-- Designing a lesson plan for K-12 students to get exposed to computing in an area related to your major (or other interest!)
-- Interviewing a technical professional related to your own major or area of interest about the role of computing in their life
-- Producing a podcast episode about the role of computing in society (for instance, about how humans can be better engaged by technical professionals to facilitate more accessible technologies)
-- A research report on computing privacy considerations
+- Design a lesson plan that introduces K-12 students to computing in an area related to your major or another interest.
+- Interview a technical professional in your major or area of interest about the role of computing in their life.
+- Produce a podcast episode about computing in society, for instance about how technical professionals can engage people to make technology more accessible.
+- Write a research report on computing privacy considerations.
+
+The project has three stages that share one rubric:
+
+1. **Proposal (20 points).** Get your idea approved.
+2. **First draft (30 points).** Write down your ideas and show progress.
+3. **Final draft (50 points).** Revise into your final report and share the project publicly.
+
+### Group Formation and Proposal (20 Points)
+
+1. Write one text document with the names of everyone in the group (1 or 2), a summary of the project and a breakdown of each student's responsibilities.
+2. **Each student** emails this identical document to me for approval.
+3. I reply by email to the **entire** group to say the project is approved and who is on the team. If I add or remove members, I will tell the entire group. This reply is the whole group's agreement to the responsibilities.
+
+If you do not submit the proposal by the deadline, even if another group's proposal names you, I will assign you to a group and tell you by email, and you will not receive credit for the proposal.
+
+If a teammate does not do their part of the proposal, one or more members should email that student the specific tasks they agreed to, with a deadline to reply to the group (copy me). If the student does not respond within 2 days, the group emails me. I will investigate, and I may move members to other groups or remove the student from the group, and I will notify them by email.
+
+### First Draft (30 Points)
+
+Your first draft should not be your last. Ideas change as you learn and as others give feedback. Write down your ideas and concentrate on your message, not the structure. Ask yourself: how do I want readers to change after reading this? What contribution do I hope to make? It is fine if the answers are not clear yet or the organization is rough. These are the raw materials for a more cohesive report later.
+
+### Final Draft (50 Points)
+
+I **highly recommend** that you review your first draft with a [Writing Fellow from the Writing and Speaking Center](https://www.ursinus.edu/offices/center-for-writing-and-speaking/). Use that feedback, mine, and possibly your classmates' to revise your report into a final draft.
 
 ### Sharing Your Work on GitHub
 
-GitHub is a natural home for many of these deliverables: a repository can host your written materials, lesson plans, code, and media, and it satisfies the public dissemination expectation of the grading contract.  If you'd like to share your project this way, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through creating a repository, committing your work with meaningful messages, and pushing it so it is visible on github.com.  Commit early and often as you work - your drafts will benefit from the history, too.
-
-## Group Formation and Proposal (20 Points)
-
-To form a group, students should draft a text document including the names of all students in the group, a summary of the proposed project, and a breakdown of each student's responsibilities on the team.  **Each student** should send this identical document to me for approval via e-mail.  I will respond via e-mail to the **entire** group notifying them that the project has been approved, and which members are on the team.  If I add or remove members from the team, I will notify the entire group via e-mail.  This shall constitute agreement of the project responsibilities by all members of the team.
-
-Students who do not submit the proposal document described above (even if they are named in another group's proposal) by the proposal deadline will be assigned to a group and notified via e-mail.  Students will not receive credit for the proposal in this situation.
-
-Should a member of the team fail to participate to the standards set in the proposal document described above, one or more members of the group shall notify that student via e-mail of specific tasks from the proposal document that have been agreed to, along with a deadline to communicate with the group (copy me on the e-mail message).  If the student does not respond within 2 days of that message, the group should notify me via e-mail, and I will investigate and, if appropriate, I may re-organize the team by moving one or more members to other groups (whom I will notify via e-mail), or by removing the student from the group (whom I will notify via e-mail).  
-
-## First Draft (30 Points)
-
-It is best if one's first draft is not also the final draft, especially as your ideas evolve with your own understanding and from feedback from others.  The first draft is an opportunity to write your ideas: concentrate on your message, rather than the structure of your narrative.  How do you want your readers to change after having read your work?  What contribution are you hoping to make?  Don't worry if it's not entirely clear in this draft, or if the organization isn't perfect.  At this stage, you are developing your raw materials - the clay from which you'll mold a cohesive thesis later.
-
-## Final Draft (50 Points)
-
-It is **highly recommended** that you review your first draft with a [Writing Fellow from the Writing and Speaking Center](https://www.ursinus.edu/offices/center-for-writing-and-speaking/).  Based on this feedback and the feedback from your instructor (and possibly from classmates), revise your report into a final draft.  
+GitHub can host your writing, lesson plans, code and media, and it satisfies the public dissemination expectation in the grading contract. The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules show how to create a repository, commit with meaningful messages and push so it shows on github.com. Commit often: your drafts benefit from the history.
 
 ## What to Turn In
 
-- This project has three stages that share one grading rubric: the proposal (20 points), the first draft (30 points) and the final draft (50 points). Submit each stage as its own submission. Name files clearly so the stage is evident, and use the same convention throughout.
-- Proposal: one document with the names of all members (1 or 2), a summary of the project, and each member's responsibilities. Each member emails this identical document to the instructor by the proposal deadline, and submits it in Canvas as a written submission.
-- First draft: your written draft, showing real progress toward your conclusion, submitted in Canvas as one submission.
-- Final draft: your complete report, plus the link to where you shared the project on a public forum (a website, GitHub repository, article, paper submission, podcast or similar), submitted in Canvas as one submission. Make sure every attachment and link opens.
-- Format: a PDF or Word document for written work. If you use GitHub, add a `.gitignore` file and leave out build output, `__pycache__` folders, `.venv` folders, editor or operating-system files, old copies, and passwords or keys.
-- Teams: show in the report what each member contributed. One member may submit for the group only if the report names every member; otherwise each member submits.
+Submit each stage on its own. Name files clearly so the stage is evident, and use one convention throughout.
 
-## Before You Submit: Self-Check
+- Proposal: the document above, emailed by each member by the proposal deadline and submitted in Canvas as a written submission.
+- First draft: your written draft, showing real progress toward your conclusion, as one Canvas submission.
+- Final draft: your complete report, plus the link to where you shared the project publicly (a website, GitHub repository, article, paper submission, podcast or similar), as one Canvas submission. Check that every attachment and link opens.
+- Format: a PDF or Word document for written work. If you use GitHub, add a `.gitignore` file and leave out build output, `__pycache__` and `.venv` folders, editor or system files, old copies, and passwords or keys.
+- Teams: the report shows what each member contributed. One member may submit for the group only if the report names every member. Otherwise each member submits.
 
-Before you submit your final draft, walk through this checklist - if you can check every box, you're in great shape!
+## How It Is Graded
 
-- [ ] Our proposal document was emailed by each member by the proposal deadline and approved by the professor, and our submitted project substantially matches it.
-- [ ] Our first draft was submitted by its deadline and described real progress toward the project's conclusion.
-- [ ] The final report substantially discusses the project's goals, rationale, development approach, and final results.
+The rubric below lists every item. Match the Proficient column in every row to earn full credit.
+
+## Self-Check
+
+Before you submit your final draft, check that:
+
+- [ ] Each member emailed the proposal by its deadline, the professor approved it, and our project substantially matches it.
+- [ ] Our first draft was submitted by its deadline and showed real progress toward the conclusion.
+- [ ] The final report substantially discusses the project's goals, rationale, development approach and final results.
 - [ ] The report includes a deliverable, explained clearly enough that someone else could use or extend it.
-- [ ] The project is disseminated on a public forum (a website, GitHub repository, article, paper submission, podcast, or similar), and the report links to it.
-- [ ] Each group member made meaningful contributions, and the report reflects them.
-- [ ] (Recommended) We reviewed a draft with a Writing Fellow from the Writing and Speaking Center.
+- [ ] The project is shared on a public forum, and the report links to it.
+- [ ] Each member made meaningful contributions, and the report reflects them.
+- [ ] (Recommended) We reviewed a draft with a Writing Fellow.
