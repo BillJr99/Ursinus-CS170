@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Debugging"
 
 info:
   coursenum: CS170
+  purpose: "Every programmer writes bugs. In this lab you learn to find them by pausing a program and watching its variables change, instead of guessing."
   points: 100
   goals:
     - To debug a Python program and to fix errors
@@ -108,77 +109,99 @@ tags:
 
 ## What to Do
 
-### Part 1: Using the Debugger
-Enter the following program into a new project:
+A bug is a mistake in a program. Debugging is finding it. Today we find two bugs by pausing a program and watching its variables change, instead of guessing.
 
-```python
-totalcredits = 0
-gradepoints = 0
+### Part 1: Use the Debugger
 
-done = False
-while not done:
-    credits = input("Enter the number of credits (4 or 3, etc., or -1 when done):")
-    credits = float(credits)
-    grade = input("Enter the grade you received, where an A is worth 4, B+ is worth 3.67, B- is worth 3.33, B is worth 3, and so on, or -1 when done:")
-    grade = float(grade)
+1. Enter this program into a new project:
 
-    if credits > -1 and grade > -1:
-        totalcredits += credits
-        gradepoints += grade * credits
+   ```python
+   totalcredits = 0
+   gradepoints = 0
 
-    # no more grades
-    if credits == -1 or grade == -1:
-        done = True
+   done = False
+   while not done:
+       credits = input("Enter the number of credits (4 or 3, etc., or -1 when done):")
+       credits = float(credits)
+       grade = input("Enter the grade you received, where an A is worth 4, B+ is worth 3.67, B- is worth 3.33, B is worth 3, and so on, or -1 when done:")
+       grade = float(grade)
 
-gpa = totalcredits / gradepoints
+       if credits > -1 and grade > -1:
+           totalcredits += credits
+           gradepoints += grade * credits
 
-print("Your GPA is {0:.2f}".format(gpa))
-```
+       # no more grades
+       if credits == -1 or grade == -1:
+           done = True
 
-This program contains an error.  Run it and enter some grades (for example, a 4 credit A and a 4 credit B should result in a GPA of 3.5).  Notice that this is not the answer!
+   gpa = totalcredits / gradepoints
 
-In the code margin, click to the left of line 19 to set a breakpoint there.  On the left side, click `Run and Debug` or press Control-Shift-G to bring up the debugger.  Click `Run and Debug` to begin.  Enter your inputs and notice that the program pauses at your breakpont.  
+   print("Your GPA is {0:.2f}".format(gpa))
+   ```
 
-On the left, you'll see a tab pane called `Watch`.  Right-click in this space and click `Add Expression`.  Type in the name of your variable `totalcredits` that you wish to observe, and you should see its current value.  Do the same for the `gradepoints` variable.  How would you use these two variables to compute your GPA of 3.5?  How does this differ from the code on line 19?  Go ahead and fix the program, and re-run it to verify that it works!
+2. Run it. Enter a 4 credit A (`4`, `4`) and a 4 credit B (`4`, `3`), then `-1` for both to finish. The GPA should be 3.5. It is not, so there is a bug.
+3. Set a breakpoint: in the code margin, click to the left of line 19.
+4. Open the debugger. Click `Run and Debug` on the left (or press Control-Shift-G), then click `Run and Debug` again to begin.
+5. Enter the same inputs. The program pauses at your breakpoint.
+6. Find the `Watch` tab on the left. Right-click in it, choose `Add Expression`, and type `totalcredits`. Do the same for `gradepoints`. You now see each value as the program runs.
+7. Compare. **How would you use `totalcredits` and `gradepoints` to compute a GPA of 3.5? How does that differ from the code on line 19?** Answer both in your README.
+8. Fix the program, run it again and check that it prints 3.5. Mark the line you changed with a comment.
 
-### Part 2: Stepping through a Program
-Now, enter this program:
+### Part 2: Step Through a Program
 
-```python
-temperature = input("Enter the temperature in degrees Farenheit:")
-temperature = float(temperature)
+1. In a new file, enter this program. It has two bugs:
 
-if temperature >= 72:
-    print("Turn on the heat!")
+   ```python
+   temperature = input("Enter the temperature in degrees Farenheit:")
+   temperature = float(temperature)
 
-if temperature <= 72:
-    print("Turn on the air conditioning!")
-```
+   if temperature >= 72:
+       print("Turn on the heat!")
 
-There are two bugs in this program.  Set the breakpoint at Line 4 and start the debugger to break there.  Add a watch for the `temperature` variable.  Enter a temperature like 75.  What should happen?
+   if temperature <= 72:
+       print("Turn on the air conditioning!")
+   ```
 
-At the top you'll see a toolbar of 6 icon buttons.  The second one is labeled `step over` and is shaped like an arrow jumping over a dot.  Click on this to execute the next line of the program.  The temperature is above 72, so we enter the body of the `if` statement.  What happens next is incorrect!  Fix this bug in the program so that the output is correct.
-
-Now, re-run the program and enter 72 as the temperature.  We don't need the heat or the air conditioner at this temperature, but use the step buttons to see that both print statements execute.  Fix this bug as well.
+2. Set a breakpoint at line 4, start the debugger, and add a watch for `temperature`.
+3. Enter a temperature like 75. Before you go on, predict: what should the program print?
+4. Find the toolbar of six icon buttons at the top. The second is `step over`, an arrow jumping over a dot. Click it to run the next line.
+5. The temperature is above 72, so we enter the body of the first `if`. What happens next is incorrect! Fix this bug so the output is correct at 75. In your README, say what you saw at each step.
+6. Run the program again and enter 72. We need neither the heat nor the air conditioner at 72, but step through and watch both print statements run. Fix this bug too, so that neither message prints at exactly 72.
 
 ### Bug Hunt
 
-On the class activities discussion board, post at least two bugs that you've found in your own code.  Let us know whether it was a syntax error (a typo that prevented your program from running) or a logic error (a program that ran but did something you didn't expect).  Let us know the error message you received, what the problem was, and how you fixed it.  Each student that is the first to discover and report a unique bug will receive 3 points of extra credit on this lab, and up to 15 extra points total!
+On the class activities discussion board, post at least two bugs you found in your own code. For each, say:
 
-## Trivia
+- whether it was a syntax error (a typo that stopped the program from running) or a logic error (it ran but did something unexpected)
+- the error message you got
+- what the problem was
+- how you fixed it
 
-The first computer "bug" is attributed to Grace Hopper, when an actual bug was found in the circuitry of a system, causing the program being executed to fail!  Here's a picture from their engineering journal.
+The first student to report a unique bug earns 3 points of extra credit on this lab, up to 15 extra points in total.
+
+### Did You Know?
+
+The first computer "bug" is attributed to Grace Hopper, when an actual bug was found in the circuitry of a system, causing the program being executed to fail. Here is a picture from their engineering journal.
 
 <a title="Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988., Public domain, via Wikimedia Commons" href="https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1945.jpg"><img width="512" alt="First Computer Bug, 1945" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/First_Computer_Bug%2C_1945.jpg"></a>
 
-Did you know that the most copied StackOverflow code snippet (as of 2018) [contained a bug that was only fixed 9 years later](https://www.zdnet.com/article/the-most-copied-stackoverflow-java-code-snippet-contains-a-bug/)?
+The most copied StackOverflow code snippet (as of 2018) [contained a bug that was only fixed 9 years later](https://www.zdnet.com/article/the-most-copied-stackoverflow-java-code-snippet-contains-a-bug/).
 
 ## What to Turn In
 
-- Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file; a ZIP of the wrong folder, several ZIPs or loose files costs points.
-- Files in the ZIP: the fixed GPA program (for example `gpa.py`), the fixed temperature program (for example `temperature.py`), and the README.
-- Naming: use the file names this page gives. Where the page gives none, name files clearly and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
-- Do not include `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old or duplicate copies of your files, or passwords and keys.
-- This is an individual lab (you may talk with your buddy, but your submission must be your own).
+1. Submit one ZIP file in the Canvas assignment for this lab, exactly once. Export your project folder to a ZIP file. A ZIP of the wrong folder, several ZIPs or loose files costs points.
+2. Put these files in the ZIP: the fixed GPA program (for example `gpa.py`), the fixed temperature program (for example `temperature.py`) and the README.
+3. Choose clear file names and use the same convention throughout. The ZIP takes the name of your project folder, so name the folder clearly too.
+4. Leave out `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), earlier ZIP exports, old copies of your files, and passwords or keys.
+5. Write the README before you export. Answer the bolded question, say in a few paragraphs what you did and what you saw in the debugger, and say how to run each program, including what it asks the user to type.
 
-When you're done, write a README for your project, and save all your files, before exporting your project to ZIP.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
+This is an individual lab. You may talk with your buddy, but your submission must be your own.
+
+## Self-Check
+
+- [ ] The GPA program prints 3.5 for a 4 credit A and a 4 credit B, and a comment marks the line I changed.
+- [ ] The temperature program prints the right message at 75, and prints neither message at exactly 72.
+- [ ] My README says where I set the breakpoint, what the `Watch` panel showed, and answers the bolded question.
+- [ ] I posted at least two bugs on the discussion board, each with its error message and fix.
+- [ ] Every file has a comment or docstring, and the code is indented with four spaces.
+- [ ] My ZIP opens, holds only the files above, and I submitted it once.
