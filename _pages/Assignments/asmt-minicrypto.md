@@ -6,6 +6,7 @@ title: "CS170: Programming for the World Around Us - Mini RSA Cryptography"
 
 info:
   coursenum: CS170
+  purpose: "Every time you shop online, send a private message or log into a website, cryptography like RSA keeps your information safe from eavesdroppers. Here you build a miniature RSA in Python: you make your own keys, swap secret messages with classmates, and see why small keys can be cracked and why real keys are hundreds of digits long."
   points: 100
   goals:
     - To implement mathematical theory in the Python programming language
@@ -133,7 +134,7 @@ info:
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'The key values use the names `A`, `B`, `C`, `D`, `E`, `M` from the page, and any other names follow a convention you choose and apply consistently (including the program file names); commit messages describe each change'
     - weight: 10
-      description: Use of first-draft feedback
+      description: Revision from the first draft
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
       beginning: The feedback is mentioned, but the revision changes little.
       progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
@@ -145,139 +146,131 @@ tags:
   
 ---
 
-## Purpose
-
-Every time you shop online, send a private message, or log into a website, cryptography like the RSA algorithm you'll build here keeps your information safe from eavesdroppers.  In this assignment, you will implement a miniature version of that real-world system in Python: you'll generate your own public and private keys, exchange secret messages with your classmates, and even see for yourself why small keys can be cracked - and why real keys are hundreds of digits long.  Along the way, you'll practice translating mathematical formulas into code and iterating over the characters of a text message.
-
 This assignment is adapted from Prof. Mongan's assignments in communications and introductory cryptography \[[^1], [^2], [^3]\], and from the CS Unplugged Public Key Encryption lesson module \[[^4]\].
+
+## What to Do
+
+You will write four small programs: one makes keys, one encrypts, one decrypts and one cracks a key. You might put each in its own file, all in the same GitHub repository. It is up to you.
+
+### Part 0: Set Up GitHub
+
+1. Accept the assignment with the GitHub Classroom link and clone your repository.
+2. Commit early and often with a message that says what changed, and push before the deadline. Your latest pushed commit is what we grade.
+3. New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+4. We also run pylint on your code. The [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
+
+### Part 1: Make a Key Pair
+
+Our idea: share a public key with everyone, and keep a private key that only you know. Anyone can lock a message with your public key, but only your private key can unlock it.
+
+We start with two prime numbers. A number N is prime if no number from 2 to N-1 divides evenly into it. In math, <span>\\((N (mod \; k)) \ne 0\\)</span> for all <span>\\(k \in [2, N-1]\\)</span>. In words: dividing any of those numbers into N always leaves a remainder.
+
+Why does size matter? It is easy to see that 21 has two prime factors (7 and 3). It is much harder to factor a large number, because you basically have to try every possibility. In practice, primes are hundreds of digits long, and people are still searching for larger ones to keep keys secret. For our program, primes between about 17 and 997 are enough.
+
+We also need the key to cover every character on a standard western keyboard. The [ASCII Table](https://www.rapidtables.com/code/text/ascii-table.html) has 128 entries (numbered 0 through 127). Extensions of ASCII support more characters, so real keys need to be much larger, but large primes give us that anyway.
+
+Write a program that builds your keys, step by step. The primes are not the keys. We use them to make a public and a private value that undo each other.
+
+1. Pick two primes A and B from [this list](https://en.wikipedia.org/wiki/List_of_prime_numbers). Make each at least 2 digits and no more than 3. Ask the user to type them in, and store them in variables called `A` and `B`.
+2. Compute <span>\\(C = AB\\)</span>. C must be larger than 127 so every ASCII character fits. If you want extended ASCII characters, C must be larger than 255.
+3. Compute <span>\\(M = \phi(C)\\)</span>. The symbol <span>\\(\phi\\)</span> is [Euler's Totient Function](https://en.wikipedia.org/wiki/Euler%27s_totient_function). It has properties that make the public and private keys inverses of each other. Since C is a product of two primes, you can compute it quickly as `(A-1)*(B-1)`.
+4. Check your work. You can also get the totient by calling `totient(C)` after `from sympy.ntheory.factor_ import totient`, or by writing your own function with a loop (this one needs `import math`):
+
+   ```python
+   def totient(n):
+     answer = 1
+
+     for i in range(2, n):
+       if math.gcd(n, i) == 1:
+         answer = answer + 1
+
+     return answer
+   ```
+
+   Print both `totient(C)` and `(A-1)*(B-1)`. Predict: will they match?
+5. Compute E, a value co-prime to M. Paste this `coprime` function into your program and call it:
+
+   ```python
+   def coprime(M):
+     result = 2 * M + 1001 # int(random.uniform(M, 2*M))
+
+     while math.gcd(M, result) != 1:
+       result = result + 1
+
+     return result
+   ```
+
+6. Compute D, the modular inverse of E modulo M. Its formula uses the totient again: <span>\\(E^{\phi(M)-1} (mod M)\\)</span>. The `**` operator raises to a power, and `%` computes the remainder.
+7. Print `E`, `D` and `C`. You do not need the other variables any more.
+
+`E` and `C` are your public key. Post them on the discussion board for everyone. `D` and `C` are your private key. Keep `D` a secret!
+
+### Part 2: Encrypt a Message
+
+1. In a new file, ask the user for your classmate's public key (`E` and `C`). You can swap keys on the discussion board.
+2. Ask for one character. Convert it to its ASCII number with `ord(x)`, where `x` is the character.
+3. Encrypt it with this formula, using your classmate's `E` and `C`:
+
+   <span>\\(x^{E} (mod C)\\)</span>
+
+4. Print the result. Run the program once per character of your message.
+5. Post the encrypted numbers on the board for your classmate. No one can decrypt them without `D`, which only your classmate knows.
+
+### Part 3: Decrypt a Message
+
+1. In another new file, ask for your own private key (`D` and `C`) and for one number you received. Use `int()` to convert what the user types.
+2. Decrypt it with this formula, using your own `D` and `C`:
+
+   <span>\\(x^{D} (mod C)\\)</span>
+
+3. Convert the result back to a letter with `chr()`, and print it. It should be the message meant for you!
+4. Post what you decrypted on the board. When someone decrypts your message, tell them whether they got it right.
+
+Note: this `C` is your own, not the classmate's `C` from Part 2.
+
+**You always encrypt with the public key and decrypt with the private key, but the formulas are symmetrical and undo each other. What do you think would happen if you encrypted something with your own private key? Who could decrypt it? Why might you ever want to do this? (Hint: what do you know if you can decrypt something that was encrypted with a particular person's public key?)** Answer this in your README.
+
+### Part 4: Crack a Key
+
+Small keys can be cracked. Given someone's public key, you can recover their private key. Real keys are large enough that this is computationally infeasible.
+
+1. In a new file, ask for a public key (`E` and `C`).
+2. Recall the private key formula: <span>\\(E^{\phi(M)-1} (mod M)\\)</span>. You know `E`, but not `M`. What is the formula for `M`? (Hint: it uses `C`.)
+3. Using Part 1 as a guide, compute `M`, then compute `D`. The larger the key, the longer this takes, but the code and the math are the same.
+4. Print `D`. Post your buddies' private keys on the discussion board too, and confirm with each other whether you got them right.
+
+Did your `D` match theirs? **Why is this hard to do with real public keys on the internet?** Answer this in your README.
+
+## What to Turn In
+
+1. Push your work to the repository GitHub Classroom created for you. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link, you may also paste your repository URL there to confirm.
+2. Put these files in the repository: every Python program for key generation, encryption, decryption and cracking (for example `keygen.py`, `encrypt.py`, `decrypt.py`, `crack.py`) and `README.md`.
+3. Choose clear names and use the same convention throughout.
+4. Leave out build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old copies of your files, and passwords or keys. A `.gitignore` file keeps these out.
+5. Write the `README.md`. Answer both bolded questions, say in a few paragraphs what you did and how, and say how to run each program, including what it asks the user to type. Describe each function you wrote (such as `totient` and `coprime`): what would you have wished to know if another student had given it to you?
+6. Submit a first draft by its due date too, by pushing what you have. You will get feedback to use in your final draft.
+
+This is an individual assignment.
+
+## Self-Check
+
+- [ ] Each program runs from top to bottom without errors on a fresh run.
+- [ ] My key program reads two primes, prints `E`, `D` and `C`, and checks that the totient of `C` equals `(A-1)*(B-1)`.
+- [ ] My encryption program turns a typed character into a number with `ord()` and prints its encrypted value using my classmate's public key.
+- [ ] My decryption program applies my private key and prints the original character with `chr()`. A character I encrypt decrypts back to itself.
+- [ ] My cracking program recovers a private key `D` from a public key `E` and `C`.
+- [ ] I ran pylint and addressed the warnings.
+- [ ] Every function has a comment or docstring giving its purpose, inputs and output.
+- [ ] My `README.md` answers both bolded questions and explains how to run each program.
+- [ ] I committed and pushed my work, and I can see my final version on github.com.
+
+## A Note About Export Controls
+
+Some governments, including the United States, have [export controls on cryptographic technologies](https://en.wikipedia.org/wiki/Export_of_cryptography_from_the_United_States).
+
+## References
 
 [^1]: William M. Mongan. 2012. An integrated introduction to network protocols and cryptography to high school students (abstract only). In Proceedings of the 43rd ACM technical symposium on Computer Science Education (SIGCSE ’12). Association for Computing Machinery, New York, NY, USA, 664. DOI:[https://doi.org/10.1145/2157136.2157364](https://doi.org/10.1145/2157136.2157364)
 [^2]: William M. Mongan. 2011. Networking Applications, Protocols, and Cryptography with Java. Google CS4HS Workshop at the University of Pennsylvania, Philadelphia, PA.
 [^3]: William M. Mongan. 2012. Networking Applications, Protocols, and Cryptography with Java. Tapia Workshop at the University of Pennsylvania, Philadelphia, PA.
 [^4]: Bell, Witten, and Fellows. 1998. Computer Science Unplugged - Public Key Encryption. Available at [https://classic.csunplugged.org/public-key-encryption/](https://classic.csunplugged.org/public-key-encryption/)
-
-## Getting Started with GitHub
-
-Accept the assignment invitation using the GitHub Classroom link, and clone your repository to your computer to get started.  As you work, commit your changes early and often with meaningful messages, and push them before the deadline: your latest pushed commit is what is graded.  If this is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it step-by-step.
-
-Your Code Quality score is informed by pylint: see the [Code Quality and Linting module](../Modules/Pylint/Module) for how to run it and read its output.
-
-## Step 1: Encrypting Characters Using A Public/Private Key that We Create
-
-### Identify Two Prime Numbers from which to Calculate our Public and Private Key
-Write a function to generate a public and private key pair and print these to the screen.  
-
-A number N is prime if no number from 2 to N-1 divides evenly into it.  In mathematical terms, we write: <span>\\((N (mod \; k)) \ne 0\\)</span> for all <span>\\(k \in [2, N-1]\\)</span>, but we just mean that no number has a remainder when divided into N (that is, the modulus is never 0), and thus N is prime.  We need two prime numbers to form our keys.
-
-The larger the prime numbers, the harder it is to break your key.  We'll explore this later, but the idea is that it is very easy to figure out that 21 has two prime factors (7 and 3), but much harder to factor larger numbers because you basically have to try every possibility.  In practice, prime numbers that are hundreds of digits long are not uncommon!  The community is actively searching for larger prime numbers to improve the secrecy of the key.   For our program, prime numbers between about 17 and 997 are sufficient.  We want to be able to encrypt every character in the standard western keyboard set, and the [ASCII Table](https://www.rapidtables.com/code/text/ascii-table.html) provides for 127 such characters.  Extensions to the ASCII table support additional characters and character sets, so really we should plan on much larger keys, but this is usually not a concern since we want to use large prime numbers to form our keys, anyway.  Go ahead and choose two prime values from [this list](https://en.wikipedia.org/wiki/List_of_prime_numbers).
-
-Once you generate those prime numbers (let's call them A and B), you can generate your public key (E, C) and private key (D, C).  Recall that the value C is shared between the public and private key, and that E and C are made available to others so that they can encrypt data to you.  Your private key (D, C) is needed to decrypt those values, so you must keep the value D a secret!
-
-### Generate a Public/Private Key Pair
-These prime numbers are not actually your keys, but rather, we will use these prime numbers to generate a public and private key value that are inverses of each other.
-
-To generate your public key:
-
-1. Choose two prime numbers A and B.  Make these prime numbers at least 2 digits in length, but no more than 3 digits.  In practice, the values are much larger, but this is a demonstration.  You've done this already!  Ask the user to input these values from the keyboard and assign them to variables called `A` and `B`.
-2. Compute <span>\\(C = AB\\)</span>.  Since the ASCII table contains 128 entries (numbered 0 through 127), C should be larger than 127, so that all these characters can be represented.  If you send messages with characters from the extended ASCII table, C should be greater than 255.
-3. Compute <span>\\(M = \phi(C)\\)</span> by computing `(A-1)*(B-1)`.  <span>\\(\phi\\)</span> is known as [Euler's Totient Function](https://en.wikipedia.org/wiki/Euler%27s_totient_function), a mathematical function with properties that enable us to ensure that the public and private key are inverses of one another.  When `C` is the product of two prime numbers (as ours is), you can simply calculate `(A-1)*(B-1)`, which is much faster than computing it manually as we would for other values.  
- 
-However, you can compute it by calling `totient(C)` from a Python program, assuming you have imported this library: `from sympy.ntheory.factor_ import totient`.  Additionally, you could write your own totient function using a loop:
-```python
-def totient(n):
-  answer = 1
-
-  for i in range(2, n):
-    if math.gcd(n, i) == 1:
-      answer = answer + 1
-
-  return answer
-```
-
-Verify that your totient of `C` is equal to `(A-1)*(B-1)` by printing both values to the screen!
-4. Compute E, a value co-prime to M.  The `coprime(X)` function can help you do this, and you can copy it into your program.
-5. Compute D, the modular inverse of <span>\\(E (mod \; M)\\)</span>.  The formula to compute the modular inverse uses the Euler's Totient function that we saw earlier, and is: <span>\\(E^{\phi(M)-1} (mod M)\\)</span>.  Recall that the `**` operator will raise to an exponent, and the `%` operator will compute the modulus.
-
-Here is a `coprime` function that you can paste into your program and use:
-```python
-def coprime(M):
-  result = 2 * M + 1001 # int(random.uniform(M, 2*M))
-
-  while math.gcd(M, result) != 1:
-    result = result + 1
-
-  return result
-```
-
-Print `E`, `D`, and `C` to the screen.  All the other variables are no longer needed!  
-
-`E` and `C` make up your public key.  You can share these values with the world.  `D` is your private key, and will be used to invert the values people encrypt to you back to their original message.  Share `E` and `C` on the discussion board for others to see!
-
-## Step 2: Communicating Secret Messages to a Classmate Using Only Their Public Key
-Now, create a new file, and write a program to input your classmate's public key.  You can exchange keys via the discussion board.  Ask the user to enter a character on the keyboard.  To convert this to its ASCII numeric value, you can create a variable whose value is `ord(x)`, where `x` is the character variable value you just obtained from the user.  Run your program and enter characters, one by one, to obtain their encrypted values.  
-
-The formula to encrypt a value is:
-
-<span>\\(x^{E} (mod C)\\)</span>
-
-Post those encrypted values on the board to your classmate so they can decrypt your message.  The idea is that no one can decrypt these values unless they know the value of `D`, which only your buddy knows!  
-
-## Step 3: Receiving and Decrypting a Message from Your Partner Using Your D and C Key Values
-
-Similarly, create another program, and this time, accept your own private key (D and C) as parameters.  Input a numeric value (that you received from a classmate).  You can use the `int()` function to convert the input to a numeric value, and then use `chr()` to convert it from its ASCII value to the corresponding letter.  
-
-The formula to decrypt is:
-
-<span>\\(x^{D} (mod C)\\)</span>
-
-Print that to the screen.  It should be the message intended for you!  Post the result to the message board, and when someone posts your message, let them know if they decrypted it correctly!
-
-**Notice that you always encrypt with the public key, and always decrypt with the private key.  But notice that the formulas are symmetrical, and invert one another!  What do you think would happen if you encrypt something with your own private key.  Who could decrypt it?  Why might you ever want to do this (hint - what information do you know if you are able to decrypt something that was encrypted with a particular person's public key)?**
-
-## Step 4: Cracking a Public Key to Calculate the Private Key
-Because we used small key values, it is actually possible to recover someone's private key from their public key.  It is important to choose a key that is so large that this is computationally infeasible!  In our example, the keys were small, and so it is rather easy to do.
-
-To compute the private key that goes with a public key, recall the formula:
-
-<span>\\(E^{\phi(M)-1} (mod M)\\)</span>
-
-You know `E`, but you don't know `M`.  What is the formula for `M`?  It is the Euler's Totient of `C`.  You do know the value of `C`, so using Part 1 as a guide, compute the Totient of `C`, call that value `M`, and use that to compute `D` using the formula above.  The larger the key, the longer this will take, but the code and the math are the same regardless.  
-
-Display on the screen, and then post, the private key of your buddies to the discussion board too - and confirm with one another if you got it right!
-
-## Summary
-
-As a summary, here is what to do.  You might want to write a separate program (file) for each of these steps, all committed to the same GitHub repository.  It's up to you!
-
-- Generate a key to share with the class.  Share your `E` and `C` public key with the class, but keep your `D` private key value a secret that you will use later!
-- Use someone else's public key (`E` and `C`) to encrypt a secret message to them, one character at a time.  Share your encrypted numeric values with that person.
-- When someone shares a message with you, use your own private key (`D` and `C`) to decrypt them to characters, one by one, and print them to the screen.  What message did you get?  Note that this `C` is different than the one you used to encrypt something to your classmate in the prior step: you used their `C` value instead!  Here, you are using your own value of `C`.
-- Take someone's public key (`E` and `C`) and compute `M` and `D` from it.  Did it match their private key?  Why is this hard to do with actual public keys on the internet?
-
-## What to Turn In
-
-- Submit by pushing your work to the repository GitHub Classroom created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link for this assignment, you may also paste your repository URL there to confirm.
-- Files in the repository: every Python program for key generation, encryption, decryption and cracking (for example `keygen.py`, `encrypt.py`, `decrypt.py`, `crack.py`), and `README.md`.
-- Naming: use the file and function names this page gives. Where the page gives none, name files clearly and use the same convention throughout.
-- Do not include build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old or duplicate copies of your files, or passwords and keys. Add a `.gitignore` file to your repository so these stay out.
-- This is an individual assignment: you submit your own repository.
-
-When you're done, write a `README.md` file in your repository, save all your files, and commit and push everything (all of your Python programs and your README) to GitHub.  There is no need to export your project to ZIP: your pushed repository is your submission, and your latest pushed commit before the deadline is what will be graded.  If a Canvas submission link is posted, you may also paste your repository's URL there as a secondary confirmation.  **In your README, answer any bolded questions presented on this page.**  In addition, write a few paragraphs describing what you did, how you did it, and how to use your program.  If your program requires the user to type something in, describe that here.  If you wrote functions to help solve your problem, what are they, and what do they do?  Imagine that you are giving your program to another student in the class, and you want to explain to them how to use it.  What would you tell them?  Imagine also that another student had given you the functions that you wrote for your program: what would you have wished that you knew about how to call those functions?
-
-## Before You Submit: Self-Check
-
-Before you submit, walk through this checklist - if you can check every box, you're in great shape!
-
-- [ ] Each program runs from top to bottom without errors when I run it fresh.
-- [ ] My key-generation program reads two primes and prints `E`, `D`, and `C`, and it verifies that the totient of `C` equals `(A-1)*(B-1)`.
-- [ ] My encryption program converts a typed character with `ord()` and prints its encrypted value using my classmate's public key.
-- [ ] My decryption program takes an encrypted number, applies my private key, and prints the original character with `chr()` - I tested that a character I encrypt decrypts back to itself.
-- [ ] My Step 4 cracking program recovers a private key `D` from a public key `E` and `C`.
-- [ ] I ran my code through pylint and addressed the warnings (see the [Code Quality and Linting module](../Modules/Pylint/Module)).
-- [ ] Every function (including `totient` and `coprime`) has a comment or docstring explaining its purpose, inputs, and output.
-- [ ] My `README.md` answers the bolded question and explains how to run each program.
-- [ ] I committed AND pushed my work to GitHub, and I can see my final version on github.com in my browser.
-
-## A Note About Export Controls
-
-Some governments, including the United States, have [export controls on cryptographic technologies](https://en.wikipedia.org/wiki/Export_of_cryptography_from_the_United_States). 
