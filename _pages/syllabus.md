@@ -197,10 +197,10 @@ schedule:
     points: 10   
 - week: "0"
   date: "1"
-  title: "Course Overview Continued: What is Computer Science?"  
+  title: "Course Overview: What Is Computer Science?"  
 - week: "0"
   date: "2"
-  title: "Computing in Context: Exploring Computing Concepts with Unplugged Activities"
+  title: "Computing in Context: Unplugged Icebreakers"
   link: "./Presentations/UnpluggedIcebreakers"  
 - week: "0"
   date: "3"
@@ -217,11 +217,11 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-warmup.md"
 - week: "1"
   date: "1"
-  title: "Lab: Setting up Your Computing Environment"
+  title: "Lab: Computing Environment"
   readings:
   - rtitle: "Runestone Ch. 1"
     rlink: false   
-  - rtitle: "Module: Using Git and GitHub"
+  - rtitle: "Module: Git and GitHub"
     rlink: "./Modules/Github/Module"
   deliverables:  
   - dtitle: "Lab: Computing Environment Handed Out"
@@ -230,15 +230,15 @@ schedule:
     rubricpath: "_pages/Labs/lab-computingenvironment.md"
 - week: "1"
   date: "2"
-  title: "Lab: Setting up Your Computing Environment"
+  title: "Lab: Computing Environment"
   readings:
   - rtitle: "Think Python Ch. 1"
     rlink: false   
-  - rtitle: "Module: Working with Git Repositories"
+  - rtitle: "Module: Working with Git Repos"
     rlink: "./Modules/Github/Module2"
 - week: "1"
   date: "3"
-  title: "Introduction to the micro:bit and Random Number Generation with Variables and Mathematical Expressions"
+  title: "Intro to the micro:bit and Random Numbers"
   link: "./Activities/MicrobitPRNG"
   deliverables:
   - dtitle: "Programming Assignment: Turtle Maze Handed Out"
@@ -247,9 +247,9 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-turtlemaze.md"
 - week: "2"
   date: "0"
-  title: "Introduction to the micro:bit and Random Number Generation with Variables and Mathematical Expressions"
+  title: "Intro to the micro:bit and Random Numbers"
   readings:
-  - rtitle: "Module: Cloning an Assignment with GitHub Classroom"
+  - rtitle: "Module: Cloning with GitHub Classroom"
     rlink: "./Modules/GithubClassroom/Module"
   deliverables:  
   - dtitle: "Lab: Computing Environment Due"
@@ -258,9 +258,9 @@ schedule:
     rubricpath: "_pages/Labs/lab-computingenvironment.md"
 - week: "2"
   date: "1"
-  title: "Lab: Flesch-Kincaid Reading Level"
+  title: "Lab: Reading Level"
   deliverables:
-  - dtitle: "Lab: Flesch-Kincaid Reading Level Handed Out"
+  - dtitle: "Lab: Reading Level Handed Out"
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100    
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
@@ -278,7 +278,7 @@ schedule:
     rlink: false   
   - rtitle: "Runestone Ch. 2"
     rlink: false      
-  - rtitle: "Module: Code Quality and Linting with Pylint"
+  - rtitle: "Module: Linting with Pylint"
     rlink: "./Modules/Pylint/Module"
 - week: "2"
   date: "3"
@@ -287,7 +287,7 @@ schedule:
   date: "0"
   title: "Representing Numbers and Text in Python"
   deliverables:
-  - dtitle: "Lab: Flesch-Kincaid Reading Level Due"
+  - dtitle: "Lab: Reading Level Due"
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100     
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
@@ -301,10 +301,10 @@ schedule:
     rubricpath: "_pages/Labs/lab-microbitdice.md"    
 - week: "3"
   date: "2"
-  title: "Hide-and-Seek and Radio Communication with the micro:bit and Conditionals"
+  title: "Hide and Seek: micro:bit Radio and Conditionals"
   link: "./Activities/HideAndSeek"  
   deliverables:  
-  - dtitle: "Programming Assignment: Semitone Frequency Generator Handed Out"
+  - dtitle: "Programming Assignment: Semitone Generator Handed Out"
     dlink: "./Assignments/Semitone"
     points: 100    
     rubricpath: "_pages/Assignments/asmt-semitone.md"    
@@ -314,7 +314,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-turtlemaze.md"    
 - week: "3"
   date: "3"
-  title: "Hide-and-Seek and Radio Communication with the micro:bit and Conditionals"
+  title: "Hide and Seek: micro:bit Radio and Conditionals"
 - week: "4"
   date: "0"
   title: "Conditionals in Python"
@@ -331,13 +331,13 @@ schedule:
     rubricpath: "_pages/Labs/lab-microbitdice.md"        
 - week: "4"
   date: "1"
-  title: "Lab: Accessible Hide and Seek with Sound"
+  title: "Lab: Hide and Seek with Sound"
   deliverables:  
-  - dtitle: "Lab: Accessible Hide and Seek with Sound Handed Out"
+  - dtitle: "Lab: Hide and Seek with Sound Handed Out"
     dlink: "./Labs/HideAndSeekSound"
     points: 100      
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"    
-  - dtitle: "Programming Assignment: Semitone Frequency Generator First Draft Due"
+  - dtitle: "Programming Assignment: Semitone Generator First Draft Due"
     dlink: "./Assignments/Semitone"
     points: 9
     rubricpath: "_pages/Assignments/asmt-semitone.md"
@@ -350,7 +350,7 @@ schedule:
   title: "Conditionals in Python"
 - week: "5"
   date: "0"
-  title: "Tin Foil Piano with micro:bit Using Functions and Loops"
+  title: "Tin Foil Piano: Functions and Loops"
   link: "./Activities/TinFoilPiano"
   deliverables:  
   - dtitle: "Service Learning Project: Proposal Handed Out"
@@ -358,7 +358,7 @@ schedule:
     points: 20     
     submission_types: "written"
     rubricpath: "_pages/Projects/proj-servicelearning.md"    
-  - dtitle: "Lab: Accessible Hide and Seek with Sound Due"
+  - dtitle: "Lab: Hide and Seek with Sound Due"
     dlink: "./Labs/HideAndSeekSound"
     points: 100
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"        
@@ -375,9 +375,9 @@ schedule:
     rubricpath: "_pages/Labs/lab-debugging.md"        
 - week: "5"
   date: "2"
-  title: "Tin Foil Piano with micro:bit Using Functions and Loops"
+  title: "Tin Foil Piano: Functions and Loops"
   deliverables:  
-  - dtitle: "Programming Assignment: Semitone Frequency Generator Due"
+  - dtitle: "Programming Assignment: Semitone Generator Due"
     dlink: "./Assignments/Semitone"
     points: 100  
     rubricpath: "_pages/Assignments/asmt-semitone.md"        
@@ -387,7 +387,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-minicrypto.md"            
 - week: "5"
   date: "3"
-  title: "More Python Practice: Functions and Loops in Python"
+  title: "More Practice: Functions and Loops"
   link: "./Activities/PythonIteration"
 - week: "6"
   date: "0"
@@ -467,7 +467,7 @@ schedule:
     rlink: false     
   - rtitle: "Runestone Ch. 7, 9"
     rlink: false      
-  - rtitle: "Optional Enrichment: Social Vicinity Tracker with the micro:bit"
+  - rtitle: "Optional: Social Vicinity Tracker (micro:bit)"
     rlink: "./Activities/SocialVicinity"
 - week: "9"
   date: "1"
@@ -520,7 +520,7 @@ schedule:
     dlink: "./Labs/UnitTesting"
     points: 100     
     rubricpath: "_pages/Labs/lab-unittesting.md"
-  - dtitle: "Programming Assignment: Random Computer Art First Draft Due"
+  - dtitle: "Programming Assignment: Computer Art First Draft Due"
     dlink: "./Assignments/ComputerArt"
     points: 9
     rubricpath: "_pages/Assignments/asmt-computerart.md"
@@ -529,7 +529,7 @@ schedule:
   date: "2"
   title: "Hands-On Data Analysis with Python"
   deliverables:
-  - dtitle: "Programming Assignment: Random Computer Art Due"
+  - dtitle: "Programming Assignment: Computer Art Due"
     dlink: "./Assignments/ComputerArt"
     points: 100       
     rubricpath: "_pages/Assignments/asmt-computerart.md"    
@@ -628,7 +628,7 @@ schedule:
   link: "./Activities/RockPaperScissors"  
 - week: "14"
   date: "0"
-  title: "Trust and Privacy on the Internet: Zero Knowledge Coin Flip with the micro:bit"
+  title: "Trust and Privacy: Zero Knowledge Coin Flip"
   link: "./Activities/ZeroKnowledgeCoinFlip"
   deliverables:
   - dtitle: "Service Learning Project: Final Draft Due"
