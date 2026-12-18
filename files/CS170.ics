@@ -118,7 +118,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56809
 DTSTAMP:20240910T000000Z
 DTSTART;VALUE=DATE:20240910
-SUMMARY:CS170 Programming for the World Around Us: Lab: Flesch-Kincaid Reading Level Handed Out
+SUMMARY:CS170 Programming for the World Around Us: Lab: Reading Level Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -136,7 +136,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe5680b
 DTSTAMP:20240916T000000Z
 DTSTART;VALUE=DATE:20240916
-SUMMARY:CS170 Programming for the World Around Us: Lab: Flesch-Kincaid Reading Level Due
+SUMMARY:CS170 Programming for the World Around Us: Lab: Reading Level Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -154,7 +154,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe5680d
 DTSTAMP:20240918T000000Z
 DTSTART;VALUE=DATE:20240918
-SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Frequency Generator Handed Out
+SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Generator Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -181,7 +181,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56810
 DTSTAMP:20240924T000000Z
 DTSTART;VALUE=DATE:20240924
-SUMMARY:CS170 Programming for the World Around Us: Lab: Accessible Hide and Seek with Sound Handed Out
+SUMMARY:CS170 Programming for the World Around Us: Lab: Hide and Seek with Sound Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -190,7 +190,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56811
 DTSTAMP:20240924T000000Z
 DTSTART;VALUE=DATE:20240924
-SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Frequency Generator First Draft Due
+SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Generator First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -208,7 +208,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56813
 DTSTAMP:20240930T000000Z
 DTSTART;VALUE=DATE:20240930
-SUMMARY:CS170 Programming for the World Around Us: Lab: Accessible Hide and Seek with Sound Due
+SUMMARY:CS170 Programming for the World Around Us: Lab: Hide and Seek with Sound Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -226,7 +226,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56815
 DTSTAMP:20241002T000000Z
 DTSTART;VALUE=DATE:20241002
-SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Frequency Generator Due
+SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Semitone Generator Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -361,7 +361,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56824
 DTSTAMP:20241105T000000Z
 DTSTART;VALUE=DATE:20241105
-SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Random Computer Art First Draft Due
+SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Computer Art First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -370,7 +370,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-018bcfe56825
 DTSTAMP:20241106T000000Z
 DTSTART;VALUE=DATE:20241106
-SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Random Computer Art Due
+SUMMARY:CS170 Programming for the World Around Us: Programming Assignment: Computer Art Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
