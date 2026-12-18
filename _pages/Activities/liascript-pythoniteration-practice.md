@@ -132,3 +132,23 @@ for row in range(1, 4):        # rows 1, 2, 3
 Part 1 combines looping over a string with the accumulator pattern. In Part 2, the inner loop's `range(row)` depends on the outer loop's variable. That is what makes each row longer than the last.
 
 </details>
+
+## Sample Run: Validating Input
+
+A `while` loop is the right tool when you do not know how many tries the user will need. This loop keeps asking until the answer is positive.
+
+```python
+answer = -1
+while answer <= 0:
+    answer = int(input("Enter a positive number: "))
+print("Thanks! You entered", answer)
+```
+
+```
+Enter a positive number: -5
+Enter a positive number: 0
+Enter a positive number: 42
+Thanks! You entered 42
+```
+
+The starting value `-1` makes the first test true, so the loop body runs at least once.
