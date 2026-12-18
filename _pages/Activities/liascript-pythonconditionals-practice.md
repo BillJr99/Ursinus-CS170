@@ -160,3 +160,68 @@ else:
 Two key ideas: the invalid check goes first so that `104` doesn't slip into the A branch, and each `elif` doesn't need an upper bound (like `grade < 90`) because the waterfall guarantees earlier conditions already failed.
 
 </details>
+
+## Sample Runs From the Earlier Activity
+
+Use these runs to check your own programs. The first three examples are the age and ride checks from class.
+
+**Voting age check**
+
+```python
+age = int(input("How old are you? "))
+
+if age >= 35:
+    print("You are old enough to run for President of the United States!")
+elif age >= 18:
+    print("You can't run for President, but you are old enough to vote!")
+else:
+    print("You're too young to run for President, and too young to vote.")
+```
+
+```
+How old are you? 21
+You can't run for President, but you are old enough to vote!
+```
+
+**Roller coaster height and seat**
+
+```python
+height = int(input("How tall are you (in inches)? "))
+
+if height >= 48:
+    seat = input("You can ride! Front row or back row? ")
+    if seat == "front":
+        print("Brave choice! Enjoy the splash zone.")
+    else:
+        print("Enjoy the ride from the back!")
+else:
+    print("Sorry, you must be 48 inches tall to ride.")
+```
+
+```
+How tall are you (in inches)? 60
+You can ride! Front row or back row? front
+Brave choice! Enjoy the splash zone.
+```
+
+**Swim test**
+
+```python
+age = int(input("How old are you? "))
+passed = input("Did you pass the swim test (yes/no)? ")
+
+if age >= 13 and passed == "yes":     # both must be True
+    print("Deep end is open to you!")
+elif age >= 13:                       # old enough, so the test must be the problem
+    print("Shallow end only - take the swim test!")
+else:
+    print("Shallow end only for now.")
+```
+
+```
+How old are you? 15
+Did you pass the swim test (yes/no)? no
+Shallow end only - take the swim test!
+```
+
+The earlier version used a long dash in the swim test message; it is a plain hyphen here.
