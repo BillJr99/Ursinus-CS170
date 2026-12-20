@@ -14,6 +14,7 @@ info:
   contract:
     a: 
     - "Each item required for a grade of B is included"
+    - "You present your part of the project in person."
     - "The project contains a list or dictionary that is initialized via a text file read by the program as input"
     - "The group consists of at least 2 and no more than 3 members"
     - "The project submitted was substantially consistent with the project proposed to and approved by the Professor"
@@ -23,9 +24,9 @@ info:
     - "An appropriate README writeup is included"
     - "A project proposal was submitted and approved by the Professor"
     - "Code is appropriately documented including javadoc documentation for each function"
+    - "Each member of the group has a speaking role during the presentation"
     c:
     - "Each item required for a grade of D is included"
-    - "Each member of the group has a speaking role during the presentation"
     - "The project includes a loop and a conditional"
     - "The project uses functions to break up complex functionality, such that the main function is relatively small in size and scope"
     - "Code is properly indented and spaced"
@@ -70,7 +71,7 @@ info:
       progressing: Tests exist for most functions, or boundaries are missing
       proficient: Unit tests exist for each function, with multiple tests per function including boundary inputs, and all tests pass
     - weight: 8
-      description: Presentation
+      description: "Presentation. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: No presentation
       beginning: Only some members speak
       progressing: One member has a very small speaking role, or the demo is partly shown
