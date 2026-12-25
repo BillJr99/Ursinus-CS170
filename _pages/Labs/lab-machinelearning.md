@@ -300,6 +300,7 @@ We use the Iris dataset from scikit-learn \[[^1]\]. Each flower has four measure
 | 6.2            | 3.4           | 5.4            | 2.3           | "Virginica"  |
 | 5.9            | 3             | 5.1            | 1.8           | "Virginica"  |
 
+{:start="2"}
 2. One partner secretly picks a row. The other asks up to four yes or no questions about the measurements (for example, "is the sepal length at least 5?"), then guesses the species.
 3. **In your README, write the questions that worked best as Python `if` statements.**
 
@@ -307,6 +308,7 @@ Those questions are a **Decision Tree**. Choosing the best questions and cutoff 
 
 #### Train the Tree
 
+{:start="4"}
 4. Install the libraries if you need them, by typing `pip install scikit-learn matplotlib` in your shell. Then import them:
 
 ```python
@@ -317,6 +319,7 @@ from sklearn.inspection import DecisionBoundaryDisplay
 import sklearn.metrics
 ```
 
+{:start="5"}
 5. Load the data. scikit-learn downloads it for us:
 
 ```python
@@ -341,6 +344,7 @@ print(iris.target_names)
 print(iris.feature_names[0:3:2])
 ```
 
+{:start="6"}
 6. Create a classifier that may ask 4 questions (`max_depth=4`), and train it with `fit`. It picks its questions from `X` and the species in `y`:
 
 ```python
@@ -350,6 +354,7 @@ clf1.fit(X, y)
 
 #### Predict and Score
 
+{:start="7"}
 7. Predict new flowers by passing sepal length and petal length:
 
 ```python
@@ -358,6 +363,7 @@ predictions = clf1.predict(new_flowers)
 print(predictions) # setosa is 0, versicolor is 1, virginica is 2
 ```
 
+{:start="8"}
 8. Predict the flowers you trained on. This is a bit like cheating, since the model saw these answers. Part 2 shows a fairer test.
 
 ```python
@@ -365,6 +371,7 @@ predictions = clf1.predict(X)
 print(predictions)
 ```
 
+{:start="9"}
 9. Score the predictions out of 100% by comparing the correct answers `y` to the predictions:
 
 ```python
@@ -373,6 +380,7 @@ print(sklearn.metrics.accuracy_score(y, predictions))
 
 #### Plot the Boundaries
 
+{:start="10"}
 10. Plot where the tree cuts the data into regions, with the flowers on top:
 
 ```python
@@ -394,10 +402,12 @@ Here is the result:
 <img src="../files/lab-machinelearning/flowerboundary.png" alt="The decision tree cutoff boundaries for the sepal length and petal length" style="max-width: 100%">
 </p>
 
+{:start="11"}
 11. **Looking at the graph, guess which four questions the algorithm is asking. Right or wrong, take your best guess.**
 
 #### Plot the Tree
 
+{:start="12"}
 12. Draw the tree itself. `plot_tree` takes the classifier, the feature names and the class names. Print `iris.feature_names` and `iris.target_names` to see what they look like.
 
 ```python
@@ -416,6 +426,7 @@ Here is the result:
 
 Read the top node. It asks if the sepal width is less than or equal to 2.45. It looked at 150 samples: 50 setosa, 50 versicolor and 50 virginica (see `samples` and `value`). If the answer is yes, the flower is predicted to be a setosa. On the left, all 50 flowers are setosa, so the `gini` value is 0% (no chance of a wrong prediction). On the right, 100 samples remain, a mix of versicolor and virginica, so the tree keeps asking.
 
+{:start="13"}
 13. **Write down the questions in the rest of the nodes and the predictions they make. Then play "guess who" again: pick a flower from the list, ask the tree's questions, and see whether you get it right. Write down which flower you chose and whether the tree predicted it correctly.**
 14. **Notice how the sample count shrinks at each level. What would happen to it if you added more depth? Would it be better or worse if every leaf had a sample size of 1, and why?**
 15. **Look at the bottom of the tree. Can it still mispredict a flower? How could you change the code to avoid that? Try several values of `max_depth`, some large and some small. How do your results change?**
@@ -441,6 +452,7 @@ import sklearn.inspection
 data = sklearn.datasets.load_breast_cancer()
 ```
 
+{:start="2"}
 2. Pull the labels and features out of the dictionary and look at them:
 
 ```python
@@ -457,6 +469,7 @@ print(feature_names)
 print(features)
 ```
 
+{:start="3"}
 3. Split the data into a training set and a testing set, and train only on the training rows. In Part 1 the model saw its own answers, which is like cheating. `train_test_split` returns the training features, the testing features, the training labels and the testing labels. It moves 33% of the rows into the testing set at random, and `random_state` seeds the random number generator:
 
 ```python
@@ -464,11 +477,13 @@ print(features)
 train, test, train_labels, test_labels = sklearn.model_selection.train_test_split(features, labels,test_size=0.33,random_state=42)
 ```
 
+{:start="4"}
 4. **Write your own function that does what `train_test_split` does. It is fine to remove the first 33% of the rows instead of picking at random.**
 5. **Why might a random split be better than taking the first or last third of the data?**
 
 #### Train, Predict and Score
 
+{:start="6"}
 6. Train the classifier on the training rows:
 
 ```python
@@ -479,6 +494,7 @@ gnb = sklearn.naive_bayes.GaussianNB()
 gnb.fit(train, train_labels)
 ```
 
+{:start="7"}
 7. Predict on the testing set, which the model has never seen. This score is more honest:
 
 ```python
@@ -492,6 +508,7 @@ print(sklearn.metrics.accuracy_score(test_labels, preds))
 
 #### Plot the Result
 
+{:start="8"}
 8. There are 30 features, so we plot two (the radius and texture) to see what is going on:
 
 ```python
@@ -515,6 +532,7 @@ Here is the result:
 <img src="../files/lab-machinelearning/tumorclassification.png" alt="The breast cancer dataset classification on the radius and texture features" style="max-width: 100%">
 </p>
 
+{:start="9"}
 9. **Around where is the algorithm cutting off between the malignant and benign classes on the x and y axes?**
 10. **Change the program to plot two different features, and label the graph to match.**
 

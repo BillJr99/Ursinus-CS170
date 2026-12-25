@@ -164,6 +164,7 @@ print("Where to next? {}".format(story[room]['next']))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS170/viz/#cs170-lab-storytelling-1) <!-- code-viz link -->
 
+{:start="6"}
 6. Keep asking until the reader types a room that is in `story[room]['next']`. You can test that with `if nextroom in story[room]['next']`, where `nextroom` is what the reader typed. What happens if you call `story[room]` with a room that does not exist? How does your loop keep that from happening?
 7. End the story. You choose how:
     - Give ending rooms an empty `next` list and stop when its length is 0.
