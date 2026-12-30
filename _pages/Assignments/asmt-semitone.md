@@ -170,7 +170,7 @@ Here are three worked examples, with a base of 440:
 - Two half-steps above A4 is B4: <span>\\(440 \times (2^{\frac{1}{12}})^{2} = 493.88\\)</span>
 - One half-step below A4 is G#4: <span>\\(440 \times (2^{\frac{1}{12}})^{-1} = 415.3\\)</span>
 
-You can check any answer against this [table of notes and frequencies](https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html).
+You can check any answer against this [table of notes and frequencies](https://auditoryneuroscience.com/index.php/book/export/html/39).
 
 Now let's write the program.
 
@@ -219,7 +219,7 @@ Now let's write the program.
 ### Part 3: Play a Song
 
 1. Create a new Python file in your project.
-2. Use `sounds.sine_tone` to play a song. You can make up your own, or look up notes in the [frequency table](https://web.archive.org/web/20170815053408/https://pages.mtu.edu/~suits/notefreqs.html). Here is the "alphabet song" (the tune of [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
+2. Use `sounds.sine_tone` to play a song. You can make up your own, or look up notes in the [frequency table](https://auditoryneuroscience.com/index.php/book/export/html/39). Here is the "alphabet song" (the tune of [Twinkle Twinkle Little Star](https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star)):
 
    ```
    C4 C4 G4 G4 A4 A4 G4(1/2 note)

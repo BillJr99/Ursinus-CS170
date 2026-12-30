@@ -84,7 +84,7 @@ A positive `step` moves up the keyboard. A negative `step` moves down.
 
 **Do:** Work through these:
 
-1. Look up your two frequencies in [this note table](https://web.archive.org/web/20170720171942/https://pages.mtu.edu/~suits/notefreqs.html). What notes are they?
+1. Look up your two frequencies in [this note table](https://auditoryneuroscience.com/index.php/book/export/html/39). What notes are they?
 2. Open the [online pitch detector](https://www.onlinemictest.com/tuners/pitch-detector/) and sing "do-re-mi" into the computer. If you are not in the mood for singing, use this [online piano](https://www.musicca.com/piano) instead. What notes do you hear, and what frequencies are they? Do higher frequencies sound higher or lower in pitch?
 
 <details><summary>Speaker notes</summary>
