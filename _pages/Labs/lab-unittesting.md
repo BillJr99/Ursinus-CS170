@@ -345,4 +345,4 @@ This is an individual lab. You may talk with your buddy, but your submission mus
 
 ## References
 
-[^1]: Developed by Prof. Chris Tralie and Prof. Ann Marie Schilling
+[^1]: Developed by [Prof. Chris Tralie](https://web.archive.org/web/20231208200024/https://www.ursinus.edu/live/profiles/4502-christopher-j-tralie) and [Prof. Ann Marie Schilling](https://web.archive.org/web/20220815213157/https://www.ursinus.edu/live/profiles/133-ann-marie-v-schilling)
