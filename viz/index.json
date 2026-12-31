@@ -1,7 +1,7 @@
 {
  "course": "cs170",
  "site": "https://billjr99.github.io/Ursinus-CS170",
- "built": "2026-12-31 15:45",
+ "built": "2026-12-31 16:39",
  "examples": [
   {
    "id": "cs170-activity-datapython-1",
@@ -9,7 +9,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-datapython.md",
    "line": 93,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-datapython",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython.md",
    "error": null,
    "steps": 48,
    "modes": [
@@ -23,7 +23,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-datapython.md",
    "line": 145,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-datapython",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython.md",
    "error": null,
    "steps": 16,
    "modes": [
@@ -37,7 +37,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-datapython.md",
    "line": 174,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-datapython",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython.md",
    "error": null,
    "steps": 15,
    "modes": [
@@ -51,7 +51,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-datapython.md",
    "line": 199,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-datapython",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-datapython.md",
    "error": null,
    "steps": 20,
    "modes": [
@@ -65,7 +65,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-graphicssound.md",
    "line": 117,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-graphicssound",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound.md",
    "error": null,
    "steps": 0,
    "modes": [
@@ -79,7 +79,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-graphicssound.md",
    "line": 149,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-graphicssound",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound.md",
    "error": null,
    "steps": 0,
    "modes": [
@@ -93,7 +93,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-graphicssound.md",
    "line": 202,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-graphicssound",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-graphicssound.md",
    "error": null,
    "steps": 0,
    "modes": [
@@ -107,7 +107,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 65,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -121,7 +121,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 90,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 4,
    "modes": [
@@ -135,7 +135,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 115,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -149,7 +149,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 141,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 4,
    "modes": [
@@ -163,7 +163,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 166,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 4,
    "modes": [
@@ -177,7 +177,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 193,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 6,
    "modes": [
@@ -191,7 +191,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 225,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -205,7 +205,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 266,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 4,
    "modes": [
@@ -219,7 +219,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 291,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 6,
    "modes": [
@@ -233,7 +233,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonconditionals.md",
    "line": 321,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonconditionals",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonconditionals.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -247,7 +247,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 94,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 7,
    "modes": [
@@ -261,7 +261,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 123,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 6,
    "modes": [
@@ -275,7 +275,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 154,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -289,7 +289,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 185,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 16,
    "modes": [
@@ -303,7 +303,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 203,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 13,
    "modes": [
@@ -317,7 +317,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythondictionaries.md",
    "line": 230,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythondictionaries",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythondictionaries.md",
    "error": null,
    "steps": 17,
    "modes": [
@@ -331,7 +331,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfileio.md",
    "line": 81,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfileio",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio.md",
    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'groceries.txt'",
    "steps": 3,
    "modes": [
@@ -345,7 +345,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfileio.md",
    "line": 109,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfileio",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio.md",
    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'groceries.txt'",
    "steps": 3,
    "modes": [
@@ -359,7 +359,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfileio.md",
    "line": 152,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfileio",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio.md",
    "error": null,
    "steps": 28,
    "modes": [
@@ -373,7 +373,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfileio.md",
    "line": 209,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfileio",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfileio.md",
    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'groceries.txt'",
    "steps": 3,
    "modes": [
@@ -387,7 +387,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfunctions.md",
    "line": 57,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfunctions",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md",
    "error": null,
    "steps": 12,
    "modes": [
@@ -401,7 +401,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfunctions.md",
    "line": 88,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfunctions",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md",
    "error": null,
    "steps": 8,
    "modes": [
@@ -415,7 +415,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfunctions.md",
    "line": 116,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfunctions",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md",
    "error": null,
    "steps": 11,
    "modes": [
@@ -429,7 +429,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfunctions.md",
    "line": 142,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfunctions",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md",
    "error": null,
    "steps": 6,
    "modes": [
@@ -443,7 +443,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonfunctions.md",
    "line": 180,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonfunctions",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonfunctions.md",
    "error": null,
    "steps": 12,
    "modes": [
@@ -457,7 +457,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 73,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 13,
    "modes": [
@@ -471,7 +471,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 97,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 12,
    "modes": [
@@ -485,7 +485,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 134,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 33,
    "modes": [
@@ -499,7 +499,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 181,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 41,
    "modes": [
@@ -513,7 +513,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 219,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 16,
    "modes": [
@@ -527,7 +527,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 284,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 26,
    "modes": [
@@ -541,7 +541,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 311,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 20,
    "modes": [
@@ -555,7 +555,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythoniteration.md",
    "line": 333,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythoniteration",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythoniteration.md",
    "error": null,
    "steps": 74,
    "modes": [
@@ -569,7 +569,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 55,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -583,7 +583,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 81,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 6,
    "modes": [
@@ -597,7 +597,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 111,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 7,
    "modes": [
@@ -611,7 +611,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 138,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 9,
    "modes": [
@@ -625,7 +625,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 148,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 13,
    "modes": [
@@ -639,7 +639,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 172,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 44,
    "modes": [
@@ -653,7 +653,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonlists.md",
    "line": 200,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonlists",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonlists.md",
    "error": null,
    "steps": 18,
    "modes": [
@@ -667,7 +667,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonnumberstext.md",
    "line": 54,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonnumberstext",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonnumberstext.md",
    "error": null,
    "steps": 5,
    "modes": [
@@ -681,7 +681,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonnumberstext.md",
    "line": 104,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonnumberstext",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonnumberstext.md",
    "error": null,
    "steps": 9,
    "modes": [
@@ -695,7 +695,7 @@
    "lang": "python",
    "page": "_pages/Activities/liascript-pythonnumberstext.md",
    "line": 154,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Activities/liascript-pythonnumberstext",
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS170/gh-pages/_pages/Activities/liascript-pythonnumberstext.md",
    "error": null,
    "steps": 4,
    "modes": [
@@ -709,7 +709,7 @@
    "lang": "python",
    "page": "_pages/Assignments/asmt-computerart.md",
    "line": 151,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Assignments/asmt-computerart",
+   "page_url": "https://billjr99.github.io/Ursinus-CS170/Assignments/ComputerArt",
    "error": null,
    "steps": 0,
    "modes": [
@@ -723,7 +723,7 @@
    "lang": "python",
    "page": "_pages/Labs/lab-storytelling.md",
    "line": 154,
-   "page_url": "https://billjr99.github.io/Ursinus-CS170/Labs/lab-storytelling",
+   "page_url": "https://billjr99.github.io/Ursinus-CS170/Labs/StoryTelling",
    "error": null,
    "steps": 8,
    "modes": [
