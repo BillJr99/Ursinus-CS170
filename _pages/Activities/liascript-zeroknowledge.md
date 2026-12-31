@@ -264,7 +264,7 @@ A one-character change is the most common surprise. Send the string exactly as y
 ## The Finished Project
 
 - [My finished micro:bit project](https://www.billmongan.com/minizeroknowledgecoinflip/)
-- [The hashing version](https://www.billmongan.com/Ursinus-CS170-Fall2024/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS170%2Fgh-pages%2Ffiles%2Freplit%2FZeroKnowledgeCoinFlip.zip&title=Zero%20Knowledge%20Coin%20Flip)
+- [The hashing version](https://www.billmongan.com/Ursinus-CS170/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS170%2Fgh-pages%2Ffiles%2Freplit%2FZeroKnowledgeCoinFlip.zip&title=Zero%20Knowledge%20Coin%20Flip)
 
 <img style="max-width:100%;" alt="The finished zero knowledge coin flip project in the Microbit Makecode" src="https://github.com/billjr99/minizeroknowledgecoinflip/raw/master/.github/makecode/blocks.png">
 
