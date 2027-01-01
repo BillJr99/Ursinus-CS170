@@ -21,7 +21,6 @@ This repository is a Jekyll website served by GitHub Pages.
 - `_config.yml` holds the site settings, including the address the site is
   served from.
 - `files/` holds downloads, starter code, and the generated calendar file.
-- `TODO.md` lists open work on the course.
 - Shared parts live in git submodules (see "Submodules" below).
 - `.github/workflows/` holds the GitHub Actions that build and check the site.
 
@@ -280,8 +279,7 @@ grep -rn "<original-repo>" _pages _config.yml
 The second command should print nothing you still need to change. Also check
 for the original site's custom domain, if it had one.
 
-Then edit `README.md` (if there is one) with your course name and site address,
-and replace or clear `TODO.md` with your own list.
+If your fork has a `README.md`, update the course name and site address.
 
 ## Step 7: Build the site on your computer (optional)
 
@@ -484,7 +482,8 @@ your fork's `gh-pages` branch.
 
 ## The TODO file
 
-`TODO.md` at the root is a checklist of open work on the course:
+To track work on your course, create `TODO.md` at the root of your fork.
+For example, you could start with this task.
 
 ```markdown
 - [ ] Add a lab on recursion
@@ -501,7 +500,7 @@ the same commit as the change that finishes it.
 - [ ] `_config.yml`: `title`, `description`, `url`, `baseurl`, `raw_pages_url`
 - [ ] `_pages/syllabus.md`: course information, `course_homepage`, start and end dates, meeting days, holidays, instructors, schedule
 - [ ] Old repository name replaced in the slide decks
-- [ ] `README.md` and `TODO.md` updated
+- [ ] Course name and site address updated in `README.md`, if present
 - [ ] Pushed to `gh-pages`, workflows green, site loads
 - [ ] Canvas: token in `CANVAS_API_KEY`, course id checked, first deploy on an empty shell
 
