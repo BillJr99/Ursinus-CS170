@@ -27,6 +27,7 @@ linksuffix: "yellowsubmarine-2022"
 rectangleepsilon: 2
 
 ---
+<h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">{{ page.title }}</h1>
 
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -225,8 +226,8 @@ function getPageData(pages)
 	If the right side is already filled in, someone has completed that page already; 
 	feel free to select another!
 <br />
-	<select id="pageCol" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
-	<select id="pageRow" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
+	<select id="pageCol" aria-label="Page column" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
+	<select id="pageRow" aria-label="Page row" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
 	<input type="button" id="getPage" value="Select Page" onClick="getPageData(pages);" />
 </p>
 <script language="javascript" type="text/javascript">
@@ -257,7 +258,7 @@ for(var i=1; i<=numRows; i++)
 	
 <table border="0" cellspacing="4" cellpadding="0">
 <tr>
-<td width="{{ page.canvaswidth | plus:150 }}">    
+<th width="{{ page.canvaswidth | plus:150 }}" style="text-align:left;font-weight:normal">    
 <!--<div id="pageInstructions" style="display:none;">
 --><div id="pageInstructions" style="display:table-cell;">
 <p>
@@ -265,7 +266,7 @@ The code provided below (&ldquo;Your Data&rdquo;) represents the {{ page.subrows
 
 <table border="1" cellspacing="0" cellpadding="10">
   <tr>
-    <td width="672" valign="middle">
+    <th width="672" valign="middle" style="text-align:left">
 		<div><strong>Your Data</strong>:   
 		  <span id="data" class="mono"></span> 
 		</div>
@@ -301,7 +302,7 @@ Please take a <a href="{{ page.surveylink }}">short survey</a> about this activi
 		</span>
 		&nbsp;
 	of the composite image.</p>
-</td>
+</th>
 <td>
 <!-- BEGIN CANVAS -->
 Click on a color below, and then click on each of the rectangles below to fill it in with that color according to the code on the left!

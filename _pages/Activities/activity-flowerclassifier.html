@@ -212,10 +212,10 @@ function setup() {
 </script>
 
 <body onload="setup()">
-    Petal Length: <input id='petalLength' width=100><br>
-    Petal Width: <input id='petalWidth' width=100><br>
-    Sepal Length: <input id='sepalLength' width=100><br>
-    <select id="species">
+    Petal Length: <input id='petalLength' aria-label="Petal Length" width=100><br>
+    Petal Width: <input id='petalWidth' aria-label="Petal Width" width=100><br>
+    Sepal Length: <input id='sepalLength' aria-label="Sepal Length" width=100><br>
+    <select id="species" aria-label="Species">
       <option value="Setosa">Setosa</option>
       <option value="Virginica">Virginica</option>
       <option value="Versicolor">Versicolor</option>
@@ -228,9 +228,9 @@ function setup() {
     
     <table border=1 height=800 width="100%">
     <tr>
-    <td>
+    <th style="text-align:left;font-weight:normal">
     <div id='plot1' height=800></div>
-    </td>
+    </th>
     </tr>
     </table>
 </body>
