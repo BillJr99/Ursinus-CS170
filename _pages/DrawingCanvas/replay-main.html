@@ -4,6 +4,7 @@ permalink: /DrawingCanvas/Replay
 title: "Pixel Pandemonium"
 excerpt: "Pixel Pandemonium"
 ---
+<h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">{{ page.title }}</h1>
 
 <script LANGUAGE="javascript" TYPE="text/javascript">
     // JavaScript function to update the iframe and store the selected value
@@ -108,7 +109,7 @@ iframe#fileContents {
 </head>
 
 <body>
-<table width="100%" BORDER="0" CELLSPACING="0" CELLPADDING="4">
+<table role="presentation" width="100%" BORDER="0" CELLSPACING="0" CELLPADDING="4">
   <tr> 
     <td COLSPAN="9" class="topLevelBody"> 
       <div ALIGN="center">
@@ -121,7 +122,7 @@ iframe#fileContents {
 <ul>
     <li>
         <div class="dropdown-container">
-            <select id="pageSelector" class="custom-dropdown" onchange="updateIframeDefault()">
+            <select id="pageSelector" aria-label="Replay project" class="custom-dropdown" onchange="updateIframeDefault()">
                 <option value="./Replay">Demo (Tetris)</option>
                 <option value="./CS4AllPA-2022/Replay">CS4AllPA-2022</option>
                 <option value="./CS4Philly-2021/Replay">CS4Philly-2021</option>

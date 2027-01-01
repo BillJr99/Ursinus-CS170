@@ -27,6 +27,7 @@ linksuffix: "robotspringboard"
 rectangleepsilon: 2
 
 ---
+<h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">{{ page.title }}</h1>
 
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -79,7 +80,7 @@ function showPixelMap(page)
         }
         
 		var tbl = document.getElementById("pixelChart") ;
-		var topRow = '<table width="50%" border="1" cellspacing="0" cellpadding="10">' ;
+		var topRow = '<table role="presentation" width="50%" border="1" cellspacing="0" cellpadding="10">' ;
 		var interior = "" ;
 		count = -1 ;
 		for(var i=0; i<{{page.subrows}}; i++)
@@ -225,8 +226,8 @@ function getPageData(pages)
 	If the right side is already filled in, someone has completed that page already; 
 	feel free to select another!
 <br />
-	<select id="pageCol" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
-	<select id="pageRow" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
+	<select id="pageCol" aria-label="Page column" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
+	<select id="pageRow" aria-label="Page row" onChange="showPixelMap(''); makeGrid(canvas.width, canvas.height, gridwidth, gridheight);"></select>
 	<input type="button" id="getPage" value="Select Page" onClick="getPageData(pages);" />
 </p>
 <script language="javascript" type="text/javascript">
@@ -255,7 +256,7 @@ for(var i=1; i<=numRows; i++)
 </p>
 
 	
-<table border="0" cellspacing="4" cellpadding="0">
+<table role="presentation" border="0" cellspacing="4" cellpadding="0">
 <tr>
 <td width="{{ page.canvaswidth | plus:150 }}">    
 <!--<div id="pageInstructions" style="display:none;">
@@ -263,7 +264,7 @@ for(var i=1; i<=numRows; i++)
 <p>
 The code provided below (&ldquo;Your Data&rdquo;) represents the {{ page.subrows | times:page.subcols }} pixels on a grid with {{page.subrows}} rows and {{page.subcols}} columns, as shown below.  </p>
 
-<table border="1" cellspacing="0" cellpadding="10">
+<table role="presentation" border="1" cellspacing="0" cellpadding="10">
   <tr>
     <td width="672" valign="middle">
 		<div><strong>Your Data</strong>:   
