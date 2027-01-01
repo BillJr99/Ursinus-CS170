@@ -80,7 +80,7 @@ function showPixelMap(page)
         }
         
 		var tbl = document.getElementById("pixelChart") ;
-		var topRow = '<table width="50%" border="1" cellspacing="0" cellpadding="10">' ;
+		var topRow = '<table role="presentation" width="50%" border="1" cellspacing="0" cellpadding="10">' ;
 		var interior = "" ;
 		count = -1 ;
 		for(var i=0; i<{{page.subrows}}; i++)
@@ -256,21 +256,21 @@ for(var i=1; i<=numRows; i++)
 </p>
 
 	
-<table border="0" cellspacing="4" cellpadding="0">
+<table role="presentation" border="0" cellspacing="4" cellpadding="0">
 <tr>
-<th width="{{ page.canvaswidth | plus:150 }}" style="text-align:left;font-weight:normal">    
+<td width="{{ page.canvaswidth | plus:150 }}">    
 <!--<div id="pageInstructions" style="display:none;">
 --><div id="pageInstructions" style="display:table-cell;">
 <p>
 The code provided below (&ldquo;Your Data&rdquo;) represents the {{ page.subrows | times:page.subcols }} pixels on a grid with {{page.subrows}} rows and {{page.subcols}} columns, as shown below.  </p>
 
-<table border="1" cellspacing="0" cellpadding="10">
+<table role="presentation" border="1" cellspacing="0" cellpadding="10">
   <tr>
-    <th width="672" valign="middle" style="text-align:left">
+    <td width="672" valign="middle">
 		<div><strong>Your Data</strong>:   
 		  <span id="data" class="mono"></span> 
 		</div>
-	</th>
+	</td>
     <td id="pixelChart" width="48" valign="middle"><p>&nbsp;</p></td>
   </tr>
 </table>
@@ -302,7 +302,7 @@ Please take a <a href="{{ page.surveylink }}">short survey</a> about this activi
 		</span>
 		&nbsp;
 	of the composite image.</p>
-</th>
+</td>
 <td>
 <!-- BEGIN CANVAS -->
 Click on a color below, and then click on each of the rectangles below to fill it in with that color according to the code on the left!
