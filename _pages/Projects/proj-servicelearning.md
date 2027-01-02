@@ -11,6 +11,37 @@ info:
   goals:
     - To explore the breadth of applications of computing in an area of interest
     - To apply computing to the benefit of others through service learning
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: Plan and scope
+        one: No plan yet
+        two: 'A plan with gaps: some steps, but not how you will test them'
+        three: 'A clear plan in the report: the goals, the approach, the timeline, and how you will check it works'
+      - description: Progress toward the conclusion
+        one: Little or no written progress
+        two: Some progress is written, but it is mostly an outline
+        three: Real written progress toward the conclusion, with early results or a deliverable in progress
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: Submitted two or more days late, or not at all.
+        two: Submitted up to one day late.
+        three: Submitted on or before the due date and time.
+      - description: Documentation
+        one: There is no report or notes, and the work has no comments or links
+        two: Some notes or a draft report exist, but they leave out how the project will be run or what is still unfinished
+        three: A draft report says what works, what does not work yet and how to run it, and each part written so far has comments
+      - description: Files and organization
+        one: The draft is not on GitHub, or the repository is missing files or cluttered
+        two: The draft is pushed, but one expected file is missing or one stray item is present
+        three: The draft is pushed to the GitHub Classroom repository with the files written so far, in a clear layout, with nothing extraneous
+      - description: Naming
+        one: Names do not match what the assignment specifies, or are defaults
+        two: Mostly consistent names, with one wrong required name or one name that breaks your own convention
+        three: Every name the assignment specifies is used exactly, and all other names follow a convention you choose and apply consistently
   contract:
     a: 
     - "Each item required for a grade of B is included"
@@ -30,43 +61,43 @@ info:
     d:
     - "Each member of the group makes meaningful contributions to the implementation of the project"
   rubric:
-    - weight: 14
+    - weight: 12
       description: Content required at this stage
       preemerging: The submission has little of what this stage asks, or is not on topic
       beginning: The submission has about half of what this stage asks, or is mostly an outline
       progressing: The submission has most of what this stage asks, with one part missing or only outlined
       proficient: 'The submission has what this stage asks. Proposal: names of all members, a summary of the project and each member''s responsibilities. First draft: real written progress toward the conclusion. Final draft: a complete report'
-    - weight: 10
+    - weight: 9
       description: Project goals and rationale
       preemerging: Goals and rationale are absent
       beginning: Goals are stated but with no rationale
       progressing: Goals are stated with a rationale that is thin or generic
       proficient: 'The goals and why the project matters to others are stated and discussed in substance (proposal: planned goals; first draft: goals and rationale as written so far; final: a substantial discussion)'
-    - weight: 10
+    - weight: 9
       description: Development approach
       preemerging: No approach is described
       beginning: The approach is named in a sentence or two
       progressing: The approach is described, but with gaps in steps or in the reasons for them
       proficient: 'The approach is described in enough detail that a reader could follow what was or will be done and why (proposal: the plan and timeline; first draft: approach so far; final: approach as carried out)'
-    - weight: 10
+    - weight: 9
       description: Results
       preemerging: No results are given
       beginning: Results are listed with no discussion
       progressing: Results are given, but with little discussion of what they mean
       proficient: 'The results are discussed in substance (proposal: the results you expect and how you will judge them; first draft: early results or progress; final: the final results and what they mean)'
-    - weight: 10
+    - weight: 9
       description: Deliverable others can use or extend
       preemerging: There is no deliverable
       beginning: The deliverable is included with little or no explanation
       progressing: The deliverable is included, with an explanation that is hard to follow or missing a step
       proficient: 'The deliverable (for example a lesson plan, code, interview, podcast or report) is included, and is explained clearly enough that someone else could use or extend it (proposal: the planned deliverable; first draft: the deliverable in progress)'
-    - weight: 8
+    - weight: 7
       description: Public dissemination
       preemerging: No public sharing is planned or done
       beginning: A forum is named but nothing is shared there
       progressing: The project is shared, but the link is missing from the report or only partly works
       proficient: 'The project is shared on a public forum (a website, GitHub repository, article, paper submission, podcast or similar), and the report links to it that opens (proposal: the planned forum; first draft: the planned forum or a draft there)'
-    - weight: 10
+    - weight: 9
       description: Group contributions and match to approved proposal
       preemerging: The submission has no clear connection to the approved proposal
       beginning: The submission drifts from the proposal without saying why
@@ -74,17 +105,17 @@ info:
       proficient: The submission substantially matches the approved proposal, group size is 1 or 2, and the report shows what each member contributed
     - weight: 5
       description: Submitted on time
-      preemerging: Final work arrives 5 or more days late (the deliverable closes 10 days after its due date), or is never submitted
-      beginning: Final work arrives 2 to 4 days late
-      progressing: Final work arrives 1 day late (10% late penalty tier)
-      proficient: Final work is submitted on or before the due date and time
+      preemerging: Not submitted before it closes, 10 days after the due date.
+      beginning: Submitted two or more days late, before it closes. The 10% per day late penalty also applies.
+      progressing: Submitted up to one day late. The 10% late penalty also applies.
+      proficient: Submitted on or before the due date and time.
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is submitted in Canvas, or the submission cannot be opened
       beginning: Submitted in the wrong place or form (for example answers sent only by message, or split across several submissions) so some parts must be hunted for
       progressing: Submitted in Canvas in one submission, with a minor slip such as one attachment that will not open or a missing link
       proficient: Everything is submitted in Canvas as the page directs, as one submission, and every attachment and link opens
-    - weight: 5
+    - weight: 4
       description: Documentation
       preemerging: Answers are missing or cannot be matched to the questions
       beginning: Answers are brief or unlabeled, so the reader must guess which question each one answers
@@ -108,13 +139,19 @@ info:
       beginning: 'The layout is confusing: files are scattered, sections are out of order, or formatting changes from file to file'
       progressing: The layout is mostly clear, with one file in an odd place or one section out of order
       proficient: The report follows a logical order (purpose, approach, results, deliverable, links) with consistent headings and formatting; the layout is easy to follow, files are grouped logically and formatting is consistent
-    - weight: 4
+    - weight: 3
       description: Naming
       preemerging: 'Names do not match what the assignment specifies, or are defaults such as `untitled.py`'
       beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'Every name the assignment specifies is used exactly, files are named clearly so the stage (proposal, first draft or final report) is evident, with one convention used throughout, and the report has a clear title'
 
+    - weight: 10
+      description: Use of first draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
+      beginning: The feedback is mentioned, but the revision changes little.
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why.
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why.
 tags:
   - project
   
@@ -132,7 +169,7 @@ You (alone or with one partner) will choose a project, get it approved, and use 
 The project has three stages that share one rubric:
 
 1. **Proposal (20 points).** Get your idea approved.
-2. **First draft (30 points).** Write down your ideas and show progress.
+2. **First draft (21 points).** Write down your ideas and show progress.
 3. **Final draft (50 points).** Revise into your final report and share the project publicly.
 
 ### Group Formation and Proposal (20 Points)
@@ -145,7 +182,7 @@ If you do not submit the proposal by the deadline, even if another group's propo
 
 If a teammate does not do their part of the proposal, one or more members should email that student the specific tasks they agreed to, with a deadline to reply to the group (copy me). If the student does not respond within 2 days, the group emails me. I will investigate, and I may move members to other groups or remove the student from the group, and I will notify them by email.
 
-### First Draft (30 Points)
+### First Draft (21 Points)
 
 Your first draft should not be your last. Ideas change as you learn and as others give feedback. Write down your ideas and concentrate on your message, not the structure. Ask yourself: how do I want readers to change after reading this? What contribution do I hope to make? It is fine if the answers are not clear yet or the organization is rough. These are the raw materials for a more cohesive report later.
 
