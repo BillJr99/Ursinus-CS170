@@ -224,7 +224,7 @@ schedule:
   - rtitle: "Module: Git and GitHub"
     rlink: "./Modules/Github/Module"
   deliverables:  
-  - dtitle: "Lab: Computing Environment Handed Out"
+  - dtitle: "Lab: Setting up Your Computing Environment Handed Out"
     dlink: "./Labs/ComputingEnvironment"
     points: 100
     rubricpath: "_pages/Labs/lab-computingenvironment.md"
@@ -257,7 +257,7 @@ schedule:
   - rtitle: "Module: Cloning with GitHub Classroom"
     rlink: "./Modules/GithubClassroom/Module"
   deliverables:  
-  - dtitle: "Lab: Computing Environment Due"
+  - dtitle: "Lab: Setting up Your Computing Environment Due"
     dlink: "./Labs/ComputingEnvironment"
     points: 100  
     rubricpath: "_pages/Labs/lab-computingenvironment.md"
@@ -265,7 +265,7 @@ schedule:
   date: "1"
   title: "Lab: Reading Level"
   deliverables:
-  - dtitle: "Lab: Reading Level Handed Out"
+  - dtitle: "Lab: Flesch-Kincaid Reading Level Handed Out"
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100    
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
@@ -297,7 +297,7 @@ schedule:
   date: "0"
   title: "Representing Numbers and Text in Python"
   deliverables:
-  - dtitle: "Lab: Reading Level Due"
+  - dtitle: "Lab: Flesch-Kincaid Reading Level Due"
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100     
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
@@ -305,7 +305,7 @@ schedule:
   date: "1"
   title: "Lab: Random Dice Rolling with the micro:bit"
   deliverables:  
-  - dtitle: "Lab: Random Dice Rolling Handed Out"
+  - dtitle: "Lab: Random Dice Throwing with the micro:bit Handed Out"
     dlink: "./Labs/MicrobitDice"
     points: 100 
     rubricpath: "_pages/Labs/lab-microbitdice.md"    
@@ -319,7 +319,7 @@ schedule:
     rlink: "Activities/liascript-hideandseek-practice.md"
     liapage: true
   deliverables:  
-  - dtitle: "Programming Assignment: Semitone Generator Handed Out"
+  - dtitle: "Programming Assignment: Semitone Note Generator Handed Out"
     dlink: "./Assignments/Semitone"
     points: 100    
     rubricpath: "_pages/Assignments/asmt-semitone.md"    
@@ -344,7 +344,7 @@ schedule:
     rlink: "Activities/liascript-pythonconditionals-practice.md"
     liapage: true
   deliverables:  
-  - dtitle: "Lab: Random Dice Rolling Due"
+  - dtitle: "Lab: Random Dice Throwing with the micro:bit Due"
     dlink: "./Labs/MicrobitDice"
     points: 100     
     rubricpath: "_pages/Labs/lab-microbitdice.md"        
@@ -352,11 +352,11 @@ schedule:
   date: "1"
   title: "Lab: Hide and Seek with Sound"
   deliverables:  
-  - dtitle: "Lab: Hide and Seek with Sound Handed Out"
+  - dtitle: "Lab: Accessible Hide-and-Seek with Sound Handed Out"
     dlink: "./Labs/HideAndSeekSound"
     points: 100      
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"    
-  - dtitle: "Programming Assignment: Semitone Generator First Draft Due"
+  - dtitle: "Programming Assignment: Semitone Note Generator First Draft Due"
     dlink: "./Assignments/Semitone"
     points: 21
     rubricpath: "_pages/Assignments/asmt-semitone.md"
@@ -382,7 +382,7 @@ schedule:
     points: 20     
     submission_types: "written"
     rubricpath: "_pages/Projects/proj-servicelearning.md"    
-  - dtitle: "Lab: Hide and Seek with Sound Due"
+  - dtitle: "Lab: Accessible Hide-and-Seek with Sound Due"
     dlink: "./Labs/HideAndSeekSound"
     points: 100
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"        
@@ -401,11 +401,11 @@ schedule:
   date: "2"
   title: "Tin Foil Piano: Functions and Loops"
   deliverables:  
-  - dtitle: "Programming Assignment: Semitone Generator Due"
+  - dtitle: "Programming Assignment: Semitone Note Generator Due"
     dlink: "./Assignments/Semitone"
     points: 100  
     rubricpath: "_pages/Assignments/asmt-semitone.md"        
-  - dtitle: "Programming Assignment: Cryptography Handed Out"
+  - dtitle: "Programming Assignment: Mini RSA Cryptography Handed Out"
     dlink: "./Assignments/MiniCrypto"
     points: 100
     rubricpath: "_pages/Assignments/asmt-minicrypto.md"            
@@ -440,7 +440,7 @@ schedule:
   date: "1"
   title: "Lab: Card Deck"
   deliverables:
-  - dtitle: "Lab: Card Deck Handed Out"
+  - dtitle: "Lab: Deck of Cards Handed Out"
     dlink: "./Labs/CardDeck"
     points: 100  
     rubricpath: "_pages/Labs/lab-carddeck.md"
@@ -462,7 +462,7 @@ schedule:
     points: 21
     rubricpath: "_pages/Projects/proj-servicelearning.md"
     rubricsection: first_draft
-  - dtitle: "Programming Assignment: Cryptography First Draft Due"
+  - dtitle: "Programming Assignment: Mini RSA Cryptography First Draft Due"
     dlink: "./Assignments/MiniCrypto"
     points: 21
     rubricpath: "_pages/Assignments/asmt-minicrypto.md"
@@ -476,7 +476,7 @@ schedule:
   link: "Activities/liascript-pythonfunctions.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Card Deck Due"
+  - dtitle: "Lab: Deck of Cards Due"
     dlink: "./Labs/CardDeck"
     points: 100    
     rubricpath: "_pages/Labs/lab-carddeck.md"
@@ -525,11 +525,11 @@ schedule:
     rlink: "Activities/liascript-pythonlists-practice.md"
     liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Computer Art Handed Out"
+  - dtitle: "Programming Assignment: Computer Art Generator Handed Out"
     dlink: "./Assignments/ComputerArt"
     points: 100      
     rubricpath: "_pages/Assignments/asmt-computerart.md"
-  - dtitle: "Programming Assignment: Cryptography Due"
+  - dtitle: "Programming Assignment: Mini RSA Cryptography Due"
     dlink: "./Assignments/MiniCrypto"
     points: 100   
     rubricpath: "_pages/Assignments/asmt-minicrypto.md"    
@@ -570,7 +570,7 @@ schedule:
     dlink: "./Labs/UnitTesting"
     points: 100     
     rubricpath: "_pages/Labs/lab-unittesting.md"
-  - dtitle: "Programming Assignment: Computer Art First Draft Due"
+  - dtitle: "Programming Assignment: Computer Art Generator First Draft Due"
     dlink: "./Assignments/ComputerArt"
     points: 21
     rubricpath: "_pages/Assignments/asmt-computerart.md"
@@ -579,7 +579,7 @@ schedule:
   date: "2"
   title: "Hands-On Data Analysis with Python"
   deliverables:
-  - dtitle: "Programming Assignment: Computer Art Due"
+  - dtitle: "Programming Assignment: Computer Art Generator Due"
     dlink: "./Assignments/ComputerArt"
     points: 100       
     rubricpath: "_pages/Assignments/asmt-computerart.md"    
@@ -612,7 +612,7 @@ schedule:
   date: "1"
   title: "Lab: Story Telling"   
   deliverables:
-  - dtitle: "Lab: Story Telling Handed Out"
+  - dtitle: "Lab: Interactive Story Telling Handed Out"
     dlink: "./Labs/StoryTelling"
     points: 100         
     rubricpath: "_pages/Labs/lab-storytelling.md"
@@ -653,7 +653,7 @@ schedule:
     points: 21
     rubricpath: "_pages/Projects/proj-final.md"
     rubricsection: first_draft
-  - dtitle: "Lab: Story Telling Due"
+  - dtitle: "Lab: Interactive Story Telling Due"
     dlink: "./Labs/StoryTelling"
     points: 100     
     rubricpath: "_pages/Labs/lab-storytelling.md"
