@@ -153,7 +153,7 @@ Plan to work in five small parts. Each part ends with something you can run or h
 
 ### Part 0: Set Up GitHub
 
-1. Accept the assignment with the GitHub Classroom link and clone your repository.
+1. Accept the assignment with the GitHub Classroom link and clone your repository. Your instructor gives the link for this term with the assignment.
 2. Commit early and often with a message that says what changed, and push before the deadline. Your latest pushed commit is what we grade.
 3. New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
 4. We also run pylint on your code. The [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.

@@ -172,7 +172,7 @@ win.wait()
 
 ## What to Do
 
-1. Accept the GitHub Classroom link and clone your repository. Commit often with clear messages, and push before the deadline. Your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
+1. Accept the GitHub Classroom link and clone your repository. Your instructor gives the link for this term with the assignment. Commit often with clear messages, and push before the deadline. Your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
 2. Install EzGraphics (below), paste in the example above, and run it.
 3. Draw random pixels (next section).
 4. Make your own artwork (section after that).

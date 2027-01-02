@@ -171,7 +171,7 @@ Before you run it, predict where the turtle ends up. To test your prediction, pa
 
 ### Part 2: Set Up Your Repository
 
-1. Accept the assignment invitation with the GitHub Classroom link, and clone your repository to your computer.
+1. Accept the assignment invitation with the GitHub Classroom link, and clone your repository to your computer. Your instructor gives the link for this term with the assignment.
 2. Create a new Python file named `turtlemaze.py`. **Do not name it `turtle.py`**, because we are using a library called turtle and your file would hide it.
 3. Commit early and often, with meaningful messages. Push before the deadline: your latest pushed commit is what is graded.
 

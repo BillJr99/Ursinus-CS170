@@ -141,7 +141,7 @@ Break the problem into steps and do them one at a time:
 
 Each step is a function. That lets us work on one step without worrying about the others.
 
-Set up first: accept the GitHub Classroom link and clone your repository. Commit often and push before the deadline, since your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
+Set up first: accept the GitHub Classroom link and clone your repository. Your instructor gives the link for this term with the assignment. Commit often and push before the deadline, since your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
 
 ### Step 1: Read the Papers
 
