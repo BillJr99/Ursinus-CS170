@@ -53,7 +53,7 @@ info:
       preemerging: Zero or one of syllabus questions 6 to 10 is correct, or they are not answered
       beginning: Two or three of the five are correct
       progressing: Four of the five are correct
-      proficient: Syllabus questions 6 to 10 (help room, office hours, tutoring link, late deduction per day, slack days) are answered, and all five agree with the syllabus
+      proficient: Syllabus questions 6 to 10 (help room, office hours, tutoring link, late deduction per day, when a late assignment closes) are answered, and all five agree with the syllabus
     - weight: 14
       description: Syllabus Quiz
       preemerging: The quiz is not taken, or three or more answers are incorrect
@@ -154,7 +154,7 @@ Read [the course syllabus]({{ site.baseurl }}). Then answer these in your Canvas
 7. When and where are my office hours?
 8. What is the link to sign up for one-on-one tutoring with the Institute for Student Success?
 9. What is the grade reduction per day for late work?
-10. How many slack days do you have to use throughout the semester for extensions?
+10. When does a late assignment close, and does an accommodation move that closing date?
 
 ### Part 5: Syllabus Quiz
 
