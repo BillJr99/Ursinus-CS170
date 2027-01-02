@@ -11,6 +11,37 @@ info:
   goals:
     - To demonstrate the fundamental concepts of programming in a unified project
     - To work effectively as a member of a small group using collaborative tools for software development
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: Plan and team roles
+        one: No plan or team yet
+        two: 'A plan with gaps: names or roles missing, or no timeline'
+        three: The approved proposal names every member and their responsibilities, and the plan says what you will build and when
+      - description: Working start
+        one: Nothing runs yet
+        two: Part of the program runs, or it runs only on the simplest case
+        three: The core of the program runs on a simple case, and you can show it
+      - description: Input file
+        one: No input file
+        two: A file is present but not read, or the data is typed into the code
+        three: The program reads a text file at run time and uses it to fill a list, dictionary or class
+      - description: Tests started
+        one: No tests
+        two: A few tests exist, or several fail
+        three: Tests exist for the functions written so far, with boundary inputs, and they pass
+      - description: Questions for feedback
+        one: No questions or notes
+        two: A question or blocker is described, but not what you tried
+        three: Specific questions about what is hard, with what you already tried
+      - description: Submitted on time
+        one: Submitted two or more days late, or not at all.
+        two: Submitted up to one day late.
+        three: Submitted on or before the due date and time.
+      - description: Documentation, files and naming
+        one: The README is missing, files are cluttered, or names are unclear
+        two: A README and clear names exist, with one gap or one stray item
+        three: The README says what works so far and how to run it, files are organized, and names follow one convention
   contract:
     a: 
     - "Each item required for a grade of B is included"
@@ -34,7 +65,7 @@ info:
     d:
     - "Each member of the group makes meaningful contributions to the implementation of the project, demonstrated through version control commits or comments in the code"
   rubric:
-    - weight: 8
+    - weight: 7
       description: Proposal and approval
       preemerging: No proposal was submitted, or the project has no connection to it
       beginning: The proposal was sent but not approved before work began, or the project differs from it in a large way
@@ -46,49 +77,49 @@ info:
       beginning: A group of one
       progressing: The group differs from the approved group without notice
       proficient: The group has at least 2 and no more than 3 members, as approved
-    - weight: 9
+    - weight: 8
       description: Reads a text file into a list, dictionary or class
       preemerging: No file is read
       beginning: The data is typed into the code, not read
       progressing: The file is read, but only partly used (for example read and then ignored)
       proficient: The program reads a text file at run time and uses it to initialize a list, dictionary or class, and the file is in the repository
-    - weight: 6
+    - weight: 5
       description: Loop and conditional
       preemerging: Neither is present
       beginning: Both are present but trivial
       progressing: One of the two is present, or one is trivial
       proficient: The project includes a loop and a conditional that do real work in the program
-    - weight: 7
+    - weight: 6
       description: Functions break up the work
       preemerging: No functions
       beginning: Most of the work is in one long block with one function
       progressing: Functions exist, but `main` still does a lot
       proficient: Functions split the work so that the main function is small, and each function does one job
-    - weight: 9
+    - weight: 8
       description: Unit tests with boundary cases
       preemerging: No unit tests
       beginning: A few tests exist, or several fail
       progressing: Tests exist for most functions, or boundaries are missing
       proficient: Unit tests exist for each function, with multiple tests per function including boundary inputs, and all tests pass
-    - weight: 8
+    - weight: 7
       description: "Presentation. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: No presentation
       beginning: Only some members speak
       progressing: One member has a very small speaking role, or the demo is partly shown
       proficient: Every member has a speaking role in the live presentation, and the presentation shows the project working
-    - weight: 8
+    - weight: 7
       description: Each member's contributions in version control
       preemerging: No contributions are visible
       beginning: Most of the work is committed by one member
       progressing: One member's contributions are small or arrive in one commit
       proficient: Every member's meaningful contributions show in commits, or comments with initials, and the commit history is spread over time
-    - weight: 6
+    - weight: 5
       description: Runs on a fresh clone
       preemerging: It does not run
       beginning: It runs only after several fixes
       progressing: It runs after one small fix, such as a missing file or install step
       proficient: The program runs from top to bottom on a fresh clone of the repository, following the README
-    - weight: 8
+    - weight: 7
       description: Code quality, indentation and spacing
       preemerging: Pylint was not run and the code is not consistently indented, is hard to read, or is full of unused and dead code
       beginning: Many pylint warnings remain, or indentation and spacing are inconsistent in several places and hurt readability
@@ -106,7 +137,7 @@ info:
       beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
       progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
       proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks); every team member is listed in the README and has commits
-    - weight: 5
+    - weight: 4
       description: Documentation
       preemerging: There is no README (or it is blank or only a template) and the code has no comments
       beginning: 'The README or comments are thin: they restate the code line by line, leave out how to run the program, or leave several functions undocumented'
@@ -136,6 +167,12 @@ info:
       beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'Every name the assignment specifies is used exactly, and files, functions and variables follow a convention you choose and apply consistently (for example a `test_` prefix for test files if your test tool expects it); each member''s commits say what changed'
+    - weight: 10
+      description: Use of first draft feedback
+      preemerging: No sign that the first-draft feedback was read, and the revision does not mention it
+      beginning: The feedback is mentioned, but the revision changes little
+      progressing: The revision changes things in response to the feedback, and a short note says what changed and why
+      proficient: The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why
 
 tags:
   - project
@@ -166,6 +203,10 @@ You and a team of 2 or 3 students will propose and build a program on a topic yo
 If you do not submit the proposal by the deadline, even if another group's proposal names you, I will assign you to a group and tell you by email, and you will not receive credit for the proposal.
 
 If a teammate does not do their part of the proposal, one or more members should email that student the specific tasks they agreed to, with a deadline to reply to the group (copy me). If the student does not respond within 2 days, the group emails me. I will investigate, and I may move members to other groups or remove the student from the group, and I will notify them by email.
+
+### First Draft (21 Points)
+
+Push what you have by the first draft due date: the plan and team roles, a working start that runs, the input file your program reads, and tests for the functions you have written so far. Write a short README that says what works and what is left. I return feedback on the first-draft rubric above; use it in the final version.
 
 ### Version Control (15% Extra Credit)
 
