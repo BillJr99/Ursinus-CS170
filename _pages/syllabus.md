@@ -269,11 +269,6 @@ schedule:
     dlink: "./Labs/FleschKincaidReadingLevel"
     points: 100    
     rubricpath: "_pages/Labs/lab-fleschkincaidreadinglevel.md"
-  - dtitle: "Programming Assignment: Turtle Maze First Draft Due"
-    dlink: "./Assignments/TurtleMaze"
-    points: 21
-    rubricpath: "_pages/Assignments/asmt-turtlemaze.md"
-    rubricsection: first_draft
 - week: "2"
   date: "2"
   title: "Representing Numbers and Text in Python"
@@ -293,6 +288,12 @@ schedule:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-pythonnumberstext-practice.md"
     liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Turtle Maze First Draft Due"
+    dlink: "./Assignments/TurtleMaze"
+    points: 21
+    rubricpath: "_pages/Assignments/asmt-turtlemaze.md"
+    rubricsection: first_draft
 - week: "3"
   date: "0"
   title: "Representing Numbers and Text in Python"
@@ -323,13 +324,14 @@ schedule:
     dlink: "./Assignments/Semitone"
     points: 100    
     rubricpath: "_pages/Assignments/asmt-semitone.md"    
+- week: "3"
+  date: "3"
+  title: "Hide and Seek: micro:bit Radio and Conditionals"
+  deliverables:
   - dtitle: "Programming Assignment: Turtle Maze Due"
     dlink: "./Assignments/TurtleMaze"
     points: 100     
     rubricpath: "_pages/Assignments/asmt-turtlemaze.md"    
-- week: "3"
-  date: "3"
-  title: "Hide and Seek: micro:bit Radio and Conditionals"
 - week: "4"
   date: "0"
   title: "Conditionals in Python"
@@ -356,14 +358,15 @@ schedule:
     dlink: "./Labs/HideAndSeekSound"
     points: 100      
     rubricpath: "_pages/Labs/lab-hideandseeksound.md"    
+- week: "4"
+  date: "2"
+  title: "Conditionals in Python"
+  deliverables:
   - dtitle: "Programming Assignment: Semitone Note Generator First Draft Due"
     dlink: "./Assignments/Semitone"
     points: 21
     rubricpath: "_pages/Assignments/asmt-semitone.md"
     rubricsection: first_draft
-- week: "4"
-  date: "2"
-  title: "Conditionals in Python"
 - week: "4"
   date: "3"
   title: "Conditionals in Python"
@@ -509,6 +512,11 @@ schedule:
     rlink: false      
   - rtitle: "Optional: Social Vicinity Tracker (micro:bit)"
     rlink: "./Activities/SocialVicinity"
+  deliverables:
+  - dtitle: "Programming Assignment: Computer Art Generator Handed Out"
+    dlink: "./Assignments/ComputerArt"
+    points: 100      
+    rubricpath: "_pages/Assignments/asmt-computerart.md"
 - week: "9"
   date: "1"
   title: "Lab: Credit Card Validator"
@@ -525,10 +533,6 @@ schedule:
     rlink: "Activities/liascript-pythonlists-practice.md"
     liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Computer Art Generator Handed Out"
-    dlink: "./Assignments/ComputerArt"
-    points: 100      
-    rubricpath: "_pages/Assignments/asmt-computerart.md"
   - dtitle: "Programming Assignment: Mini RSA Cryptography Due"
     dlink: "./Assignments/MiniCrypto"
     points: 100   
@@ -562,6 +566,15 @@ schedule:
     points: 20
     submission_types: "written"
     rubricpath: "_pages/Projects/proj-final.md"
+  - dtitle: "Programming Assignment: Computer Art Generator First Draft Due"
+    dlink: "./Assignments/ComputerArt"
+    points: 21
+    rubricpath: "_pages/Assignments/asmt-computerart.md"
+    rubricsection: first_draft
+  - dtitle: "Programming Assignment: Respiratory Tracker Handed Out"
+    dlink: "./Assignments/RespiratoryTracker"
+    points: 100        
+    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
 - week: "10"
   date: "1"
   title: "Lab: Unit Testing"
@@ -570,23 +583,13 @@ schedule:
     dlink: "./Labs/UnitTesting"
     points: 100     
     rubricpath: "_pages/Labs/lab-unittesting.md"
-  - dtitle: "Programming Assignment: Computer Art Generator First Draft Due"
-    dlink: "./Assignments/ComputerArt"
-    points: 21
-    rubricpath: "_pages/Assignments/asmt-computerart.md"
-    rubricsection: first_draft
+  - dtitle: "Lab: Credit Card Validator Due"
+    dlink: "./Labs/CreditCardValidator"
+    points: 100 
+    rubricpath: "_pages/Labs/lab-creditcardvalidator.md"
 - week: "10"
   date: "2"
   title: "Hands-On Data Analysis with Python"
-  deliverables:
-  - dtitle: "Programming Assignment: Computer Art Generator Due"
-    dlink: "./Assignments/ComputerArt"
-    points: 100       
-    rubricpath: "_pages/Assignments/asmt-computerart.md"    
-  - dtitle: "Programming Assignment: Respiratory Tracker Handed Out"
-    dlink: "./Assignments/RespiratoryTracker"
-    points: 100        
-    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
 - week: "10"
   date: "3"
   title: "Dictionaries in Python"
@@ -604,10 +607,15 @@ schedule:
   date: "0"
   title: "Dictionaries in Python"
   deliverables:
-  - dtitle: "Lab: Credit Card Validator Due"
-    dlink: "./Labs/CreditCardValidator"
-    points: 100 
-    rubricpath: "_pages/Labs/lab-creditcardvalidator.md"
+  - dtitle: "Programming Assignment: Computer Art Generator Due"
+    dlink: "./Assignments/ComputerArt"
+    points: 100       
+    rubricpath: "_pages/Assignments/asmt-computerart.md"    
+  - dtitle: "Programming Assignment: Respiratory Tracker First Draft Due"
+    dlink: "./Assignments/RespiratoryTracker"
+    points: 21
+    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
+    rubricsection: first_draft
 - week: "11"
   date: "1"
   title: "Lab: Story Telling"   
@@ -616,11 +624,10 @@ schedule:
     dlink: "./Labs/StoryTelling"
     points: 100         
     rubricpath: "_pages/Labs/lab-storytelling.md"
-  - dtitle: "Programming Assignment: Respiratory Tracker First Draft Due"
-    dlink: "./Assignments/RespiratoryTracker"
-    points: 21
-    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
-    rubricsection: first_draft
+  - dtitle: "Lab: Unit Testing Due"
+    dlink: "./Labs/UnitTesting"
+    points: 100     
+    rubricpath: "_pages/Labs/lab-unittesting.md"
 - week: "11"
   date: "2"
   title: "Graphics and Sound"      
@@ -630,20 +637,9 @@ schedule:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-graphicssound-practice.md"
     liapage: true
-  deliverables:
-  - dtitle: "Lab: Unit Testing Due"
-    dlink: "./Labs/UnitTesting"
-    points: 100     
-    rubricpath: "_pages/Labs/lab-unittesting.md"
 - week: "11"
   date: "3"
   title: "Graphics and Sound"       
-  deliverables:
-  - dtitle: "Final Project: Proposal Due"
-    dlink: "./Projects/FinalProject"
-    points: 20  
-    submission_types: "written" 
-    rubricpath: "_pages/Projects/proj-final.md"    
 - week: "12"
   date: "0"
   title: "Graphics and Sound"          
@@ -657,6 +653,15 @@ schedule:
     dlink: "./Labs/StoryTelling"
     points: 100     
     rubricpath: "_pages/Labs/lab-storytelling.md"
+  - dtitle: "Programming Assignment: Respiratory Tracker Due"
+    dlink: "./Assignments/RespiratoryTracker"
+    points: 100 
+    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
+  - dtitle: "Final Project: Proposal Due"
+    dlink: "./Projects/FinalProject"
+    points: 20  
+    submission_types: "written" 
+    rubricpath: "_pages/Projects/proj-final.md"    
 - week: "12"
   date: "1"
   title: "File I/O in Python"
@@ -671,21 +676,28 @@ schedule:
     rlink: "Activities/liascript-pythonfileio-practice.md"
     liapage: true
   deliverables:
-  - dtitle: "Programming Assignment: Respiratory Tracker Due"
-    dlink: "./Assignments/RespiratoryTracker"
-    points: 100 
-    rubricpath: "_pages/Assignments/asmt-respiratorytracker.md"
-- week: "13"
-  date: "0"
-  title: "File I/O in Python"
-  deliverables:
   - dtitle: "Programming Assignment: Retirement Simulator Handed Out"
     dlink: "./Assignments/RetirementSimulator"
     points: 100         
     rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"
 - week: "13"
+  date: "0"
+  title: "File I/O in Python"
+  deliverables:
+  - dtitle: "Service Learning Project: Final Draft Due"
+    dlink: "./Projects/ServiceLearning"
+    points: 50  
+    submission_types: "written"  
+    rubricpath: "_pages/Projects/proj-servicelearning.md"  
+- week: "13"
   date: "1"
   title: "File I/O in Python"
+  deliverables:
+  - dtitle: "Programming Assignment: Retirement Simulator First Draft Due"
+    dlink: "./Assignments/RetirementSimulator"
+    points: 21
+    rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"
+    rubricsection: first_draft
 - week: "13"
   date: "2"
   title: "Protocols: Rock-Paper-Scissors with the micro:bit"
@@ -714,17 +726,6 @@ schedule:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-zeroknowledge-practice.md"
     liapage: true
-  deliverables:
-  - dtitle: "Service Learning Project: Final Draft Due"
-    dlink: "./Projects/ServiceLearning"
-    points: 50  
-    submission_types: "written"  
-    rubricpath: "_pages/Projects/proj-servicelearning.md"  
-  - dtitle: "Programming Assignment: Retirement Simulator First Draft Due"
-    dlink: "./Assignments/RetirementSimulator"
-    points: 21
-    rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"
-    rubricsection: first_draft
 - week: "14"
   date: "1"
   title: "Data Encodings: Telling Time with WWVB"  
@@ -734,6 +735,11 @@ schedule:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-wwvb-practice.md"
     liapage: true
+  deliverables:
+  - dtitle: "Programming Assignment: Retirement Simulator Due"
+    dlink: "./Assignments/RetirementSimulator"
+    points: 100         
+    rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"   
 - week: "14"
   date: "2"
   title: "Data Encodings: Telling Time with WWVB"
@@ -745,11 +751,6 @@ schedule:
 - week: "14"
   date: "3"
   title: "Data Encodings: Telling Time with WWVB" 
-  deliverables:
-  - dtitle: "Programming Assignment: Retirement Simulator Due"
-    dlink: "./Assignments/RetirementSimulator"
-    points: 100         
-    rubricpath: "_pages/Assignments/asmt-retirementsimulator.md"   
 university:
   semester: "Fall"
   academicyear: "2024-25"
