@@ -145,7 +145,6 @@ info:
       beginning: 'Several names do not match the assignment, or you do not use one naming convention throughout (for example `x`, `a1`, `final2`)'
       progressing: 'Names are mostly correct and consistent, with one slip: a required name is wrong, or one name breaks your own convention'
       proficient: 'Every name the assignment specifies is used exactly, files are named clearly so the stage (proposal, first draft or final report) is evident, with one convention used throughout, and the report has a clear title'
-
     - weight: 10
       description: Use of first draft feedback
       preemerging: No sign that the first-draft feedback was read, and the revision does not mention it.
