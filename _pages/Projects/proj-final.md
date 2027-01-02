@@ -134,9 +134,9 @@ info:
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      beginning: 'The work is on GitHub but not as directed: the repository is not the one you created for this assignment, work is split across more than one repository, or the final version exists only on the computer'
       progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
-      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks); every team member is listed in the README and has commits
+      proficient: Your private assignment repository is shared with me, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks); every team member is listed in the README and has commits
     - weight: 4
       description: Documentation
       preemerging: There is no README (or it is blank or only a template) and the code has no comments
@@ -184,7 +184,7 @@ tags:
 You and a team of 2 or 3 students will propose and build a program on a topic you choose. Your instructor must approve the project before you start. Projects that cross disciplines and reach beyond the classroom are encouraged. You may talk with someone outside the department for ideas about their field, but they may not contribute code.
 
 1. Form your team and write the proposal (see below). Send it by the proposal deadline and wait for approval.
-2. Accept the project invitation from the GitHub Classroom link (or create a shared repository for your team). Your instructor gives the link for this term with the assignment. Each member clones it. If git is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+2. Create one private `cs170-final-project` repository for your team, add every teammate and me as collaborators, and clone it. Each member clones it. If git is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module) modules walk through it.
 3. Build the program. It must:
     - read a text file to fill a list, dictionary or class
     - use a loop and a conditional
@@ -215,7 +215,7 @@ See [this video](../Modules/Github/Module) on using Git to share your project wi
 ## What to Turn In
 
 - Proposal: the one text document above, emailed by every member by the proposal deadline.
-- Final project: push to the one repository your team created from the GitHub Classroom link. Your latest pushed commit before the deadline is graded. Use only one repository per team: no duplicates or forks.
+- Final project: push to the one repository your team created for this project and paste its link in Canvas. Your latest pushed commit before the deadline is graded. Use only one repository per team: no duplicates or forks.
 - In the repository: your Python source, the input text file your program reads, your unit tests (files named with a `test_` prefix), `README.md` (list every team member and explain how to run the program) and your presentation materials if you post them.
 - Naming: use meaningful names in consistent case. Where this page gives no name, use short descriptive lowercase names.
 - Add a `.gitignore` file so build output, `__pycache__` and `.venv` folders, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys stay out.

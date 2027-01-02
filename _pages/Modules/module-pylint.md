@@ -102,6 +102,6 @@ jobs:
 ```
 {% endraw %}
 
-On every `push`, GitHub starts a fresh Linux machine (`runs-on: ubuntu-latest`), checks out your repository and runs the grader, which runs pylint over every `.py` file it finds (`files: FINDALL`) and turns the rating into a score. In GitHub Classroom, this score can feed the autograding results your instructor sees, which is the same rubric row you see as "Code Quality".
+On every `push`, GitHub starts a fresh Linux machine (`runs-on: ubuntu-latest`), checks out your repository and runs the grader, which runs pylint over every `.py` file it finds (`files: FINDALL`) and turns the rating into a score. Run `pylint .` locally before you push to read the same report yourself; the workflow puts that score next to each commit, which is the same rubric row you see as "Code Quality".
 
 **A note on honesty:** the linter checks style, not correctness. A program can score 10/10 and still compute the wrong answer, so run your *program* on the sample inputs too. The Self-Check on each assignment page walks you through both.

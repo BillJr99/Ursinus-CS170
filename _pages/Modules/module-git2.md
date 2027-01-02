@@ -22,4 +22,4 @@ This module walks through the cycle you will use on every assignment. As you wat
 - **Push before you walk away.** A commit that lives only on your laptop cannot be graded, and it is lost if your laptop is. End every work session with `git push`.
 - **Nothing you commit is lost.** If your program worked an hour ago and does not now, your old commits still hold the working version. Ask me how to view or restore one, or browse your commit history on github.com.
 
-Next, continue to the next module to see how GitHub Classroom hands out and collects assignments.
+Next, continue to the next module to see how you create your own repository and hand it in.

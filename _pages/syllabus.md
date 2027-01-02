@@ -254,7 +254,7 @@ schedule:
   date: "0"
   title: "Intro to the micro:bit and Random Numbers"
   readings:
-  - rtitle: "Module: Cloning with GitHub Classroom"
+  - rtitle: "Module: Creating Your Own Assignment Repository"
     rlink: "./Modules/GithubClassroom/Module"
   deliverables:  
   - dtitle: "Lab: Setting up Your Computing Environment Due"

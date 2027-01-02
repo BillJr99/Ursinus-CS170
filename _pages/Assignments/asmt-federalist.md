@@ -77,9 +77,9 @@ info:
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      beginning: 'The work is on GitHub but not as directed: the repository is not the one you created for this assignment, work is split across more than one repository, or the final version exists only on the computer'
       progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
-      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+      proficient: Your private assignment repository is shared with me, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
     - weight: 5
       description: Documentation
       preemerging: There is no README (or it is blank or only a template) and the code has no comments
@@ -141,7 +141,7 @@ Break the problem into steps and do them one at a time:
 
 Each step is a function. That lets us work on one step without worrying about the others.
 
-Set up first: accept the GitHub Classroom link and clone your repository. Your instructor gives the link for this term with the assignment. Commit often and push before the deadline, since your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
+Set up first: create a private `cs170-<assignment>` repository for this assignment, add me as a collaborator, and clone it. Commit often and push before the deadline, since your latest pushed commit is graded. If Git is new to you, see [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module). Pylint informs your Code Quality score: see [Code Quality and Linting](../Modules/Pylint/Module).
 
 ### Step 1: Read the Papers
 
@@ -415,7 +415,7 @@ How might you change your program to do the second one?
 
 ## What to Turn In
 
-- Push your work to the GitHub Classroom repository for this assignment. There is no ZIP file. If Canvas posts a link, you may also paste your repository URL there.
+- Push your work to your assignment repository for this assignment. Then paste the repository link in Canvas. There is no ZIP file.
 - Files: your Python program(s), the saved bar chart if you saved one, and `README.md` with your Follow-Up answers.
 - Names: use the function names this page gives (`get_federalist_paper`, `count_words_fast`, `predict_author`). Where it gives none, name files clearly and keep one convention throughout.
 - Leave out build output, `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), a copy of the downloaded book, old copies, and passwords or keys. A `.gitignore` file keeps them out.

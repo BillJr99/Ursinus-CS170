@@ -193,7 +193,7 @@ If you are a commuter and plan to use course materials off campus, install the V
 
 ### Looking Ahead: GitHub
 
-This assignment is submitted in Canvas, so there is nothing to set up on GitHub yet. Later programming assignments are submitted through GitHub, a website for storing and sharing code. When you have a few minutes, skim the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules. No action is needed today.
+This assignment is submitted in Canvas, so there is nothing to set up on GitHub yet. Later programming assignments are submitted through GitHub, a website for storing and sharing code. When you have a few minutes, skim the [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module) modules. No action is needed today.
 
 ## What to Turn In
 

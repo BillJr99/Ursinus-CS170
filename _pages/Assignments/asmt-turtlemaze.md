@@ -36,7 +36,7 @@ info:
       - description: Files and organization
         one: The draft is not on GitHub, or the repository is missing files or cluttered
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
-        three: The draft is pushed to the GitHub Classroom repository with the program and image written so far, in a clear layout, with nothing extraneous
+        three: The draft is pushed to your assignment repository with the program and image written so far, in a clear layout, with nothing extraneous
       - description: Naming
         one: 'Names do not match what the assignment specifies, or are single letters or defaults such as `untitled.py`'
         two: 'Mostly consistent names, with one wrong required name or one name that breaks your own convention'
@@ -93,9 +93,9 @@ info:
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not made from the Classroom link, work is split across repositories, or the final version exists only on your computer'
+      beginning: 'The work is on GitHub but not as directed: the repository is not the one you created for this assignment, work is split across repositories, or the final version exists only on your computer'
       progressing: The final work is pushed and visible, with one slip, such as a last change committed but not pushed until after the check
-      proficient: The repository was made from the GitHub Classroom link, the final work is pushed and visible on github.com, and there is exactly one repository (no duplicates or forks)
+      proficient: Your private assignment repository is shared with me, the final work is pushed and visible on github.com, and there is exactly one repository (no duplicates or forks)
     - weight: 5
       description: Documentation
       preemerging: There is no README, and the code has no comments
@@ -171,11 +171,11 @@ Before you run it, predict where the turtle ends up. To test your prediction, pa
 
 ### Part 2: Set Up Your Repository
 
-1. Accept the assignment invitation with the GitHub Classroom link, and clone your repository to your computer. Your instructor gives the link for this term with the assignment.
+1. Create a private `cs170-<assignment>` repository for this assignment, add me as a collaborator, and clone it to your computer.
 2. Create a new Python file named `turtlemaze.py`. **Do not name it `turtle.py`**, because we are using a library called turtle and your file would hide it.
 3. Commit early and often, with meaningful messages. Push before the deadline: your latest pushed commit is what is graded.
 
-New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk you through it. Your Code Quality score comes from pylint, and the [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
+New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module) modules walk you through it. Your Code Quality score comes from pylint, and the [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
 
 ### Part 3: Plan Maze 1
 
@@ -230,7 +230,7 @@ Draw a maze in a paint program. Swap with a partner and solve each other's maze 
 
 ## What to Turn In
 
-- Push your work to the repository GitHub Classroom made for this assignment. Your latest pushed commit before the deadline is graded. There is no ZIP. If Canvas posts a link, you may paste your repository address there as a second confirmation.
+- Push your work to the repository you made for this assignment. Your latest pushed commit before the deadline is graded. Then paste the repository link in Canvas. There is no ZIP.
 - Files in the repository: the Python files for mazes 1 to 4, `maze1.png` to `maze4.png`, and `README.md` (plus your own maze and its solution, only if you did the extra credit). Never name a file `turtle.py`.
 - Use the names this page gives. For other names, pick a clear convention and use it everywhere.
 - Add a `.gitignore` file so build output, `__pycache__` and `.venv` folders, editor and operating-system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys stay out.

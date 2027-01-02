@@ -37,7 +37,7 @@ info:
       - description: Files and organization
         one: The draft is not on GitHub, or the repository is missing files or cluttered
         two: The draft is pushed, but one expected file is missing or one stray item is present
-        three: The draft is pushed to the GitHub Classroom repository with the files written so far, in a clear layout, with nothing extraneous
+        three: The draft is pushed to your assignment repository with the files written so far, in a clear layout, with nothing extraneous
       - description: Naming
         one: Names do not match what the assignment specifies, or are defaults
         two: Mostly consistent names, with one wrong required name or one name that breaks your own convention
@@ -191,7 +191,7 @@ I **highly recommend** that you review your first draft with a [Writing Fellow f
 
 ### Sharing Your Work on GitHub
 
-GitHub can host your writing, lesson plans, code and media, and it satisfies the public dissemination expectation in the grading contract. The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules show how to create a repository, commit with meaningful messages and push so it shows on github.com. Commit often: your drafts benefit from the history.
+GitHub can host your writing, lesson plans, code and media, and it satisfies the public dissemination expectation in the grading contract. The [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module) modules show how to create a repository, commit with meaningful messages and push so it shows on github.com. Commit often: your drafts benefit from the history.
 
 ## What to Turn In
 

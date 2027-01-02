@@ -40,7 +40,7 @@ info:
       - description: Files and organization
         one: The draft is not on GitHub, or the repository is missing files or cluttered
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
-        three: The draft is pushed to the GitHub Classroom repository with the program and `respiratoryexample.csv`, in a clear layout, with nothing extraneous
+        three: The draft is pushed to your assignment repository with the program and `respiratoryexample.csv`, in a clear layout, with nothing extraneous
       - description: Naming
         one: 'Names do not match what the assignment specifies, or are single letters or defaults such as `untitled.py`'
         two: 'Mostly consistent names, with one wrong required name or one name that breaks your own convention'
@@ -109,9 +109,9 @@ info:
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      beginning: 'The work is on GitHub but not as directed: the repository is not the one you created for this assignment, work is split across more than one repository, or the final version exists only on the computer'
       progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
-      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+      proficient: Your private assignment repository is shared with me, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
     - weight: 5
       description: Documentation
       preemerging: There is no README (or it is blank or only a template) and the code has no comments
@@ -167,7 +167,7 @@ Hospital monitors, smart watches and smart shirts do the same job on wavy, noisy
 
 ## What to Do
 
-1. Clone your GitHub Classroom repository (see [Using Git and GitHub](../Modules/Github/Module) and [GitHub Classroom](../Modules/GithubClassroom/Module)). Commit after each working step. Your latest pushed commit is graded.
+1. Create a private `cs170-respiratorytracker` repository, add me as a collaborator, and clone it (see [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module)). Commit after each working step. Your latest pushed commit is graded.
 2. Read the data file into two lists.
 3. Smooth the signal with a moving average.
 4. Find the peaks.
@@ -376,7 +376,7 @@ Pylint informs your Code Quality score: see the [Code Quality and Linting module
 
 ## What to Turn In
 
-- Push your work to the GitHub Classroom repository for this assignment. There is no ZIP file. If Canvas posts a link, you may also paste your repository URL there.
+- Push your work to your assignment repository for this assignment. Then paste the repository link in Canvas. There is no ZIP file.
 - Files: your program, `respiratoryexample.csv` and `README.md`.
 - Names: use the names this page gives (`moving_average`, `find_peaks` and the constants). Where it gives none, name files clearly and keep one convention throughout.
 - Leave out build output, `__pycache__`, `.venv`, editor or system files (`.DS_Store`, `.vscode`), old copies, and passwords or keys. A `.gitignore` file keeps them out.

@@ -38,7 +38,7 @@ info:
       - description: Files and organization
         one: The draft is not on GitHub, or the repository is missing files or cluttered
         two: The draft is pushed, but one expected file is missing or one stray item (such as `__pycache__` or an old copy) is present
-        three: The draft is pushed to the GitHub Classroom repository with the files written so far, in a clear layout, with nothing extraneous
+        three: The draft is pushed to your assignment repository with the files written so far, in a clear layout, with nothing extraneous
       - description: Naming
         one: 'Names do not match what the assignment specifies, or are single letters or defaults such as `untitled.py`'
         two: 'Mostly consistent names, with one wrong required name or one name that breaks your own convention'
@@ -101,9 +101,9 @@ info:
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
-      beginning: 'The work is on GitHub but not as directed: the repository was not created from the Classroom link, work is split across more than one repository, or the final version exists only on the computer'
+      beginning: 'The work is on GitHub but not as directed: the repository is not the one you created for this assignment, work is split across more than one repository, or the final version exists only on the computer'
       progressing: 'The final work is pushed and visible, with one minor slip: for example a last change was committed but not pushed until after the check, or a link in the README is broken'
-      proficient: The repository was created from the GitHub Classroom link, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
+      proficient: Your private assignment repository is shared with me, the final work is pushed, it is visible on github.com in a browser, and there is exactly one submission (no duplicate repositories or forks)
     - weight: 5
       description: Documentation
       preemerging: There is no README (or it is blank or only a template) and the code has no comments
@@ -153,9 +153,9 @@ Plan to work in five small parts. Each part ends with something you can run or h
 
 ### Part 0: Set Up GitHub
 
-1. Accept the assignment with the GitHub Classroom link and clone your repository. Your instructor gives the link for this term with the assignment.
+1. Create a private `cs170-<assignment>` repository for this assignment, add me as a collaborator, and clone it.
 2. Commit early and often with a message that says what changed, and push before the deadline. Your latest pushed commit is what we grade.
-3. New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+3. New to Git? The [Using Git and GitHub](../Modules/Github/Module) and [Creating Your Own Assignment Repository](../Modules/GithubClassroom/Module) modules walk through it.
 4. We also run pylint on your code. The [Code Quality and Linting module](../Modules/Pylint/Module) shows how to run it and read its output.
 
 ### Part 1: Calculate the Frequency
@@ -267,7 +267,7 @@ A chord mixes two sounds: the sound waves add together into one wave. Landline t
 
 ## What to Turn In
 
-1. Push your work to the repository GitHub Classroom created for you. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. If Canvas posts a link, you may also paste your repository URL there to confirm.
+1. Push your work to the repository you created for this assignment. Your latest pushed commit before the deadline is graded, so there is no ZIP file and nothing else to upload. Then paste the repository link in Canvas.
 2. Put these files in the repository: the frequency program, the song program, the phone number program, `sounds.py` (keep this exact name) and `README.md`.
 3. Use the file and function names this page gives. Where it gives none, choose clear names and use the same convention throughout.
 4. Leave out build output, `__pycache__` folders, `.venv` folders, editor or operating-system files (`.DS_Store`, `.vscode`), old copies of your files, and passwords or keys. A `.gitignore` file keeps these out.
