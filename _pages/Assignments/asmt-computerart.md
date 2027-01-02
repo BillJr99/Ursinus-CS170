@@ -192,7 +192,6 @@ On a Mac, if that fails, run these commands:
 brew install python-tk
 python3 -m venv .venv
 source .venv/bin/activate
-./.venv/bin/activate .venv
 ./.venv/bin/python -m pip install http://www.ezgraphics.org/uploads/Software/Download/ezgraphics-2.2.tar.gz
 ```
 

@@ -157,7 +157,7 @@ Here is a worked example. It walks the turtle in a square with right-hand turns:
 ```python
 # Let's walk in a square!
 turtle.forward(100) # move to the right on the screen
-turtle.right(90)    # turn to face downard
+turtle.right(90)    # turn to face downward
 turtle.forward(100) # move forward down the screen
 turtle.right(90)    # turn right to face left
 turtle.forward(100) # move forward on the screen (to the left)
