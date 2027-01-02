@@ -27,7 +27,7 @@ finishedvideos:
 {% if finishedvideo.header %}
 <h3>{{finishedvideo.header}}</h3>
 {% endif %}
-<iframe width="{{finishedvideo.width}}" height="{{finishedvideo.height}}" src="{{finishedvideo.link}}" frameborder="0" scrolling="No" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Presentation video" width="{{finishedvideo.width}}" height="{{finishedvideo.height}}" src="{{finishedvideo.link}}" frameborder="0" scrolling="No" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 <br><br>
 {% endfor %}
 {% else %}
