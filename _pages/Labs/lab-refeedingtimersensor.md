@@ -10,7 +10,7 @@ info:
   points: 100
   goals:
     - To explore ubiquitous sensors and actuators via the Internet-of-Things
-    - To design an algorithm for an agruicultural solution
+    - To design an algorithm for an agricultural solution
   rubric:
     - weight: 8
       description: Built from the Social Vicinity program

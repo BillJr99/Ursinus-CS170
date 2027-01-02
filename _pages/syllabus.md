@@ -23,7 +23,7 @@ info:
     Specifically, we will collectively consider questions like:
     <ul>
     <li>What types of problems can (and should) computers help with by automating solutions?</li>
-    <li>How and when should human factors be considered into solution designs and the what that computers interact with us?</li>
+    <li>How and when should human factors be considered in solution designs and in the way that computers interact with us?</li>
     <li>How do automated solutions introduce unintended harms, or amplify existing harms, on others?  How can we mitigate these harms?</li>
     <li>How can I utilize the power of the computer to improve the world and the lives of others?</li>
     </ul>
