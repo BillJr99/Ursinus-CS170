@@ -648,10 +648,11 @@ schedule:
   date: "0"
   title: "Graphics and Sound"          
   deliverables:  
-  - dtitle: "Final Project: Submission and Presentation Handed Out"
+  - dtitle: "Final Project: First Draft Handed Out"
     dlink: "./Projects/FinalProject"
-    points: 80     
+    points: 21
     rubricpath: "_pages/Projects/proj-final.md"
+    rubricsection: first_draft
   - dtitle: "Lab: Story Telling Due"
     dlink: "./Labs/StoryTelling"
     points: 100     
@@ -690,6 +691,16 @@ schedule:
   title: "Protocols: Rock-Paper-Scissors with the micro:bit"
   link: "Activities/liascript-rockpaperscissors.md"
   liapage: true
+  deliverables:
+  - dtitle: "Final Project: First Draft Due"
+    dlink: "./Projects/FinalProject"
+    points: 21
+    rubricpath: "_pages/Projects/proj-final.md"
+    rubricsection: first_draft
+  - dtitle: "Final Project: Submission and Presentation Handed Out"
+    dlink: "./Projects/FinalProject"
+    points: 80
+    rubricpath: "_pages/Projects/proj-final.md"
   readings:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-rockpaperscissors-practice.md"
