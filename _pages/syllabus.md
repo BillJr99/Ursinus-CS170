@@ -603,12 +603,6 @@ schedule:
   - rtitle: "Practice and Going Further (after class)"
     rlink: "Activities/liascript-pythondictionaries-practice.md"
     liapage: true
-  deliverables:
-  - dtitle: "Service Learning Project: Due"
-    dlink: "./Projects/ServiceLearning"
-    points: 50  
-    submission_types: "written"  
-    rubricpath: "_pages/Projects/proj-servicelearning.md"  
 - week: "11"
   date: "0"
   title: "Dictionaries in Python"
@@ -689,6 +683,12 @@ schedule:
 - week: "13"
   date: "0"
   title: "File I/O in Python"
+  deliverables:
+  - dtitle: "Service Learning Project: Final Draft Due"
+    dlink: "./Projects/ServiceLearning"
+    points: 50  
+    submission_types: "written"  
+    rubricpath: "_pages/Projects/proj-servicelearning.md"  
 - week: "13"
   date: "1"
   title: "File I/O in Python"
@@ -744,7 +744,7 @@ schedule:
   date: "2"
   title: "Data Encodings: Telling Time with WWVB"
   deliverables:
-  - dtitle: "Final Project: Due"
+  - dtitle: "Final Project: Submission and Presentation Due"
     dlink: "./Projects/FinalProject"
     points: 80 
     rubricpath: "_pages/Projects/proj-final.md"    
