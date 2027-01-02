@@ -176,7 +176,7 @@ def numSyllablesPerWord(s):
 
 ### Extra Credit (10%): Rewrite It on the micro:bit
 
-Implement the same program in the micro:bit language. Enter the values as variables in the `on start` block. Submit both versions.
+Implement the same program in the micro:bit language in [MakeCode](https://makecode.microbit.org/). Enter the values as variables in the `on start` block. Submit both versions.
 
 ## What to Turn In
 

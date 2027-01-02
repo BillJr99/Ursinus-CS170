@@ -184,7 +184,7 @@ tags:
 You and a team of 2 or 3 students will propose and build a program on a topic you choose. Your instructor must approve the project before you start. Projects that cross disciplines and reach beyond the classroom are encouraged. You may talk with someone outside the department for ideas about their field, but they may not contribute code.
 
 1. Form your team and write the proposal (see below). Send it by the proposal deadline and wait for approval.
-2. Accept the project invitation from the GitHub Classroom link (or create a shared repository for your team). Each member clones it. If git is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
+2. Accept the project invitation from the GitHub Classroom link (or create a shared repository for your team). Your instructor gives the link for this term with the assignment. Each member clones it. If git is new to you, the [Using Git and GitHub](../Modules/Github/Module) and [Cloning an Assignment with GitHub Classroom](../Modules/GithubClassroom/Module) modules walk through it.
 3. Build the program. It must:
     - read a text file to fill a list, dictionary or class
     - use a loop and a conditional
