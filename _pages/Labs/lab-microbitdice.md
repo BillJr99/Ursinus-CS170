@@ -55,10 +55,10 @@ info:
       proficient: Blocks are grouped by event (on start, on button), each group does one job, there are no stray or disconnected blocks, variables have clear names, and none is unused
     - weight: 5
       description: Submitted on time
-      preemerging: Not submitted before the lab locks (10 days after the due date)
-      beginning: Submitted two or more days late, before the lock
-      progressing: Submitted up to one day late
-      proficient: Submitted by the due date and time
+      preemerging: Not submitted before it closes, 10 days after the due date.
+      beginning: Submitted two or more days late, before it closes. The 10% per day late penalty also applies.
+      progressing: Submitted up to one day late. The 10% late penalty also applies.
+      proficient: Submitted on or before the due date and time.
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is submitted, or the file cannot be opened

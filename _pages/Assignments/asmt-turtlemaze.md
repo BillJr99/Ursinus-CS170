@@ -26,9 +26,9 @@ info:
         two: A question or blocker is described, but not what you tried
         three: Specific questions about what is hard, with what you already tried
       - description: Submitted on time
-        one: The draft is 3 or more days late, or never submitted
-        two: The draft is 1 to 2 days late
-        three: The draft is submitted by its due date
+        one: Submitted two or more days late, or not at all.
+        two: Submitted up to one day late.
+        three: Submitted on or before the due date and time.
       - description: Documentation
         one: There is no README or notes, and the code has no comments
         two: Some notes or comments exist, but they leave out how to run the draft or what is still unfinished
@@ -86,10 +86,10 @@ info:
       proficient: Pylint reports no significant warnings (any left are explained in a comment); four-space indentation throughout; spaces around operators; no unused variables, unused imports or dead code
     - weight: 5
       description: Submitted on time
-      preemerging: Not submitted before the assignment locks (10 days after the due date)
-      beginning: Submitted two or more days late, before the lock
-      progressing: Submitted up to one day late
-      proficient: Submitted by the due date and time
+      preemerging: Not submitted before it closes, 10 days after the due date.
+      beginning: Submitted two or more days late, before it closes. The 10% per day late penalty also applies.
+      progressing: Submitted up to one day late. The 10% late penalty also applies.
+      proficient: Submitted on or before the due date and time.
     - weight: 4
       description: Submission logistics
       preemerging: Nothing is pushed, the repository is empty, or its address does not open
